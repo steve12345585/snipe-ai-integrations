@@ -1,6 +1,6 @@
 [package]
 name = "craft-ai-mcp"
-description = "One MCP server for every installed Craft app: four tools that find and run each app's own MCP tools."
+description = "One MCP server for every installed Snipe app: four tools that find and run each app's own MCP tools."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 //! What an app reads from the person's shared AI choices, and how it runs one.
 //!
-//! Every Craft app does the same first step: build one [`AiClient`] under its own app id, then ask,
+//! Every Snipe app does the same first step: build one [`AiClient`] under its own app id, then ask,
 //! for each tool in the suite catalogue, whether it can run now. [`AppTools`] is that step, and the
 //! plan and run that follow, so an app copies no catalogue or job code and names no model, engine
 //! or file.
@@ -129,7 +129,7 @@ fn lock(running: &Running) -> MutexGuard<'_, Vec<(u64, Job)>> {
 
 impl AppTools {
     /// The real shared store and key stores, for the running app. `app` is the lower-case name the
-    /// launcher uses (`photocraft`, `lightcraft`) and never changes: consent and per-app choices
+    /// launcher uses (`snipephoto`, `lightcraft`) and never changes: consent and per-app choices
     /// are scoped by it.
     ///
     /// # Errors

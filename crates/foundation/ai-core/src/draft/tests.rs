@@ -29,44 +29,13 @@ fn every_preset_with_an_address_makes_a_valid_connection() {
     assert_eq!(custom.prepare(&[]).unwrap_err().field, Field::Address);
 }
 
-/// The Omni key preset is its own provider, offers every model the adapter runs, and gives each
-/// Banana Generative fill.
+/// Every built-in preset is an own-key or local provider; nothing ties a
+/// connection to a bundled upstream service.
 #[test]
-fn artcraft_api_key_preset_is_distinct_from_unverified_account_access() {
-    let p = PRESETS.iter().find(|p| p.key == "artcraft-omni").unwrap();
-    assert_eq!(p.provider, "artcraft-omni");
-    assert!(p.needs_key);
-    assert_eq!(p.endpoint, "https://api.storyteller.ai");
-    assert!(!PRESETS.iter().any(|p| p.key == "artcraft-account"));
-    let prepared = with_key(ConnectionDraft::from_preset(p), "test-key")
-        .prepare(&[])
-        .unwrap();
-    // Every model the adapter runs, each Banana with Generative fill as well as generation.
-    assert_eq!(prepared.connection.models, crate::artcraft_omni_models());
-    assert_eq!(prepared.connection.models.len(), 4);
-    let fill = crate::CapabilityId::parse("image.inpaint").unwrap();
-    assert!(
-        prepared
-            .connection
-            .models
-            .iter()
-            .filter(|m| m.id.as_str().starts_with("nano_banana"))
-            .all(|m| m.spec_for(&fill).is_some())
-    );
-    assert!(
-        prepared
-            .connection
-            .models
-            .iter()
-            .any(|m| m.id.as_str() == "nano_banana")
-    );
-    assert!(
-        prepared
-            .connection
-            .models
-            .iter()
-            .any(|m| m.id.as_str() == "seedance_2p0")
-    );
+fn every_preset_is_own_key_or_local() {
+    for p in PRESETS {
+        assert_ne!(p.endpoint, "https://api.storyteller.ai");
+    }
 }
 
 #[test]

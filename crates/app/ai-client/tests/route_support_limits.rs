@@ -23,9 +23,9 @@ fn more_of_an_input_than_a_listed_model_takes_is_refused_at_plan() {
     let cap = "image.generate";
     let shared = saved_at(
         &dir,
-        "artcraft-omni",
+        "bfl",
         LOOPBACK,
-        "nano_banana",
+        "flux-3-image",
         cap,
         json!({"prompt": 2}),
     );
@@ -48,9 +48,9 @@ fn a_request_input_the_listed_model_refuses_is_refused_at_plan() {
     let cap = "image.generate";
     let shared = saved_at(
         &dir,
-        "artcraft-omni",
+        "bfl",
         LOOPBACK,
-        "nano_banana",
+        "flux-3-image",
         cap,
         json!({"prompt": 1, "mask": 1}),
     );
@@ -74,12 +74,6 @@ fn a_request_input_the_listed_model_refuses_is_refused_at_plan() {
 #[test]
 fn a_built_in_adapter_refuses_an_address_it_would_not_use() {
     let cases = [
-        (
-            "artcraft-omni",
-            "nano_banana",
-            "image.generate",
-            "https://api.storyteller.ai",
-        ),
         (
             "bfl",
             "flux-3-image",
@@ -236,7 +230,7 @@ fn a_refused_choice_does_not_rewrite_the_store() {
     let cap = "image.generate";
     let shared = saved_at(
         &dir,
-        "artcraft-omni",
+        "bfl",
         LOOPBACK,
         "not_a_real_model",
         cap,
@@ -277,9 +271,9 @@ fn options_outputs_and_streaming_the_listed_model_refuses_are_refused_at_plan() 
     let cap = "image.generate";
     let shared = saved_at(
         &dir,
-        "artcraft-omni",
+        "bfl",
         LOOPBACK,
-        "nano_banana",
+        "flux-3-image",
         cap,
         json!({"prompt": 1}),
     );

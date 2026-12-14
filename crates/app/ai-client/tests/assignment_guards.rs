@@ -71,12 +71,12 @@ fn reported_store(dir: &tempfile::TempDir) -> SharedStore {
     )
 }
 
-/// A model the Omni adapter does not serve is refused with the file's bytes unchanged, whether it
+/// A model the adapter does not serve is refused with the file's bytes unchanged, whether it
 /// was listed or the person declared it, and its standing says it cannot be used.
 #[test]
 fn assigning_a_route_the_adapter_refuses_is_refused() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "not_a_real_model");
+    let shared = saved(&dir, "bfl", "not_a_real_model");
     let desk = desk(&shared);
     let before = bytes(&shared);
     for ability in [Ability::AlreadyListed, declared()] {

@@ -73,7 +73,7 @@ impl ArtCraftProvider {
         let base = base_url.trim_end_matches('/');
         !base.contains(['?', '#'])
             && Endpoint::parse(base)
-                .is_ok_and(|e| e.is_loopback() || base == "https://api.storyteller.ai")
+                .is_ok_and(|e| e.is_loopback() || base == "https://api.storyteller.invalid")
     }
 
     /// Checks the key is one line and the address is one [`address_allowed`](Self::address_allowed)

@@ -1,4 +1,4 @@
-//! What the Craft apps can do with AI, and what a computer still needs to do it.
+//! What the Snipe apps can do with AI, and what a computer still needs to do it.
 //!
 //! The launcher shows [`Feature`]s, not providers. Each feature names the tools it powers in the
 //! apps, a local recipe (model files and node packs for ComfyUI) where one has been worked out,

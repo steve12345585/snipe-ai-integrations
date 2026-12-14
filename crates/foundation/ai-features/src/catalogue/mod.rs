@@ -70,9 +70,9 @@ fn try_builtin() -> Option<Vec<Feature>> {
         "image.segment",
     )?;
     select.uses = uses(&[
-        ("PhotoCraft", "Select Subject and Object Selection"),
-        ("LightCraft", "Subject, sky and people masks"),
-        ("EffectCraft", "Roto and matte"),
+        ("SnipePhoto", "Select Subject and Object Selection"),
+        ("SnipeLight", "Subject, sky and people masks"),
+        ("SnipeFX", "Roto and matte"),
     ]);
     select.inputs = vec![InputRole::Source, InputRole::Prompt];
     select.locals = vec![sam21(), sam3()];
@@ -84,7 +84,7 @@ fn try_builtin() -> Option<Vec<Feature>> {
         "image.matte",
     )?;
     background.inputs = vec![InputRole::Source];
-    background.uses = uses(&[("PhotoCraft", "Remove Background")]);
+    background.uses = uses(&[("SnipePhoto", "Remove Background")]);
     // Built in only: InSPyReNet (Burn, any graphics card) and BEN2 + ViTMatte (rten, on the
     // processor); no hosted route yet.
     background.locals = vec![inspyrenet(), ben2_vitmatte()];
@@ -97,8 +97,8 @@ fn try_builtin() -> Option<Vec<Feature>> {
     )?;
     remove.inputs = vec![InputRole::Source, InputRole::Mask];
     remove.uses = uses(&[
-        ("PhotoCraft", "Remove tool"),
-        ("LightCraft", "Generative remove"),
+        ("SnipePhoto", "Remove tool"),
+        ("SnipeLight", "Generative remove"),
     ]);
 
     let mut fill = feature(
@@ -108,27 +108,22 @@ fn try_builtin() -> Option<Vec<Feature>> {
         "image.inpaint",
     )?;
     fill.inputs = vec![InputRole::Source, InputRole::Mask, InputRole::Prompt];
-    fill.uses = uses(&[("PhotoCraft", "Generative Fill")]);
+    fill.uses = uses(&[("SnipePhoto", "Generative Fill")]);
     fill.cloud = vec![
         cloud(
             "openai",
             "OpenAI image editing",
-            "Your own OpenAI key, billed by OpenAI. Used live from PhotoCraft.",
+            "Your own OpenAI key, billed by OpenAI. Used live from SnipePhoto.",
         ),
         cloud(
             "bfl",
             "Black Forest Labs FLUX.1 Fill",
-            "Your own BFL key, billed by Black Forest Labs. Used live from PhotoCraft.",
+            "Your own BFL key, billed by Black Forest Labs. Used live from SnipePhoto.",
         ),
         cloud(
             "gemini",
             "Google Gemini (Nano Banana)",
             "Your own Google AI Studio key, billed by Google. Prompt-guided editing: Gemini takes no mask, so it is shown the selection as a second picture and may change the picture outside it (keep only the selected part). Built and tested offline only.",
-        ),
-        cloud(
-            "artcraft-omni",
-            "ArtCraft",
-            "Staff-enabled API key. Whether a subscription covers it is unverified. Nano Banana is shown the selection as a second picture and may change the picture outside it (keep only the selected part). Nano Banana 2 was run once from PhotoCraft and its result did not blend well; Nano Banana and Nano Banana Pro were not run live.",
         ),
     ];
 
@@ -139,7 +134,7 @@ fn try_builtin() -> Option<Vec<Feature>> {
         "image.outpaint",
     )?;
     expand.inputs = vec![InputRole::Source, InputRole::Prompt];
-    expand.uses = uses(&[("PhotoCraft", "Generative Expand")]);
+    expand.uses = uses(&[("SnipePhoto", "Generative Expand")]);
 
     let mut extend = feature(
         "extend-sequence",
@@ -149,8 +144,8 @@ fn try_builtin() -> Option<Vec<Feature>> {
     )?;
     extend.inputs = vec![InputRole::Source, InputRole::Prompt];
     extend.uses = uses(&[
-        ("FilmCraft", "Generative video"),
-        ("EffectCraft", "Generative video"),
+        ("SnipeFilm", "Generative video"),
+        ("SnipeFX", "Generative video"),
     ]);
 
     let mut image = feature(
@@ -161,9 +156,9 @@ fn try_builtin() -> Option<Vec<Feature>> {
     )?;
     image.inputs = vec![InputRole::Prompt];
     image.uses = uses(&[
-        ("PhotoCraft", "Generate Image"),
-        ("DesignCraft", "Image generation"),
-        ("DeckCraft", "Slide images"),
+        ("SnipePhoto", "Generate Image"),
+        ("SnipeDesign", "Image generation"),
+        ("SnipeDeck", "Slide images"),
     ]);
     image.cloud = vec![
         cloud("openai", "OpenAI", "Your own OpenAI key, billed by OpenAI."),
@@ -177,11 +172,6 @@ fn try_builtin() -> Option<Vec<Feature>> {
             "Google Gemini image (Nano Banana)",
             "Express-mode API key only. The key cannot be tested without a paid request.",
         ),
-        cloud(
-            "artcraft-omni",
-            "ArtCraft",
-            "Staff-enabled API key. Whether a subscription covers it is unverified.",
-        ),
     ];
 
     let mut video = feature(
@@ -192,8 +182,8 @@ fn try_builtin() -> Option<Vec<Feature>> {
     )?;
     video.inputs = vec![InputRole::Prompt];
     video.uses = uses(&[
-        ("FilmCraft", "Generative video"),
-        ("EffectCraft", "Generative video"),
+        ("SnipeFilm", "Generative video"),
+        ("SnipeFX", "Generative video"),
     ]);
     video.cloud = vec![
         cloud(
@@ -205,11 +195,6 @@ fn try_builtin() -> Option<Vec<Feature>> {
             "seedance",
             "Seedance (BytePlus ModelArk)",
             "Text to video with your BytePlus ModelArk key.",
-        ),
-        cloud(
-            "artcraft-omni",
-            "ArtCraft",
-            "Staff-enabled API key. Whether a subscription covers it is unverified.",
         ),
     ];
 

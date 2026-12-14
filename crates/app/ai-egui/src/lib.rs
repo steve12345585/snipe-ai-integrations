@@ -1,6 +1,6 @@
 //! Shared egui widgets for the Craft AI layer.
 //!
-//! Widgets that every egui Craft app mounts the same way, so the AI experience is identical
+//! Widgets that every egui Snipe app mounts the same way, so the AI experience is identical
 //! across the suite:
 //!
 //! | Widget | Reports |

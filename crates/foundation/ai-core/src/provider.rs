@@ -36,8 +36,8 @@ pub trait Provider: Send + Sync {
     /// can pass while the caller waits (the server's limit, or jobs that end on their own). A
     /// limit that only the caller can clear, by polling or collecting a result, is `Quota`. The client sends again after a
     /// rate limit on that promise. An adapter that sends more than one call here must not return
-    /// `RateLimited` once a job exists. Files it uploaded on the way may stay on the account (the
-    /// ArtCraft adapter's input pictures, which its API cannot delete), and a retry may upload them
+    /// `RateLimited` once a job exists. Files it uploaded on the way may stay on the account (an
+    /// adapter's input pictures where its API cannot delete them), and a retry may upload them
     /// again. An adapter that sends from a worker after `submit` returns retries its own refused
     /// send (see `Backoff`).
     fn submit(&self, model: &ModelId, request: &Request) -> Result<JobId, AiError>;

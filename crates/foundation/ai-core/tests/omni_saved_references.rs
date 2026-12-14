@@ -1,15 +1,20 @@
 //! An ArtCraft Omni fill saved before reference pictures were mapped gains them, as an optional
 //! input, when the store is read. Nothing it already says is changed.
 use craft_ai_core::{
-    CapabilityId, CapabilitySpec, ConnectionDraft, InputRole, ModelId, PRESETS, StoreFile,
+    CapabilityId, CapabilitySpec, InputRole, ModelId, StoreFile,
 };
 
-/// The Omni preset as the form would save it, with its fill spec replaced by `fill`.
+/// A retired `artcraft-omni` connection as an older build's store would hold it, with its
+/// `nano_banana_2` fill spec replaced by `fill`.
 fn saved_with_fill(fill: CapabilitySpec) -> craft_ai_core::Connection {
-    let preset = PRESETS.iter().find(|p| p.key == "artcraft-omni").unwrap();
-    let mut draft = ConnectionDraft::from_preset(preset);
-    draft.key = "fixture-only-key".to_owned();
-    let mut c = draft.prepare(&[]).unwrap().connection;
+    let mut c: craft_ai_core::Connection = serde_json::from_value(serde_json::json!({
+        "id": "omni", "label": "Omni", "provider": "artcraft-omni",
+        "endpoint": "https://api.storyteller.ai", "locality": "remote",
+        "auth": {"kind": "api_key", "secret": "omni.key"},
+        "billing": "unknown", "models": []
+    }))
+    .unwrap();
+    c.models = craft_ai_core::artcraft_omni_models();
     c.models.retain(|m| m.id.as_str() == "nano_banana_2");
     let specs = &mut c.models[0].capabilities;
     specs.retain(|s| s.capability != fill.capability);

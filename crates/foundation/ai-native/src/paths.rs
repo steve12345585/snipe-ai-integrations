@@ -3,9 +3,9 @@
 //!
 //! | OS | Directory |
 //! |---|---|
-//! | Windows | `%LOCALAPPDATA%\ArtCraft\ai` |
-//! | macOS | `~/Library/Application Support/ArtCraft/ai` |
-//! | Linux | `$XDG_CONFIG_HOME/ArtCraft/ai` (default `~/.config/ArtCraft/ai`) |
+//! | Windows | `%LOCALAPPDATA%\Snipe\ai` |
+//! | macOS | `~/Library/Application Support/Snipe/ai` |
+//! | Linux | `$XDG_CONFIG_HOME/Snipe/ai` (default `~/.config/Snipe/ai`) |
 //!
 //! Local, not roaming, on Windows: the connections list should not follow a user to another
 //! machine where the keychain entries it points at do not exist.
@@ -38,7 +38,7 @@ pub fn ai_dir() -> Option<PathBuf> {
 fn pick_dir(over: Option<PathBuf>, base: Option<PathBuf>) -> Option<PathBuf> {
     match over {
         Some(p) if !p.as_os_str().is_empty() => Some(p),
-        _ => base.map(|b| b.join("ArtCraft").join("ai")),
+        _ => base.map(|b| b.join("Snipe").join("ai")),
     }
 }
 
@@ -74,7 +74,7 @@ pub fn specs_dir() -> Option<PathBuf> {
 }
 
 /// The model folder the launcher proposes when a person has none: `models` beside the `ai`
-/// directory (so `%LOCALAPPDATA%\\ArtCraft\\models` on Windows). It is only a suggestion; the person
+/// directory (so `%LOCALAPPDATA%\\Snipe\\models` on Windows). It is only a suggestion; the person
 /// can choose any folder instead, and nothing is created until they accept it.
 pub fn suggested_models_dir() -> Option<PathBuf> {
     pick_models(
@@ -86,7 +86,7 @@ pub fn suggested_models_dir() -> Option<PathBuf> {
 fn pick_models(over: Option<PathBuf>, base: Option<PathBuf>) -> Option<PathBuf> {
     match over {
         Some(p) if !p.as_os_str().is_empty() => Some(p.join("models")),
-        _ => base.map(|b| b.join("ArtCraft").join("models")),
+        _ => base.map(|b| b.join("Snipe").join("models")),
     }
 }
 
@@ -103,7 +103,7 @@ mod tests {
         );
         assert_eq!(
             pick_dir(Some(PathBuf::new()), base),
-            Some(PathBuf::from("/cfg").join("ArtCraft").join("ai"))
+            Some(PathBuf::from("/cfg").join("Snipe").join("ai"))
         );
         assert_eq!(pick_dir(None, None), None);
     }
@@ -112,7 +112,7 @@ mod tests {
     fn the_suggested_models_folder_sits_beside_the_ai_folder() {
         assert_eq!(
             pick_models(None, Some(PathBuf::from("/cfg"))),
-            Some(PathBuf::from("/cfg").join("ArtCraft").join("models"))
+            Some(PathBuf::from("/cfg").join("Snipe").join("models"))
         );
         assert_eq!(
             pick_models(Some(PathBuf::from("/x")), Some(PathBuf::from("/cfg"))),
@@ -121,7 +121,7 @@ mod tests {
         );
         assert_eq!(
             pick_models(Some(PathBuf::new()), Some(PathBuf::from("/cfg"))),
-            Some(PathBuf::from("/cfg").join("ArtCraft").join("models"))
+            Some(PathBuf::from("/cfg").join("Snipe").join("models"))
         );
         assert_eq!(pick_models(None, None), None);
     }

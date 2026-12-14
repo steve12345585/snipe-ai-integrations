@@ -1,17 +1,15 @@
-//! One real run of the hosted flow against OpenAI, or against ArtCraft Omni with `omni`, using the
-//! key the launcher saved in the OS keychain. Costs real (small) money for `text`, `image` and
-//! `omni`; `probe` only lists models.
+//! One real run of the hosted flow against OpenAI, using the
+//! key the launcher saved in the OS keychain. Costs real (small) money for `text` and `image`;
+//! `probe` only lists models.
 //!
 //! ```text
 //! cargo run -p craft-ai-client --example live_openai -- probe
 //! cargo run -p craft-ai-client --example live_openai -- text
 //! cargo run -p craft-ai-client --example live_openai -- image <out.png>
 //! cargo run -p craft-ai-client --example live_openai -- text --record <runs.jsonl>
-//! cargo run -p craft-ai-client --example live_openai -- omni --connection <id> --record <runs.jsonl>
 //! ```
 //!
-//! `omni` asks the saved ArtCraft Omni connection for one `nano_banana` image from a fixed prompt.
-//! Omni returns the image as a link, which is reported by type only and never kept. `--connection`
+//! `--connection`
 //! picks one saved connection by id when several use the same service; without it the first
 //! enabled one is used.
 //!
@@ -62,7 +60,7 @@ impl Say {
     }
 }
 
-/// Runs the chosen mode (`probe`, `text`, `image` or `omni`) on a copy of the store, prints what
+/// Runs the chosen mode (`probe`, `text` or `image`) on a copy of the store, prints what
 /// happened through `Say`, appends a run record when `--record` is given, then proves the real
 /// store and every written file are free of the key.
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -79,11 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
     let before = std::fs::read(real.path())?;
     let store = real.load()?;
-    let (service, name) = if mode == "omni" {
-        ("artcraft-omni", "ArtCraft Omni")
-    } else {
-        ("openai", "OpenAI")
-    };
+    let (service, name) = ("openai", "OpenAI");
     let connection = store
         .connections
         .iter()
@@ -111,22 +105,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     say.line("key in the OS keychain: yes");
 
-    // Step 1, free: ask the service which models this key can use. Omni has no free key test, so
-    // its saved list is used as it stands; the run itself is what checks it.
-    let models = if mode == "omni" {
-        connection.models.clone()
-    } else {
-        ProviderFactory::probing()
-            .build(&connection, Some(SecretString::new(key.expose())))?
-            .models()?
-    };
+    // Step 1, free: ask the service which models this key can use.
+    let models = ProviderFactory::probing()
+        .build(&connection, Some(SecretString::new(key.expose())))?
+        .models()?;
     say.line(format!(
         "models this key offers that the layer understands: {}",
         models.len()
     ));
     let wanted: &[&str] = match mode {
         "image" => &["gpt-image-1-mini", "gpt-image-1"],
-        "omni" => &["nano_banana"],
         _ => &["gpt-4o-mini", "gpt-4.1-mini", "gpt-4o"],
     };
     let model = wanted
@@ -156,7 +144,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             c.models = listed;
         }
     })?;
-    let (capability, label, inputs) = if mode == "image" || mode == "omni" {
+    let (capability, label, inputs) = if mode == "image" {
         ("image.generate", "Smoke: image", vec![InputRole::Prompt])
     } else {
         ("text.complete", "Smoke: text", vec![InputRole::Prompt])
@@ -203,12 +191,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             )
             .with_param("size", serde_json::json!("1024x1024"))
             .with_param("quality", serde_json::json!("low"))
-    } else if mode == "omni" {
-        // The Omni adapter maps no generation parameters, so none are sent.
-        Request::new(role.capability.clone()).with_input(
-            InputRole::Prompt,
-            Payload::text("a plain red circle on a white background"),
-        )
     } else {
         Request::new(role.capability.clone())
             .with_input(

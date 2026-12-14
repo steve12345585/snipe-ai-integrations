@@ -3,7 +3,7 @@
 //! The launcher stores a connection with a `provider` name (`openai`, `ollama`, ...). The factory
 //! maps that name to code. The built-in names all use the OpenAI-compatible adapter; an app or a
 //! test can [`register`](ProviderFactory::register) more, which is how new adapters (fal,
-//! ComfyUI, the ArtCraft API) plug in without the client changing.
+//! ComfyUI, fal) plug in without the client changing.
 //!
 //! The key arrives here already fetched and is handed straight to the adapter. It is not stored in
 //! the factory.
@@ -15,7 +15,6 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_artcraft::{ArtCraftConfig, ArtCraftProvider};
 use craft_ai_bfl::{BflConfig, BflProvider};
 use craft_ai_core::{AiError, Backoff, Connection, Locality, Provider, SecretString};
 use craft_ai_features::GpuVendor;
@@ -132,24 +131,6 @@ impl ProviderFactory {
                 build_openai(c, s, timeouts, Backoff::STANDARD)
             });
         }
-        f.register("artcraft-omni", move |c, s| {
-            let base = c
-                .endpoint
-                .as_deref()
-                .ok_or_else(|| AiError::invalid("ArtCraft Omni API address is required"))?;
-            let key = s.ok_or_else(|| {
-                AiError::new(
-                    craft_ai_core::ErrorKind::Auth,
-                    "ArtCraft Omni API key is required",
-                )
-            })?;
-            let mut cfg = ArtCraftConfig::new(base, key);
-            if let Some((connect, request)) = timeouts {
-                cfg.connect_timeout = connect;
-                cfg.request_timeout = request;
-            }
-            Ok(Arc::new(ArtCraftProvider::new(cfg)?))
-        });
         f.register("bfl", move |c, s| {
             let base = c
                 .endpoint
@@ -299,7 +280,7 @@ impl ProviderFactory {
         self
     }
 
-    /// Opt in to durable local copies of hosted results. Providers such as BFL, ArtCraft and
+    /// Opt in to durable local copies of hosted results. Providers such as BFL and
     /// Seedance answer with a link that expires; with this set, every provider the factory builds
     /// downloads such a link into `dir` as the job finishes and returns a `file:` handle. The
     /// app owns the directory and its cleanup. A failed copy leaves the original link and adds a
@@ -336,12 +317,7 @@ impl ProviderFactory {
     /// model rule and job are fixed. Those that take any model the service offers, and adapters
     /// added later, stay untested.
     fn declare_built_in_support(&mut self) {
-        let lists: [(&str, Vec<_>, AddressRule); 3] = [
-            (
-                "artcraft-omni",
-                ArtCraftProvider::documented_models(),
-                ArtCraftProvider::address_allowed,
-            ),
+        let lists: [(&str, Vec<_>, AddressRule); 2] = [
             ("bfl", BflProvider::catalog(), BflProvider::address_allowed),
             (
                 "seedance",
@@ -524,14 +500,6 @@ mod tests {
             assert!(f.knows(n), "{n}");
         }
         assert!(!f.knows("fal"));
-    }
-
-    /// ArtCraft by API key has an adapter; ArtCraft by account sign-in has none.
-    #[test]
-    fn artcraft_api_key_has_a_real_adapter_but_account_access_does_not() {
-        let f = ProviderFactory::standard();
-        assert!(f.knows("artcraft-omni"));
-        assert!(!f.knows("artcraft-account"));
     }
 
     /// An unknown provider's error names both the provider and the connection.

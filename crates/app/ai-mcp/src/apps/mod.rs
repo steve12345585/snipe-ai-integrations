@@ -1,4 +1,4 @@
-//! The gateway to the Craft apps: one MCP entry for every installed app.
+//! The gateway to the Snipe apps: one MCP entry for every installed app.
 //!
 //! Each app already has its own MCP server (`<app>-cli mcp`). Listing all of their tools at once
 //! would fill much of an agent's context, so the gateway offers four tools instead
@@ -32,11 +32,11 @@ pub const DEFAULT_CALL_TIMEOUT: Duration = Duration::from_secs(600);
 pub const MAX_CALL_TIMEOUT: Duration = Duration::from_secs(3600);
 
 type Connector = dyn Fn(&AppEntry) -> Result<Conn, String> + Send + Sync;
-/// Whether the person still lets agents use the Craft apps ([`registry::switched_on`]).
+/// Whether the person still lets agents use the Snipe apps ([`registry::switched_on`]).
 type Switch = dyn Fn() -> bool + Send + Sync;
 
 /// What an agent is told while the launcher's switch is off.
-pub const SWITCHED_OFF: &str = "AI agents are turned off for the Craft apps. Turn on ArtCraft Launcher › Settings › AI agents › Let AI agents use Craft apps, then try again.";
+pub const SWITCHED_OFF: &str = "AI agents are turned off for the Snipe apps. Turn on Snipe Hub › Settings › AI agents › Let AI agents use Snipe apps, then try again.";
 /// One app's tools, or why they could not be read.
 type ToolList = Result<Arc<Vec<Value>>, String>;
 
@@ -173,7 +173,7 @@ impl Hub {
         self.apps.iter().position(|a| a.id == id).ok_or_else(|| {
             let known: Vec<&str> = self.apps.iter().map(|a| a.id.as_str()).collect();
             if known.is_empty() {
-                format!("no Craft app is available to agents (asked for `{app}`); turn agents on in the ArtCraft Launcher")
+                format!("no Snipe app is available to agents (asked for `{app}`); turn agents on in Snipe Hub")
             } else {
                 format!("no app `{app}`; available: {}", known.join(", "))
             }

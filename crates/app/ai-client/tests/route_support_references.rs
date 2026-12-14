@@ -1,5 +1,5 @@
-//! What each fill service's route check says about reference pictures: Gemini and Omni state no
-//! count of their own (the service judges it), FLUX.1 Fill takes none. The check reads no key and builds no provider.
+//! What each fill service's route check says about reference pictures: Gemini states no
+//! count of its own (the service judges it), FLUX.1 Fill takes none. The check reads no key and builds no provider.
 
 use craft_ai_client::{ProviderFactory, RouteQuery, RouteSupport};
 use craft_ai_core::model::InputRole;
@@ -46,21 +46,6 @@ fn refused(s: &RouteSupport) -> bool {
 fn gemini_states_no_reference_count() {
     let c = connection("gemini", "https://generativelanguage.googleapis.com/v1beta");
     for model in ["gemini-3-pro-image", "gemini-3.1-flash-lite-image"] {
-        for n in [0, 1, 20] {
-            assert_eq!(
-                ask(&c, model, &fill(n)),
-                RouteSupport::Supported,
-                "{model} {n}"
-            );
-        }
-    }
-}
-
-/// Omni's Banana models are supported with no references and with many.
-#[test]
-fn omni_states_no_reference_count() {
-    let c = connection("artcraft-omni", "https://api.storyteller.ai");
-    for model in ["nano_banana", "nano_banana_2", "nano_banana_pro"] {
         for n in [0, 1, 20] {
             assert_eq!(
                 ask(&c, model, &fill(n)),

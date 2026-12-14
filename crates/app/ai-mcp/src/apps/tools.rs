@@ -14,7 +14,7 @@ pub fn definitions() -> Vec<Value> {
     vec![
         json!({
             "name": LIST_APPS,
-            "description": "List the Craft apps (PhotoCraft, FilmCraft, WordCraft, ...) you can use here. Start here.",
+            "description": "List the Snipe apps (SnipePhoto, SnipeFilm, SnipeDeck, ...) you can use here. Start here.",
             "inputSchema": {"type": "object", "properties": {}},
             "annotations": {"readOnlyHint": true},
         }),

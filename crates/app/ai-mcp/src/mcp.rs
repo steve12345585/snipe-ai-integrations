@@ -27,7 +27,7 @@ impl McpState {
         Self::default()
     }
 
-    /// Offer the gateway to the Craft apps.
+    /// Offer the gateway to the Snipe apps.
     #[must_use]
     pub fn with_apps(mut self, hub: Arc<Hub>) -> Self {
         self.apps = Some(hub);
@@ -120,7 +120,7 @@ fn initialize(request: &Value) -> Value {
         "protocolVersion": version,
         "capabilities": { "tools": { "listChanged": false } },
         "serverInfo": { "name": "craft-ai-mcp", "version": env!("CARGO_PKG_VERSION") },
-        "instructions": "Craft apps (PhotoCraft, FilmCraft, WordCraft, ...). Start with craft_list_apps, find a tool with craft_find_tools, read its parameters with craft_describe_tool, run it with craft_call_tool.",
+        "instructions": "Snipe apps (SnipePhoto, SnipeFilm, SnipeDeck, ...). Start with craft_list_apps, find a tool with craft_find_tools, read its parameters with craft_describe_tool, run it with craft_call_tool.",
     })
 }
 

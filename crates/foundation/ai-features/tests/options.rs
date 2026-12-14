@@ -40,15 +40,6 @@ fn a_service_unlocks_every_tool_that_names_it_once() {
     let gemini = options.iter().find(|o| o.id == "service:gemini").unwrap();
     assert_eq!(gemini.unlocks, ["generative-fill"]);
     assert_eq!(gemini.title, "Google Gemini");
-    // Omni runs Generative fill too, so its setup offers it beside generation.
-    let omni = options
-        .iter()
-        .find(|o| o.id == "service:artcraft-omni")
-        .unwrap();
-    assert_eq!(
-        omni.unlocks,
-        ["generative-fill", "generate-image", "generate-video"]
-    );
 }
 
 #[test]

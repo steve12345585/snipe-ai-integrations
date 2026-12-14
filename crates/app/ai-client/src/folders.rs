@@ -131,7 +131,7 @@ impl FolderDesk {
         let suggested = suggested.ok_or_else(|| {
             AiError::invalid("this computer gives no place for app files; choose a model folder")
         })?;
-        Ok(self.add_new(&suggested, Some("ArtCraft models"))?.folder)
+        Ok(self.add_new(&suggested, Some("Snipe models"))?.folder)
     }
 
     /// [`ensure_default`](Self::ensure_default) with the suggested folder given. Returns the
@@ -141,7 +141,7 @@ impl FolderDesk {
         if let Some(folder) = self.chosen_default()? {
             return Ok(folder);
         }
-        Ok(self.add_new(suggested, Some("ArtCraft models"))?.folder)
+        Ok(self.add_new(suggested, Some("Snipe models"))?.folder)
     }
 
     /// Returns only an explicitly selected default, never a merely linked folder.

@@ -2,7 +2,7 @@
 //! and a way to change that or open the launcher.
 //!
 //! The widget reports what the user asked for; the app acts on it (`AiClient::bind`,
-//! `clear_binding`, launching the ArtCraft Launcher, or showing the [`ConnectionPanel`]
+//! `clear_binding`, launching Snipe Hub, or showing the [`ConnectionPanel`]
 //! (crate::ConnectionPanel) when the app offers to add a connection itself). Connections are
 //! normally entered once, in the launcher; the panel writes to the same store, so nothing differs
 //! afterwards.
@@ -16,7 +16,7 @@ use crate::text;
 /// What the user asked for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum StatusAction {
-    /// Open the ArtCraft Launcher so the user can add or fix a connection.
+    /// Open Snipe Hub so the user can add or fix a connection.
     OpenLauncher,
     /// Use this model for this app's feature.
     Pick {

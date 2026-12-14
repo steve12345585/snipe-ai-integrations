@@ -63,15 +63,6 @@ pub const PRESETS: &[Preset] = &[
         note: "Gemini image generation. API key only; full Vertex uses different credentials. Key cannot be tested without a paid request.",
     },
     Preset {
-        key: "artcraft-omni",
-        name: "ArtCraft Omni API key",
-        provider: "artcraft-omni",
-        endpoint: "https://api.storyteller.ai",
-        billing: Billing::Unknown,
-        needs_key: true,
-        note: "Staff-enabled API key for ArtCraft image and video generation. Subscription allowance is unverified; no free key test is documented.",
-    },
-    Preset {
         key: "ollama",
         name: "Ollama",
         provider: "ollama",
@@ -120,9 +111,6 @@ pub const PRESETS: &[Preset] = &[
 
 /// The fixed model list a built-in preset offers before its connection is tested.
 pub(super) fn preset_models(preset: &Preset) -> Vec<ModelInfo> {
-    if preset.key == "artcraft-omni" {
-        return super::omni_models::documented();
-    }
     // Vertex express does not offer a known free key probe. Seed the documented model as
     // unverified so it can be bound without pretending the Test button has reached Google.
     if preset.key != "vertex-express" {

@@ -188,7 +188,7 @@ validated_string!(
     validate_id
 );
 validated_string!(
-    /// One Craft app, such as `photocraft`.
+    /// One Snipe app, such as `snipephoto`.
     AppId,
     validate_id
 );

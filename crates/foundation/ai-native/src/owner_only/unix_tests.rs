@@ -25,7 +25,7 @@ fn record() -> HistoryRecord {
 fn new_folders_are_private_and_existing_ones_are_left_alone() {
     let dir = tempfile::tempdir().unwrap();
     fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o755)).unwrap();
-    let outer = dir.path().join("ArtCraft");
+    let outer = dir.path().join("Snipe");
     let inner = outer.join("ai");
     create_dir_all(&inner).unwrap();
     assert_eq!(mode(&outer), 0o700);

@@ -1,4 +1,4 @@
-//! Which Craft apps the gateway can reach: the ArtCraft Launcher's app list, read through
+//! Which Snipe apps the gateway can reach: Snipe Hub's app list, read through
 //! `craft-ai-agents`, which the launcher writes it with and every app checks it with. The list is
 //! also the person's consent: without it the gateway offers no app, and it asks again before every
 //! tool call ([`switched_on`]), so turning the switch off stops a gateway a client already runs.

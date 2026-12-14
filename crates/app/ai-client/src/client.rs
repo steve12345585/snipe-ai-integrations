@@ -1,6 +1,6 @@
 //! [`AiClient`]: what an app calls.
 //!
-//! One flow for every Craft app, matching the adapter checklist:
+//! One flow for every Snipe app, matching the adapter checklist:
 //!
 //! 1. [`status`](AiClient::status): is this feature usable? Gives a plain reason when it is not
 //!    (no model chosen, connection switched off, key missing), so the app can grey the feature out

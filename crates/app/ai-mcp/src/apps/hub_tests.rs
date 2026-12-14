@@ -244,7 +244,7 @@ fn no_apps_says_how_to_turn_them_on() {
         out["content"][0]["text"]
             .as_str()
             .unwrap()
-            .contains("ArtCraft Launcher")
+            .contains("Snipe Hub")
     );
 }
 

@@ -1,6 +1,6 @@
 //! Identify media by its first bytes, never by a label a server chose.
 //!
-//! Only formats the Craft apps can use are recognised. Anything else (an HTML error page, a JSON
+//! Only formats the Snipe apps can use are recognised. Anything else (an HTML error page, a JSON
 //! body, a truncated file) returns `None`, which the caller treats as "not the media we asked for".
 
 /// Bytes the caller must have read before calling [`media_type`].

@@ -1,8 +1,8 @@
 //! The `craft-ai-mcp` command line, as a library function so other programs can ship the same
-//! binary (the ArtCraft Launcher builds its own `craft-ai-mcp` with it).
+//! binary (Snipe Hub builds its own `craft-ai-mcp` with it).
 //!
 //! `craft-ai-mcp --stdio` serves MCP on stdin and stdout, the way desktop MCP clients start a
-//! local server: the gateway to the Craft apps listed in `ArtCraft/mcp/apps.json`
+//! local server: the gateway to the Snipe apps listed in `Snipe/mcp/apps.json`
 //! ([`crate::apps::registry`]). There is no network listener: the client owns the process, so
 //! nothing else on the computer can reach it.
 

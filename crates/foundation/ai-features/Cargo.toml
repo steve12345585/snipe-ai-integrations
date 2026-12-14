@@ -1,6 +1,6 @@
 [package]
 name = "craft-ai-features"
-description = "What the Craft apps can do with AI, how each tool can be run, and what a machine still needs. Wasm-safe."
+description = "What the Snipe apps can do with AI, how each tool can be run, and what a machine still needs. Wasm-safe."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -26,7 +26,7 @@ pub struct Bounds {
 }
 
 impl Bounds {
-    /// Whether a `width` Ã— `height` picture is non-empty and within the bounds.
+    /// Whether a `width` × `height` picture is non-empty and within the bounds.
     pub fn fits(&self, width: u32, height: u32) -> bool {
         width != 0
             && height != 0
@@ -173,7 +173,7 @@ pub fn binary(data: &[u8], bounds: Bounds) -> Result<(Vec<u8>, u32, u32), AiErro
     let mut translucent = false;
     if reader.info().interlaced {
         // shortcut: an interlaced mask is decoded whole, because its rows arrive in seven
-        // partial passes. Masks from the Craft apps are not interlaced; stream these too if one
+        // partial passes. Masks from the Snipe apps are not interlaced; stream these too if one
         // ever is.
         let mut buffer = vec![0u8; reader.output_buffer_size().ok_or_else(bad_mask)?];
         let frame = reader.next_frame(&mut buffer).map_err(|_| bad_mask())?;

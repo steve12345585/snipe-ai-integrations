@@ -84,7 +84,7 @@ pub fn secret_for(
             Err(AiError::new(
                 ErrorKind::Auth,
                 format!(
-                    "no {route} is saved for connection \"{}\"; add it in the ArtCraft Launcher",
+                    "no {route} is saved for connection \"{}\"; add it in Snipe Hub",
                     connection.label
                 ),
             ))

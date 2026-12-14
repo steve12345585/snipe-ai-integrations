@@ -1,4 +1,4 @@
-//! Shared data model for AI in the Craft apps: connections, models, capabilities, roles,
+//! Shared data model for AI in the Snipe apps: connections, models, capabilities, roles,
 //! requests, jobs, consent and the launcher's shared store.
 //!
 //! The initial contract has landed in `storytold/craft-libs`. This local copy retains newer

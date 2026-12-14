@@ -138,7 +138,7 @@ fn a_plan_the_app_cannot_run_is_blocked_as_unavailable() {
 fn the_suggested_folder_is_made_only_when_there_is_no_default() {
     let dir = tempfile::tempdir().unwrap();
     let desk = FolderDesk::new(SharedStore::new(dir.path().join("connections.json")));
-    let suggested = dir.path().join("ArtCraft").join("models");
+    let suggested = dir.path().join("Snipe").join("models");
     let made = desk.ensure_default_at(&suggested).unwrap();
     assert!(made.default && suggested.is_dir());
     assert_eq!(desk.list().unwrap().len(), 1);

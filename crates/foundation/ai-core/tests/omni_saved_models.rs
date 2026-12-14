@@ -2,8 +2,21 @@
 //! read, without its model list or anything else changing.
 use craft_ai_core::{CapabilityId, ConnectionDraft, ModelId, ModelInfo, PRESETS, StoreFile};
 
-/// A saved connection made from the preset `key`, as the form would save it.
+/// A saved connection made from the preset `key`, as the form would save it. The retired
+/// `artcraft-omni` provider is built straight from its documented model list, as an older
+/// build's store would still hold it.
 fn saved(key: &str, endpoint: &str) -> craft_ai_core::Connection {
+    if key == "artcraft-omni" {
+        let mut c: craft_ai_core::Connection = serde_json::from_value(serde_json::json!({
+            "id": "omni", "label": "Omni", "provider": "artcraft-omni",
+            "endpoint": endpoint, "locality": "remote",
+            "auth": {"kind": "api_key", "secret": "omni.key"},
+            "billing": "unknown", "models": []
+        }))
+        .unwrap();
+        c.models = craft_ai_core::artcraft_omni_models();
+        return c;
+    }
     let preset = PRESETS.iter().find(|p| p.key == key).unwrap();
     let mut draft = ConnectionDraft::from_preset(preset);
     draft.key = "fixture-only-key".to_owned();

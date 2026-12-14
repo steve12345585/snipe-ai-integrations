@@ -268,7 +268,7 @@ impl ToolDesk {
         Ok(done)
     }
 
-    /// Custom tool declarations shared with every Craft app; declaring one does not install an adapter.
+    /// Custom tool declarations shared with every Snipe app; declaring one does not install an adapter.
     pub fn custom_tools(&self) -> Result<Vec<Role>, AiError> {
         Ok(self.shared.load()?.custom_tools)
     }

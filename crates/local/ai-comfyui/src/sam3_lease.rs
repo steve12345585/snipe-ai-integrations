@@ -50,7 +50,7 @@ impl SlotLease {
         }
         Err(AiError::new(
             ErrorKind::RateLimited,
-            "All SAM 3 image slots on this server are in use by other Craft apps or documents. \
+            "All SAM 3 image slots on this server are in use by other Snipe apps or documents. \
              Close Object Selection in one of them and try again",
         ))
     }
@@ -66,7 +66,7 @@ impl SlotLease {
 }
 
 /// Where sessions keep their slot locks unless told otherwise: the person's AI folder, so every
-/// Craft app this user runs agrees on it and no other account can create it first.
+/// Snipe app this user runs agrees on it and no other account can create it first.
 pub(crate) fn default_dir() -> PathBuf {
     #[cfg(not(target_arch = "wasm32"))]
     let ai_dir = craft_ai_native::paths::ai_dir();

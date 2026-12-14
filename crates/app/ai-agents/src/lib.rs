@@ -1,6 +1,6 @@
-//! Whether a person lets AI agents use the Craft apps, and which apps they can reach.
+//! Whether a person lets AI agents use the Snipe apps, and which apps they can reach.
 //!
-//! One switch decides it: ArtCraft Launcher â€º Settings â€º AI agents â€º *Let AI agents use Craft
+//! One switch decides it: Snipe Hub › Settings › AI agents › *Let AI agents use Snipe
 //! apps*. While it is on, the launcher keeps an app list, [`APPS_FILE`] in [`agents_dir`]:
 //!
 //! ```json
@@ -14,7 +14,7 @@
 //! - the launcher writes it ([`write`], [`remove`]);
 //! - the MCP gateway (`craft-ai-mcp`) reads it to know which apps it may start ([`load`],
 //!   [`switched_on`]);
-//! - each Craft app asks whether it is allowed to take agents into its open window
+//! - each Snipe app asks whether it is allowed to take agents into its open window
 //!   ([`allowed`]): only while the list names it.
 //!
 //! Small on purpose (`serde`, `serde_json`, `dirs`), so every app can depend on it. Nothing here
@@ -48,7 +48,7 @@ const MAX_ID_LEN: usize = 40;
 /// Version of the [`APPS_FILE`] format.
 const APPS_VERSION: u32 = 1;
 
-/// The Craft apps that ship an MCP server through `<id>-cli mcp`, with their display names: the
+/// The Snipe apps that ship an MCP server through `<id>-cli mcp`, with their display names: the
 /// name a row without one gets.
 pub const KNOWN_APPS: &[(&str, &str)] = &[
     ("photocraft", "PhotoCraft"),
@@ -73,7 +73,7 @@ pub type Found = (Vec<AppEntry>, Vec<String>);
 /// One app agents can reach, and how to start its MCP server.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct AppEntry {
-    /// Lower-case id agents name the app by (`photocraft`).
+    /// Lower-case id agents name the app by (`snipephoto`).
     pub id: String,
     /// Display name (`PhotoCraft`).
     pub name: String,
@@ -100,12 +100,12 @@ struct RawEntry {
     args: Option<Vec<String>>,
 }
 
-/// The folder of the app list: [`DIR_ENV`], otherwise `ArtCraft/mcp` beside the AI layer's
-/// `ArtCraft/ai` in the per-user local configuration folder.
+/// The folder of the app list: [`DIR_ENV`], otherwise `Snipe/mcp` beside the AI layer's
+/// `Snipe/ai` in the per-user local configuration folder.
 pub fn agents_dir() -> Option<PathBuf> {
     match std::env::var_os(DIR_ENV) {
         Some(d) if !d.is_empty() => Some(PathBuf::from(d)),
-        _ => dirs::config_local_dir().map(|b| b.join("ArtCraft").join("mcp")),
+        _ => dirs::config_local_dir().map(|b| b.join("Snipe").join("mcp")),
     }
 }
 
@@ -263,7 +263,7 @@ mod tests {
     #[test]
     fn written_lists_read_back_and_removing_turns_agents_off() {
         let dir = tempfile::tempdir().unwrap();
-        let sub = dir.path().join("ArtCraft").join("mcp");
+        let sub = dir.path().join("Snipe").join("mcp");
         assert!(!switched_on_in(&sub));
         assert!(remove(&sub).is_ok(), "nothing to remove is fine");
         let apps = [entry("photocraft"), entry("filmcraft")];

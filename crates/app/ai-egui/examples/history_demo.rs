@@ -80,7 +80,7 @@ const SAMPLES: [Sample; 6] = [
         role: "Extend sequence",
         capability: "video.generate",
         model: "seedance-2.0",
-        connection: "ArtCraft",
+        connection: "Snipe",
         remote: true,
         cost: Some(420_000),
     },

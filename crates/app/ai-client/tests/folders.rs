@@ -246,13 +246,13 @@ fn the_extra_paths_file_is_not_written_through_a_planted_link() {
 fn a_proposed_folder_that_does_not_exist_yet_is_made_when_accepted() {
     let w = world();
     let d = desk(&w);
-    let proposed = w.models.path().join("ArtCraft").join("models");
+    let proposed = w.models.path().join("Snipe").join("models");
     assert!(
         d.add(&proposed, None).is_err(),
         "a plain add never creates anything"
     );
     assert!(!proposed.exists());
-    let added = d.add_new(&proposed, Some("ArtCraft models")).unwrap();
+    let added = d.add_new(&proposed, Some("Snipe models")).unwrap();
     assert!(proposed.is_dir() && added.folder.default && added.scan.files.is_empty());
     assert!(d.add_new(Path::new("relative/models"), None).is_err());
 }

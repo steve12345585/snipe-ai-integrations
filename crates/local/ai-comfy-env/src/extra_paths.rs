@@ -17,7 +17,7 @@ fn quoted(text: &str) -> String {
 /// The file text for these folders.
 pub fn render_extra_paths(folders: &[ModelFolder]) -> String {
     let mut out = String::from(
-        "# Written by ArtCraft from the model folders you chose. It is replaced whenever they change.\n",
+        "# Written by Snipe from the model folders you chose. It is replaced whenever they change.\n",
     );
     // A folder that would not pass the store's checks (a newline in its path, say) is left out
     // rather than written into a file another program reads.
@@ -28,7 +28,7 @@ pub fn render_extra_paths(folders: &[ModelFolder]) -> String {
         .filter(sound)
     {
         out.push_str(&format!(
-            "artcraft-{}:\n    base_path: {}\n",
+            "snipe-{}:\n    base_path: {}\n",
             folder.id,
             quoted(&folder.path)
         ));
@@ -113,7 +113,7 @@ mod tests {
         let mut linked = folder("comfy", dir.path(), &[("vae", &[""])]);
         linked.origin = FolderOrigin::ComfyUi;
         let text = render_extra_paths(&[linked]);
-        assert!(!text.contains("artcraft-comfy"), "{text}");
+        assert!(!text.contains("snipe-comfy"), "{text}");
         assert!(parse_extra_paths(&text).is_empty());
     }
 
@@ -131,14 +131,14 @@ base_path: /etc",
         let good = folder("good", dir.path(), &[("vae", &["vae"])]);
         let text = render_extra_paths(&[evil, escaping, good]);
         assert!(!text.contains("evil") && !text.contains("escape") && !text.contains("/etc"));
-        assert!(text.contains("artcraft-good:"), "{text}");
+        assert!(text.contains("snipe-good:"), "{text}");
     }
 
     #[test]
     fn nothing_listed_writes_only_the_header() {
         let dir = tempfile::tempdir().unwrap();
         let text = render_extra_paths(&[folder("empty", dir.path(), &[])]);
-        assert!(text.starts_with('#') && text.contains("artcraft-empty:"));
+        assert!(text.starts_with('#') && text.contains("snipe-empty:"));
         assert!(parse_extra_paths(&text).is_empty());
     }
 }

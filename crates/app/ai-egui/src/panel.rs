@@ -20,7 +20,7 @@
 //! ```
 //!
 //! It writes through [`ConnectionManager`], the same code the launcher's connections screen uses,
-//! so a connection added here appears in the launcher and in every other Craft app, and the other
+//! so a connection added here appears in the launcher and in every other Snipe app, and the other
 //! way round.
 //!
 //! `ui` only draws and records what was pressed; `poll` starts the test, writes the store and

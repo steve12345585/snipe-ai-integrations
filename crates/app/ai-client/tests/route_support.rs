@@ -15,11 +15,11 @@ use craft_ai_native::shared::SharedStore;
 mod route_fixture;
 use route_fixture::*;
 
-/// A model the Omni list does not serve is not ready, though the saved facts still resolve.
+/// A model the adapter list does not serve is not ready, though the saved facts still resolve.
 #[test]
-fn a_saved_omni_model_the_adapter_does_not_serve_is_not_ready() {
+fn a_saved_model_the_adapter_does_not_serve_is_not_ready() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "not_a_real_model");
+    let shared = saved(&dir, "bfl", "not_a_real_model");
     let c = client(shared, ProviderFactory::standard());
     assert!(matches!(c.status(&role()), RoleStatus::Unavailable { .. }));
     let facts = c.route_facts(&role());
@@ -32,7 +32,7 @@ fn a_saved_omni_model_the_adapter_does_not_serve_is_not_ready() {
 #[test]
 fn it_is_refused_at_plan_before_consent_and_stays_chosen() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "not_a_real_model");
+    let shared = saved(&dir, "bfl", "not_a_real_model");
     let before = std::fs::read(shared.path()).unwrap();
     let c = client(shared.clone(), ProviderFactory::standard());
     let refused = c.plan(&role(), request()).unwrap_err();
@@ -86,9 +86,9 @@ fn an_adapter_that_does_not_say_is_untested_and_still_runs() {
 #[test]
 fn a_custom_adapter_replacing_a_built_in_name_is_not_judged_by_its_list() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "my_own_model");
+    let shared = saved(&dir, "bfl", "my_own_model");
     let mut factory = ProviderFactory::standard();
-    factory.register("artcraft-omni", |_, _| Ok(Arc::new(Untouched)));
+    factory.register("bfl", |_, _| Ok(Arc::new(Untouched)));
     let c = client(shared, factory);
     assert_eq!(c.route_facts(&role()).executable, RouteSupport::Untested);
     assert!(matches!(c.status(&role()), RoleStatus::Ready(_)));
@@ -111,14 +111,14 @@ fn a_custom_adapter_can_say_it_supports_a_model() {
 #[test]
 fn a_model_known_to_be_refused_is_not_offered_or_bound() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "not_a_real_model");
+    let shared = saved(&dir, "bfl", "not_a_real_model");
     // The catalogue recommends the refused model, so `picks` would offer it without its filter.
     let catalog = Catalog {
         version: 1,
         entries: vec![CatalogEntry {
             capability: "image.generate".into(),
             pick: "recommended".into(),
-            provider: "artcraft-omni".into(),
+            provider: "bfl".into(),
             model: "not_a_real_model".into(),
         }],
     };
@@ -150,7 +150,7 @@ fn an_unconfigured_role_says_so_and_claims_nothing_about_running() {
 #[test]
 fn inputs_a_listed_model_does_not_take_are_refused() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = saved(&dir, "artcraft-omni", "nano_banana");
+    let shared = saved(&dir, "bfl", "nano_banana");
     let c = client(shared, ProviderFactory::standard());
     assert_eq!(c.route_facts(&role()).executable, RouteSupport::Supported);
     let mut with_mask = role();
