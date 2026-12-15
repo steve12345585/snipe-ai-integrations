@@ -26,7 +26,7 @@ pub struct Bounds {
 }
 
 impl Bounds {
-    /// Whether a `width` × `height` picture is non-empty and within the bounds.
+    /// Whether a `width` x `height` picture is non-empty and within the bounds.
     pub fn fits(&self, width: u32, height: u32) -> bool {
         width != 0
             && height != 0

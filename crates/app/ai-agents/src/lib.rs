@@ -1,6 +1,6 @@
 //! Whether a person lets AI agents use the Snipe apps, and which apps they can reach.
 //!
-//! One switch decides it: Snipe Hub › Settings › AI agents › *Let AI agents use Snipe
+//! One switch decides it: Snipe Hub > Settings > AI agents > *Let AI agents use Snipe
 //! apps*. While it is on, the launcher keeps an app list, [`APPS_FILE`] in [`agents_dir`]:
 //!
 //! ```json
