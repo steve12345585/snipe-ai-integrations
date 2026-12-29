@@ -5,8 +5,8 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_comfyui::{ComfyConfig, ComfyProvider, Workflow, WorkflowLibrary};
-use craft_ai_core::{AiError, Connection, ModelId, Provider};
+use snipe_ai_comfyui::{ComfyConfig, ComfyProvider, Workflow, WorkflowLibrary};
+use snipe_ai_core::{AiError, Connection, ModelId, Provider};
 
 use super::ProviderFactory;
 

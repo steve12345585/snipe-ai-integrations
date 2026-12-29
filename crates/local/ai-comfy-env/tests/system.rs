@@ -1,10 +1,10 @@
 //! System detection on fake probes: what the profile says for each operating system, and that a
 //! missing or garbled probe finds nothing instead of inventing a card.
-use craft_ai_comfy_env::system::{
+use snipe_ai_comfy_env::system::{
     Probe, detect_with, parse_adapter_names, parse_chipsets, parse_nvidia_gpus,
     read_drm_vendor_ids, vendor_from_name, vendor_from_pci_id,
 };
-use craft_ai_features::{GpuVendor, Os};
+use snipe_ai_features::{GpuVendor, Os};
 
 struct Fake {
     nvidia: Option<&'static str>,

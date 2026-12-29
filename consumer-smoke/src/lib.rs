@@ -2,12 +2,12 @@
 //!
 //! This crate is not a member of the repository workspace. Its own `[patch.crates-io]` recipe is
 //! the one an adopting app must repeat. It path-depends on this repository's `crates/app/ai-egui` and
-//! `crates/foundation/ai-core`, then names the widget-facing core types through `craft_ai_core`; a second
+//! `crates/foundation/ai-core`, then names the widget-facing core types through `snipe_ai_core`; a second
 //! `craft-ai-core` package (for example from `craft-libs`) would make that assertion fail to
 //! compile. Draw calls use only synthetic data and no host service.
 
-use craft_ai_core::{ConnectionDraft, ConnectionId, DraftError, HistoryLog, JobState};
-use craft_ai_egui::{
+use snipe_ai_core::{ConnectionDraft, ConnectionId, DraftError, HistoryLog, JobState};
+use snipe_ai_egui::{
     ConnectionFormState, HistoryViewState, PanelEvent, connection_form, history_view, job_progress,
 };
 

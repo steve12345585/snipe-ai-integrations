@@ -26,7 +26,7 @@ mod layered;
 mod memory;
 mod standard;
 
-use craft_ai_core::{AiError, Auth, Connection, ErrorKind, SecretRef, SecretString};
+use snipe_ai_core::{AiError, Auth, Connection, ErrorKind, SecretRef, SecretString};
 
 pub use crypto::KdfParams;
 pub use env::EnvStore;

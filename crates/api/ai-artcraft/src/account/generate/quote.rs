@@ -5,7 +5,7 @@ use super::{
     records::{Actor, Records},
 };
 use crate::account::{clock::Clock, error::Error};
-use craft_ai_core::ConsentTerm;
+use snipe_ai_core::ConsentTerm;
 use std::{
     fmt,
     sync::Arc,
@@ -99,7 +99,7 @@ pub(super) fn check_description(description: &str, limit: usize) -> Result<(), N
 /// Pays for one picture. It is used up by [`crate::account::generate::Generator::submit`] and lasts for 60 seconds.
 ///
 /// ```compile_fail
-/// fn twice(approval: craft_ai_artcraft::account::generate::Approval) {
+/// fn twice(approval: snipe_ai_artcraft::account::generate::Approval) {
 ///     let _again = approval.clone();
 /// }
 /// ```

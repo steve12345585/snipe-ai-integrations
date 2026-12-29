@@ -4,14 +4,14 @@
 
 mod support;
 
-use craft_ai_core::conformance::run_lifecycle_paced;
-use craft_ai_core::job::JobState;
-use craft_ai_core::{
+use snipe_ai_core::conformance::run_lifecycle_paced;
+use snipe_ai_core::job::JobState;
+use snipe_ai_core::{
     CapabilityId, ErrorKind, InputRole, ModelId, Payload, Provider, Request, SecretString,
 };
-use craft_ai_openai::catalog::{Kind, declare, suggest};
-use craft_ai_openai::probe::{MAX_LISTED, list_models};
-use craft_ai_openai::{OpenAiConfig, OpenAiProvider};
+use snipe_ai_openai::catalog::{Kind, declare, suggest};
+use snipe_ai_openai::probe::{MAX_LISTED, list_models};
+use snipe_ai_openai::{OpenAiConfig, OpenAiProvider};
 use serde_json::json;
 use support::{Reply, Server};
 

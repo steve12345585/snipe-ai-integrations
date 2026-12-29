@@ -1,10 +1,10 @@
 //! The built-in runtimes read their own checkpoint, not the ComfyUI one. These pin that the
 //! catalogue says so with complete, checkable data.
-use craft_ai_features::{Feature, Source};
+use snipe_ai_features::{Feature, Source};
 
 /// The built-in `select-subject` feature.
 fn select_subject() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()

@@ -1,6 +1,6 @@
 //! The person's agreement, in the consent file that the app's other AI features use.
 use super::*;
-use craft_ai_artcraft::account::{Clock, ErrorKind};
+use snipe_ai_artcraft::account::{Clock, ErrorKind};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 fn at(second: u64) -> SystemTime {

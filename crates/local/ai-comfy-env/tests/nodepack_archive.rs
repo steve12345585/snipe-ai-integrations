@@ -4,7 +4,7 @@
 //! that some other check happens to catch would otherwise hide a check that has gone missing.
 mod nodepack_rig;
 
-use craft_ai_comfy_env::source::{PackLimits, PackRefusal};
+use snipe_ai_comfy_env::source::{PackLimits, PackRefusal};
 use nodepack_rig::*;
 
 const PLAIN: &str = "a path is not a plain relative path";

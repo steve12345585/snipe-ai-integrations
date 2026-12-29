@@ -1,7 +1,7 @@
 //! A tool may offer several local models. Each is planned, offered and named on its own, so one
 //! model's files, size or status never stand in for another's.
 
-use craft_ai_features::{
+use snipe_ai_features::{
     Feature, InstalledFile, Inventory, LocalRecipe, Route, State, builtin, plan, plans,
     setup_options,
 };

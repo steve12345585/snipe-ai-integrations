@@ -8,12 +8,12 @@ use std::sync::Barrier;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     FolderDesk, ModelDownloadConfig, ModelDownloader, NativeInstall, SetupPhase, SetupProgress,
 };
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_features::{NativeRoute, Source, enlarge_picture};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_features::{NativeRoute, Source, enlarge_picture};
+use snipe_ai_native::shared::SharedStore;
 use download_lock::hold_download_lock;
 use sha2::{Digest, Sha256};
 use support::{Reply, Server, http_bytes};

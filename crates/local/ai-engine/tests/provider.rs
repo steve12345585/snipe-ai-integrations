@@ -3,11 +3,11 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{
+use snipe_ai_core::{
     CapabilityId, Connection, ErrorKind, Event, JobId, JobState, ModelId, Provider, Request,
 };
-use craft_ai_engine::testing::{Behaviour, FakeRunner, check_runner};
-use craft_ai_engine::{EngineProvider, EngineRegistry, ModelRunner};
+use snipe_ai_engine::testing::{Behaviour, FakeRunner, check_runner};
+use snipe_ai_engine::{EngineProvider, EngineRegistry, ModelRunner};
 
 fn weights(dir: &tempfile::TempDir) -> std::path::PathBuf {
     let p = dir.path().join("m.safetensors");

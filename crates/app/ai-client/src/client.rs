@@ -18,18 +18,18 @@
 
 use std::sync::Arc;
 
-use craft_ai_core::job::Event;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::picks::{Candidate, choose};
-use craft_ai_core::role::eligible;
-use craft_ai_core::{
+use snipe_ai_core::job::Event;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::picks::{Candidate, choose};
+use snipe_ai_core::role::eligible;
+use snipe_ai_core::{
     AiError, AppId, Backoff, Billing, Binding, Catalog, Connection, ConnectionId, ConsentLedger,
     CostEstimate, Disclosure, ErrorKind, HistoryLog, JobId, JobSnapshot, JobState, Locality,
     ModelId, Outcome, Pick, PickedBy, Provider, Request, Role, RoleId, SecretString, Usage,
 };
-use craft_ai_native::secrets::{SecretStore, secret_for, standard_store};
-use craft_ai_native::shared::SharedStore;
-use craft_ai_native::{CatalogFile, HistoryFile};
+use snipe_ai_native::secrets::{SecretStore, secret_for, standard_store};
+use snipe_ai_native::shared::SharedStore;
+use snipe_ai_native::{CatalogFile, HistoryFile};
 
 use crate::factory::ProviderFactory;
 use crate::history::Recorder;
@@ -225,7 +225,7 @@ impl AiClient {
     /// the OS keychain, then the encrypted secret file (locked, so a key kept only there is
     /// reported as locked rather than missing). Use
     /// [`standard_with_passphrase`](Self::standard_with_passphrase) when
-    /// [`passphrase_need`](craft_ai_native::secrets::passphrase_need) says to ask for one.
+    /// [`passphrase_need`](snipe_ai_native::secrets::passphrase_need) says to ask for one.
     pub fn standard(app: AppId) -> Result<Self, AiError> {
         Self::standard_from(app, None)
     }
@@ -285,7 +285,7 @@ impl AiClient {
         let read = file
             .read()
             .map_err(|e| AiError::new(ErrorKind::Internal, format!("history unavailable: {e}")))?;
-        Ok(craft_ai_core::history::merge(read.records, read.skipped))
+        Ok(snipe_ai_core::history::merge(read.records, read.skipped))
     }
 
     /// Deletes the log for every app.
@@ -329,13 +329,13 @@ impl AiClient {
     pub(crate) fn declared_accelerators(
         &self,
         provider: &str,
-    ) -> Option<Vec<craft_ai_features::GpuVendor>> {
+    ) -> Option<Vec<snipe_ai_features::GpuVendor>> {
         self.factory.accelerators(provider).map(<[_]>::to_vec)
     }
 
     /// Where this app's consent ledger is kept by default.
-    pub fn consent_file(&self) -> Option<craft_ai_native::ConsentFile> {
-        craft_ai_native::ConsentFile::at_default_location(&self.app)
+    pub fn consent_file(&self) -> Option<snipe_ai_native::ConsentFile> {
+        snipe_ai_native::ConsentFile::at_default_location(&self.app)
     }
 
     /// Can `role` run now? The reason, when it cannot, is safe to show.
@@ -389,7 +389,7 @@ impl AiClient {
         &self,
         connection: &Connection,
         model: &ModelId,
-        capability: &craft_ai_core::CapabilityId,
+        capability: &snipe_ai_core::CapabilityId,
         inputs: &[InputRole],
     ) -> RouteSupport {
         self.factory.route_support(&RouteQuery {
@@ -561,7 +561,7 @@ impl AiClient {
             store
                 .check_tool(role)
                 .map_err(|e| AiError::invalid(e.to_string()))?;
-            craft_ai_core::role::resolve(
+            snipe_ai_core::role::resolve(
                 role,
                 &[std::slice::from_ref(&binding)],
                 &store.connections,
@@ -607,7 +607,7 @@ impl std::fmt::Debug for AiClient {
     }
 }
 
-fn set_override(store: &mut craft_ai_core::StoreFile, app: &AppId, binding: Binding) {
+fn set_override(store: &mut snipe_ai_core::StoreFile, app: &AppId, binding: Binding) {
     let settings = store.apps.entry(app.clone()).or_default();
     settings.overrides.retain(|b| b.role != binding.role);
     settings.overrides.push(binding);

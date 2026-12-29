@@ -1,17 +1,17 @@
 //! The suite's one binding selects a concrete local backend and model, not just a Ready light.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::{
     AppId, Auth, Billing, CapabilitySpec, Connection, ConnectionId, Locality, ModelId, ModelInfo,
     Role, StoreFile,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 /// The built-in select-subject tool.
 fn role() -> Role {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()
@@ -131,7 +131,7 @@ fn a_selected_native_model_without_an_adapter_is_not_reported_ready() {
             .iter()
             .find(|g| g.models.iter().any(|m| m.connection.as_str() == "native"))
             .unwrap();
-        assert_ne!(native.state, craft_ai_client::GroupState::Ready);
+        assert_ne!(native.state, snipe_ai_client::GroupState::Ready);
         assert_eq!(native.note, "This app can't use this option yet.");
         assert!(
             native.setup.is_none(),

@@ -1,8 +1,8 @@
 //! `cost_text` for the figures a plan's estimate gives: per-image prices that are not whole cents
 //! must keep their digits, while whole-cent and sub-cent amounts read as before.
 
-use craft_ai_core::{Billing, CostEstimate};
-use craft_ai_egui::text::cost_text;
+use snipe_ai_core::{Billing, CostEstimate};
+use snipe_ai_egui::text::cost_text;
 
 /// A metered estimate of `micros` millionths of a US dollar.
 fn usd(micros: u64) -> CostEstimate {

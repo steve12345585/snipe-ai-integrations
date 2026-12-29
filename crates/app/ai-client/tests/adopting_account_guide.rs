@@ -6,7 +6,7 @@
 
 #![allow(dead_code)]
 
-use craft_ai_artcraft::account::{
+use snipe_ai_artcraft::account::{
     ArtCraftAccount, CancelToken, SessionCheck,
     generate::{Actor, Generator, Quote, Records, Settings},
 };
@@ -16,8 +16,8 @@ type TestResult = Result<(), Box<dyn std::error::Error>>;
 
 mod session {
     // snippet: account_session
-    use craft_ai_artcraft::account::{AccountSession, Error, ErrorKind, SessionHeader};
-    use craft_ai_core::SecretString;
+    use snipe_ai_artcraft::account::{AccountSession, Error, ErrorKind, SessionHeader};
+    use snipe_ai_core::SecretString;
 
     struct SignIn {
         // The app's own sign-in gives this, and `None` after a sign-out.
@@ -38,11 +38,11 @@ mod session {
 fn open(
     settings_folder: &Path,
     pictures_folder: &Path,
-    session: std::sync::Arc<dyn craft_ai_artcraft::account::AccountSession>,
+    session: std::sync::Arc<dyn snipe_ai_artcraft::account::AccountSession>,
 ) -> TestResult {
     // snippet: account_open
-    use craft_ai_artcraft::account::{AccountConfig, generate::Folders};
-    use craft_ai_core::AppId;
+    use snipe_ai_artcraft::account::{AccountConfig, generate::Folders};
+    use snipe_ai_core::AppId;
 
     let artcraft = ArtCraftAccount::new(AccountConfig::default())?;
     let SessionCheck::SignedIn(account) = artcraft.check_session(&session)? else {
@@ -70,7 +70,7 @@ fn price(generator: &Generator, settings: &Settings, cancel: &CancelToken) -> Te
 struct Press {
     pending: bool,
     needs_prompt: bool,
-    choice: Option<craft_ai_egui::TimedConsentChoice>,
+    choice: Option<snipe_ai_egui::TimedConsentChoice>,
 }
 
 fn press(
@@ -83,8 +83,8 @@ fn press(
     cancel: &CancelToken,
 ) -> TestResult {
     // snippet: account_press
-    use craft_ai_artcraft::account::generate::Submitted;
-    use craft_ai_egui::TimedConsentChoice;
+    use snipe_ai_artcraft::account::generate::Submitted;
+    use snipe_ai_egui::TimedConsentChoice;
     use std::time::SystemTime;
 
     if !press.pending {
@@ -144,12 +144,12 @@ fn restart(generator: &Generator, cancel: &CancelToken) -> TestResult {
 }
 
 #[cfg(feature = "rten")]
-fn enlarge(picture: &craft_ai_client::enlarge::Picture) -> TestResult {
+fn enlarge(picture: &snipe_ai_client::enlarge::Picture) -> TestResult {
     // snippet: account_enlarge
-    use craft_ai_client::enlarge::{Enlarger, check_size};
-    use craft_ai_client::{FolderDesk, ModelDownloadConfig, ModelDownloader, NativeInstall};
-    use craft_ai_features::enlarge_picture;
-    use craft_ai_native::shared::SharedStore;
+    use snipe_ai_client::enlarge::{Enlarger, check_size};
+    use snipe_ai_client::{FolderDesk, ModelDownloadConfig, ModelDownloader, NativeInstall};
+    use snipe_ai_features::enlarge_picture;
+    use snipe_ai_native::shared::SharedStore;
     use std::sync::atomic::AtomicBool;
 
     check_size(picture.width, picture.height)?;

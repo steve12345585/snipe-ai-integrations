@@ -1,10 +1,10 @@
 //! The same setup state is used by a host's own rendering and the neutral fallback widget.
 mod native_setup_support;
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, FolderDesk, NativeSetupPlan, ProviderFactory, SetupSession, SetupTask,
 };
-use craft_ai_core::{AiError, AppId};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_core::{AiError, AppId};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{candle, candle_mut, feature, sam3_mut, world};
 use std::sync::Arc;
 
@@ -116,7 +116,7 @@ fn a_checked_result_survives_a_plan_that_found_the_files() {
     session.accept_licences(true);
     let request = session.begin(SetupTask::Download).unwrap();
     let result = request.run(
-        &craft_ai_comfy_env::Downloader::new(Default::default()),
+        &snipe_ai_comfy_env::Downloader::new(Default::default()),
         None,
         &mut |_, _| {},
     );
@@ -139,9 +139,9 @@ fn write_files(dir: &std::path::Path, plan: &NativeSetupPlan) {
 }
 
 /// Runs a request on this thread, the way a worker would, with no network.
-fn run(request: &craft_ai_client::SetupRequest) -> Result<craft_ai_client::CheckedNative, AiError> {
+fn run(request: &snipe_ai_client::SetupRequest) -> Result<snipe_ai_client::CheckedNative, AiError> {
     request.run(
-        &craft_ai_comfy_env::Downloader::new(Default::default()),
+        &snipe_ai_comfy_env::Downloader::new(Default::default()),
         None,
         &mut |_, _| {},
     )
@@ -260,7 +260,7 @@ fn a_completed_request_makes_checked_files_available_but_does_not_bind_them() {
     session.accept_licences(true);
     let request = session.begin(SetupTask::Download).unwrap();
     let result = request.run(
-        &craft_ai_comfy_env::Downloader::new(Default::default()),
+        &snipe_ai_comfy_env::Downloader::new(Default::default()),
         None,
         &mut |_, _| {},
     );
@@ -312,8 +312,8 @@ fn a_result_from_another_reviewed_directory_is_not_accepted() {
         )
         .unwrap();
     }
-    let result = other.download(craft_ai_client::NativeInstall {
-        downloader: &craft_ai_comfy_env::Downloader::new(Default::default()),
+    let result = other.download(snipe_ai_client::NativeInstall {
+        downloader: &snipe_ai_comfy_env::Downloader::new(Default::default()),
         token: None,
         licences_accepted: true,
         cancel: &std::sync::atomic::AtomicBool::new(false),
@@ -324,7 +324,7 @@ fn a_result_from_another_reviewed_directory_is_not_accepted() {
     assert!(session.checked().is_none());
     assert_eq!(
         session.problem(),
-        Some(craft_ai_core::ErrorKind::InvalidRequest)
+        Some(snipe_ai_core::ErrorKind::InvalidRequest)
     );
 }
 
@@ -338,13 +338,13 @@ fn cancelling_a_session_stops_an_unstarted_worker_before_it_creates_files() {
     let request = session.begin(SetupTask::Download).unwrap();
     session.cancel();
     let result = request.run(
-        &craft_ai_comfy_env::Downloader::new(Default::default()),
+        &snipe_ai_comfy_env::Downloader::new(Default::default()),
         None,
         &mut |_, _| {},
     );
     assert_eq!(
         result.unwrap_err().kind,
-        craft_ai_core::ErrorKind::Cancelled
+        snipe_ai_core::ErrorKind::Cancelled
     );
     assert!(!destination.exists());
 }
@@ -359,8 +359,8 @@ fn progress_from_an_older_request_is_refused_while_a_newer_one_runs() {
     session.cancel();
     session.accept_licences(true);
     let current = session.begin(SetupTask::Download).unwrap();
-    let progress = craft_ai_client::SetupProgress {
-        phase: craft_ai_client::SetupPhase::Verifying,
+    let progress = snipe_ai_client::SetupProgress {
+        phase: snipe_ai_client::SetupPhase::Verifying,
         done: 1,
         total: 2,
     };
@@ -396,8 +396,8 @@ fn a_result_from_another_runtime_is_not_accepted() {
     for (i, file) in candle.route().models.iter().enumerate() {
         std::fs::write(destination.join(&file.filename), vec![b'x'; i + 1]).unwrap();
     }
-    let result = elsewhere.download(craft_ai_client::NativeInstall {
-        downloader: &craft_ai_comfy_env::Downloader::new(Default::default()),
+    let result = elsewhere.download(snipe_ai_client::NativeInstall {
+        downloader: &snipe_ai_comfy_env::Downloader::new(Default::default()),
         token: None,
         licences_accepted: true,
         cancel: &std::sync::atomic::AtomicBool::new(false),
@@ -411,7 +411,7 @@ fn a_result_from_another_runtime_is_not_accepted() {
     assert!(session.checked().is_none());
     assert_eq!(
         session.problem(),
-        Some(craft_ai_core::ErrorKind::InvalidRequest)
+        Some(snipe_ai_core::ErrorKind::InvalidRequest)
     );
 }
 
@@ -422,8 +422,8 @@ fn progress_belongs_to_a_current_request_and_a_real_file() {
     let mut session = SetupSession::new(plan);
     session.accept_licences(true);
     let request = session.begin(SetupTask::Download).unwrap();
-    let progress = craft_ai_client::SetupProgress {
-        phase: craft_ai_client::SetupPhase::Verifying,
+    let progress = snipe_ai_client::SetupProgress {
+        phase: snipe_ai_client::SetupPhase::Verifying,
         done: 1,
         total: 2,
     };

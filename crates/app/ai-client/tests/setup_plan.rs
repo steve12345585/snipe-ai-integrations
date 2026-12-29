@@ -1,9 +1,9 @@
 //! A reviewed setup plan keeps its exact files and destination while the shared folder map changes.
 mod native_setup_support;
-use craft_ai_client::{AiClient, EngineRegistry, ProviderFactory};
-use craft_ai_core::AppId;
-use craft_ai_engine::testing::FakeRunner;
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, EngineRegistry, ProviderFactory};
+use snipe_ai_core::AppId;
+use snipe_ai_engine::testing::FakeRunner;
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{candle, feature, world};
 use std::sync::{Arc, atomic::AtomicBool};
 
@@ -89,8 +89,8 @@ fn a_prepared_download_keeps_the_destination_the_person_reviewed() {
     desk.set_default(&added.folder.id).unwrap();
     let cancel = AtomicBool::new(false);
     let checked = plan
-        .download(craft_ai_client::NativeInstall {
-            downloader: &craft_ai_comfy_env::Downloader::new(Default::default()),
+        .download(snipe_ai_client::NativeInstall {
+            downloader: &snipe_ai_comfy_env::Downloader::new(Default::default()),
             token: None,
             licences_accepted: true,
             cancel: &cancel,

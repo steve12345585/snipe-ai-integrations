@@ -5,8 +5,8 @@
 //! (a link is only checked for pointing at a folder), never joins a name from a recipe onto a
 //! path, and never runs, installs or changes anything.
 
-use craft_ai_core::AiError;
-use craft_ai_features::NodePack;
+use snipe_ai_core::AiError;
+use snipe_ai_features::NodePack;
 
 use super::super::registry::Registry;
 use crate::detect::ComfyInstall;

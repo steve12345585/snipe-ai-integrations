@@ -16,8 +16,8 @@
 //!   that cannot pass) is returned as it is.
 use std::time::{Duration, Instant};
 
-use craft_ai_core::retry::tried;
-use craft_ai_core::{AiError, Backoff, ErrorKind};
+use snipe_ai_core::retry::tried;
+use snipe_ai_core::{AiError, Backoff, ErrorKind};
 
 use super::{AiClient, Finished, Job};
 

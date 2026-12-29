@@ -3,11 +3,11 @@ use std::sync::Arc;
 
 use burn::prelude::*;
 use burn_store::{BurnpackStore, ModuleSnapshot};
-use craft_ai_core::{AiError, CapabilityId, ErrorKind, InputRole, ModelInfo, Payload, Request};
-use craft_ai_engine::testing::check_runner;
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
-use craft_ai_engine_rten::picture::{decode_picture, encode_mask};
-use craft_ai_features::GpuVendor;
+use snipe_ai_core::{AiError, CapabilityId, ErrorKind, InputRole, ModelInfo, Payload, Request};
+use snipe_ai_engine::testing::check_runner;
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_engine_rten::picture::{decode_picture, encode_mask};
+use snipe_ai_features::GpuVendor;
 
 use super::net::InSPyReNet;
 use super::net::swin::SwinConfig;
@@ -35,7 +35,7 @@ fn tiny_weights(dir: &Path) -> PathBuf {
     on_big_stack(move || {
         let net = InSPyReNet::with_backbone(TINY, &processor());
         net.save_into(&mut BurnpackStore::from_file(&target))
-            .map_err(|_| craft_ai_core::AiError::invalid("save"))
+            .map_err(|_| snipe_ai_core::AiError::invalid("save"))
     })
     .unwrap();
     path
@@ -110,7 +110,7 @@ impl ModelRunner for StandIn {
 }
 
 /// The mask PNG of a run's one output, after checking that there is exactly one.
-fn one_mask(out: &[craft_ai_core::Output]) -> craft_ai_engine_rten::picture::Rgb {
+fn one_mask(out: &[snipe_ai_core::Output]) -> snipe_ai_engine_rten::picture::Rgb {
     assert_eq!(out.len(), 1);
     let Payload::Inline { media_type, data } = &out[0].payload else {
         panic!("not inline");
@@ -213,10 +213,10 @@ fn the_published_checkpoint_fills_every_weight() {
         );
         let out = net
             .forward(x, &|| false)
-            .ok_or_else(craft_ai_core::AiError::cancelled)?;
+            .ok_or_else(snipe_ai_core::AiError::cancelled)?;
         out.into_data()
             .try_to_vec::<f32>()
-            .map_err(|_| craft_ai_core::AiError::invalid("unreadable"))
+            .map_err(|_| snipe_ai_core::AiError::invalid("unreadable"))
     })
     .unwrap();
     assert_eq!(values.len(), 64 * 64);

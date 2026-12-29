@@ -1,8 +1,8 @@
 //! `cost::estimate`: the price worked out before sending, from a model's saved pricing alone.
 //! Each test pins one rule, so a broken guard fails exactly one of them.
 
-use craft_ai_core::cost::estimate;
-use craft_ai_core::{Billing, CapabilityId, CostEstimate, Pricing, Request};
+use snipe_ai_core::cost::estimate;
+use snipe_ai_core::{Billing, CapabilityId, CostEstimate, Pricing, Request};
 
 /// An image request asking for `outputs` results.
 fn images(outputs: u32) -> Request {

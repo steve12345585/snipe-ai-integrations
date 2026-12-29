@@ -9,7 +9,7 @@
 //! Names are compared without a trailing dot (`localhost.` is `localhost`), and an IPv6 address
 //! that carries an IPv4 one (mapped, compatible, NAT64, 6to4) is judged by the IPv4 inside it.
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, ToSocketAddrs};
 use ureq::unversioned::resolver::{DefaultResolver, ResolvedSocketAddrs, Resolver};
 use ureq::unversioned::transport::NextTimeout;
@@ -359,8 +359,8 @@ mod tests {
     fn agent(allow_loopback: bool) -> ureq::Agent {
         ureq::Agent::with_parts(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::loopback_proxy())
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::loopback_proxy())
                 .build(),
             ureq::unversioned::transport::DefaultConnector::new(),
             GuardedResolver::new(allow_loopback),

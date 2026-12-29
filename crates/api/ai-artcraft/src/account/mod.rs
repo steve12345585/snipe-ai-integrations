@@ -11,7 +11,7 @@
 //! ArtCraftAccount::generator       makes pictures: see `generate`
 //! ```
 //!
-//! Nothing here is a [`Provider`](craft_ai_core::Provider), and no provider factory can build it. An
+//! Nothing here is a [`Provider`](snipe_ai_core::Provider), and no provider factory can build it. An
 //! assistant, a script or a workflow that uses the shared client can therefore not reach it, and
 //! [`generate::Quote::approve`] refuses every request that is not a person's.
 //!

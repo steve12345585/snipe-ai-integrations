@@ -4,16 +4,16 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{AppId, Role, StoreFile};
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{AppId, Role, StoreFile};
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 const SAM3_URL: &str = "http://127.0.0.1:8000";
 
 fn feature(id: &str) -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == id)
         .unwrap()
@@ -354,7 +354,7 @@ fn the_next_recipe_that_can_run_supplies_the_built_in_runtime() {
 fn a_tool_without_a_built_in_runtime_is_refused() {
     let w = World::new();
     let file = w.weights("sam3.safetensors");
-    let others = craft_ai_features::builtin()
+    let others = snipe_ai_features::builtin()
         .into_iter()
         .filter(|f| f.id != "select-subject" && f.id != "remove-background");
     for f in others {
@@ -411,7 +411,7 @@ fn the_picker_offers_the_two_runtimes_of_one_model_side_by_side() {
 #[test]
 fn old_stores_without_the_field_load_and_it_is_not_written_when_absent() {
     let json = r#"{"id":"sam3","label":"SAM 3"}"#;
-    let info: craft_ai_core::ModelInfo = serde_json::from_str(json).unwrap();
+    let info: snipe_ai_core::ModelInfo = serde_json::from_str(json).unwrap();
     assert_eq!(info.local_file, None);
     assert!(!serde_json::to_string(&info).unwrap().contains("local_file"));
 }

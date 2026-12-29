@@ -7,10 +7,10 @@ pub mod support;
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::*;
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::*;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 use support::{Reply, Server};
 

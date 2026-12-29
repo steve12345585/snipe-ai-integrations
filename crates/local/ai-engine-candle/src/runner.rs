@@ -12,13 +12,13 @@ use std::hash::{Hash, Hasher};
 use std::path::Path;
 use std::sync::Arc;
 
-use craft_ai_core::segment::{self, Found};
-use craft_ai_core::{
+use snipe_ai_core::segment::{self, Found};
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, ErrorKind, InputRole, ModelId, ModelInfo, Output,
     Payload, Request,
 };
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
-use craft_ai_features::GpuVendor;
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_features::GpuVendor;
 use serde_json::Value;
 
 use crate::image_io::{decode_picture, encode_mask};
@@ -287,7 +287,7 @@ mod tests {
     /// The runner is the Candle route the catalogue names, and it requires the picture.
     #[test]
     fn it_is_the_candle_sam3_the_catalogue_names() {
-        let route = craft_ai_features::builtin()
+        let route = snipe_ai_features::builtin()
             .into_iter()
             .find(|f| f.id == "select-subject")
             .and_then(|f| f.locals.into_iter().find(|l| l.workflow == "sam3-segment"))

@@ -4,9 +4,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{ErrorKind, JobId, JobState, ModelId, Provider};
-use craft_ai_engine::testing::FakeRunner;
-use craft_ai_engine::{EngineProvider, FreeMemory, ModelRunner};
+use snipe_ai_core::{ErrorKind, JobId, JobState, ModelId, Provider};
+use snipe_ai_engine::testing::FakeRunner;
+use snipe_ai_engine::{EngineProvider, FreeMemory, ModelRunner};
 
 /// A weights file of `size` bytes, so the estimate is checkable.
 fn weights(dir: &tempfile::TempDir, name: &str, size: usize) -> std::path::PathBuf {
@@ -365,7 +365,7 @@ fn a_load_counts_memory_another_load_has_been_promised() {
 #[test]
 fn providers_sharing_an_admission_judge_loads_together() {
     let dir = tempfile::tempdir().unwrap();
-    let shared = craft_ai_engine::LoadAdmission::default();
+    let shared = snipe_ai_engine::LoadAdmission::default();
     let mut a = FakeRunner::new("candle", "a", "image.segment");
     let gate = Arc::new(AtomicBool::new(true));
     a.load_hold = Some(gate.clone());

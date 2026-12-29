@@ -4,7 +4,7 @@ use std::path::Path;
 use std::sync::atomic::AtomicBool;
 
 use crate::cache::{self, Bundle, Converter, PreparedWeights, SourceFile};
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 
 /// Bump when the compiled architecture, tensor mapping or converter changes.
 const REVISION: &str = "sam21-tiny-burn-0.22.1-onnx-0.22.0-v1";
@@ -90,7 +90,7 @@ mod tests {
     /// The starter download and compiled architecture must agree on the exact original files.
     #[test]
     fn the_supported_source_bytes_match_the_catalogue() {
-        let feature = craft_ai_features::builtin()
+        let feature = snipe_ai_features::builtin()
             .into_iter()
             .find(|f| f.id == "select-subject")
             .unwrap();

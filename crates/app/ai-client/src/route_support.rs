@@ -15,8 +15,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use craft_ai_core::model::{InputRole, ModelInfo};
-use craft_ai_core::{CapabilityId, Connection, ModelId};
+use snipe_ai_core::model::{InputRole, ModelInfo};
+use snipe_ai_core::{CapabilityId, Connection, ModelId};
 
 /// What a person is told when an adapter refuses a pairing.
 pub(crate) const ROUTE_UNSUPPORTED: &str =
@@ -137,7 +137,7 @@ pub(crate) fn vertex_check(query: &RouteQuery<'_>) -> RouteSupport {
         && query.outputs == 1
         && !query.stream
         && !query.has_options;
-    if query.model.as_str() == craft_ai_vertex::MODEL
+    if query.model.as_str() == snipe_ai_vertex::MODEL
         && query.capability.as_str() == "image.generate"
         && only_a_prompt
     {
@@ -168,7 +168,7 @@ pub(crate) fn gemini_check(query: &RouteQuery<'_>) -> RouteSupport {
         && !query.stream;
     if fill
         && query.capability.as_str() == "image.inpaint"
-        && craft_ai_gemini::GeminiProvider::model_allowed(query.model.as_str())
+        && snipe_ai_gemini::GeminiProvider::model_allowed(query.model.as_str())
     {
         RouteSupport::Supported
     } else {

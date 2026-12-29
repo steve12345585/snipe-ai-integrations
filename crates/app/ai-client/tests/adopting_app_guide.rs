@@ -14,8 +14,8 @@ use adopting_scene::{Scene, TestResult, scripted_client, tighten_request};
 #[allow(dead_code)]
 fn standard_client() -> TestResult {
     // snippet: standard_client
-    use craft_ai_client::AiClient;
-    use craft_ai_core::AppId;
+    use snipe_ai_client::AiClient;
+    use snipe_ai_core::AppId;
 
     // Reads the shared connections file the launcher writes, and keys from the environment
     // and then the OS keychain.
@@ -27,7 +27,7 @@ fn standard_client() -> TestResult {
 #[test]
 fn catalogue_role() -> TestResult {
     // snippet: catalogue_role
-    use craft_ai_features::builtin;
+    use snipe_ai_features::builtin;
 
     let select_subject = builtin()
         .into_iter()
@@ -52,7 +52,7 @@ fn status() -> TestResult {
     let client = scripted_client(&shared, &keys)?;
     let request = tighten_request(&role);
     // snippet: status
-    use craft_ai_client::RoleStatus;
+    use snipe_ai_client::RoleStatus;
 
     match client.status(&role) {
         RoleStatus::Ready(ready) => {
@@ -81,7 +81,7 @@ fn request() -> TestResult {
     let client = scripted_client(&shared, &keys)?;
     let request = tighten_request(&role);
     // snippet: request
-    use craft_ai_core::{InputRole, Payload, Request};
+    use snipe_ai_core::{InputRole, Payload, Request};
 
     let request = Request::new(role.capability.clone())
         .with_input(InputRole::Prompt, Payload::text("Tighten this paragraph."))
@@ -122,7 +122,7 @@ fn consent() -> TestResult {
     let client = scripted_client(&shared, &keys)?;
     let request = tighten_request(&role);
     // snippet: consent
-    use craft_ai_core::{ConsentLedger, ConsentTerm, ErrorKind};
+    use snipe_ai_core::{ConsentLedger, ConsentTerm, ErrorKind};
 
     let plan = client.plan(&role, request)?;
     let mut saved = ConsentLedger::default(); // in a real app: load it, see below
@@ -160,7 +160,7 @@ fn job() -> TestResult {
     // snippet: job
     use std::time::Duration;
 
-    use craft_ai_core::{ConsentLedger, Event, JobState};
+    use snipe_ai_core::{ConsentLedger, Event, JobState};
 
     let plan = client.plan(&role, request)?;
     let job = client.start(&plan, &ConsentLedger::default())?;
@@ -198,15 +198,15 @@ fn missing_model() -> TestResult {
     let client = scripted_client(&shared, &keys)?;
     let request = tighten_request(&role);
     // snippet: missing_model
-    use craft_ai_client::{AiClient, ToolDesk};
-    use craft_ai_core::AppId;
+    use snipe_ai_client::{AiClient, ToolDesk};
+    use snipe_ai_core::AppId;
 
     let desk = ToolDesk::new(
         AiClient::new(AppId::new("notes")?, shared.clone(), keys.clone()),
         shared.clone(),
         None,
     );
-    let popup = desk.missing_model(&role, &craft_ai_features::builtin())?;
+    let popup = desk.missing_model(&role, &snipe_ai_features::builtin())?;
     // `Some` means the tool cannot run in this app; `None` means it can.
     assert!(popup.is_some()); // the "notes" app ships no adapter for "tidy"
     // end snippet
@@ -226,8 +226,8 @@ fn two_apps() -> TestResult {
     let client = scripted_client(&shared, &keys)?;
     let request = tighten_request(&role);
     // snippet: two_apps
-    use craft_ai_client::{AiClient, RoleStatus};
-    use craft_ai_core::AppId;
+    use snipe_ai_client::{AiClient, RoleStatus};
+    use snipe_ai_core::AppId;
 
     // `client` ships an adapter for the chosen service, so the suite default is ready with no setup.
     assert!(matches!(client.status(&role), RoleStatus::Ready(_)));

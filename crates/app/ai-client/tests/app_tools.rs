@@ -8,17 +8,17 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, AppTools, EngineRegistry, LoadedModel, ModelRunner, ProviderFactory, RoleStatus,
     RunContext, ToolDesk,
 };
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AiError, AppId, CapabilityId, CapabilitySpec, ConsentLedger, InputRole, ModelId, ModelInfo,
     Output, Payload, Provider, Request, Role, RoleId, StoreFile,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -219,7 +219,7 @@ fn bound_tools(
     if let Some(engine) = engine {
         let weights = dir.path().join("encoder.onnx");
         std::fs::write(&weights, b"x")?;
-        let feature = craft_ai_features::builtin()
+        let feature = snipe_ai_features::builtin()
             .into_iter()
             .find(|f| f.id == "select-subject")
             .ok_or("no select-subject")?;

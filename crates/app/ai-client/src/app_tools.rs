@@ -25,10 +25,10 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AppId, ConsentLedger, Event, JobState, Locality, Output, Payload, Request, Role,
 };
-use craft_ai_features::builtin;
+use snipe_ai_features::builtin;
 
 use crate::{AiClient, Job, Plan, RoleStatus};
 

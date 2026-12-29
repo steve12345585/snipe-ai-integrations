@@ -131,8 +131,8 @@ pub(crate) enum Once {
 impl Http {
     pub fn new(config: &AccountConfig) -> Self {
         let settings = ureq::Agent::config_builder()
-            .tls_config(craft_ai_http::tls_config())
-            .proxy(craft_ai_http::proxy_for(&config.base))
+            .tls_config(snipe_ai_http::tls_config())
+            .proxy(snipe_ai_http::proxy_for(&config.base))
             .http_status_as_error(false)
             .max_redirects(0)
             .max_redirects_will_error(false)

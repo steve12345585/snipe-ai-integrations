@@ -1,9 +1,9 @@
 //! The panel that makes pictures with a signed-in person's ArtCraft credits.
 //!
 //! The panel draws and reports, and sends nothing. The app calls
-//! [`Generator`](craft_ai_artcraft::account::generate::Generator) on a thread of its own.
+//! [`Generator`](snipe_ai_artcraft::account::generate::Generator) on a thread of its own.
 use crate::account_text as words;
-use craft_ai_artcraft::account::generate::{
+use snipe_ai_artcraft::account::generate::{
     Actor, Candidate, Candidates, Job, JobId, JobState, MAX_DESCRIPTION, Model, Settings,
 };
 use egui::{ComboBox, TextEdit, Ui};
@@ -79,7 +79,7 @@ pub struct PictureView<'a> {
     pub balance: Option<u64>,
     /// The app is sending a request now.
     pub sending: bool,
-    /// Newest first, as [`Records::jobs`](craft_ai_artcraft::account::generate::Records::jobs) gives
+    /// Newest first, as [`Records::jobs`](snipe_ai_artcraft::account::generate::Records::jobs) gives
     /// them.
     pub jobs: &'a [Job],
     /// How many records could not be read.

@@ -1,7 +1,7 @@
 //! The list of pictures, and the question about one whose answer was lost.
 use super::{Confirm, PictureAction, PicturePanelState, PictureView};
 use crate::account_text as words;
-use craft_ai_artcraft::account::generate::{Job, JobState, Privacy};
+use snipe_ai_artcraft::account::generate::{Job, JobState, Privacy};
 use egui::{Button, ProgressBar, Response, Ui, UiBuilder, accesskit::Live};
 
 /// Draws the pictures, newest first. Without a sign-in only what needs none can be pressed.

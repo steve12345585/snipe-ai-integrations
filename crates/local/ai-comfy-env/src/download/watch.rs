@@ -5,7 +5,7 @@
 //! framing or trailers without data could keep a read going without a limit. A second thread
 //! watches the transfer and shuts its connection, which ends the read.
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use std::io::Read;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{RecvTimeoutError, channel};

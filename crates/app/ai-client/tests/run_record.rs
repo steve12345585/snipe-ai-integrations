@@ -8,17 +8,17 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, Finished, Plan, ProviderFactory, RunOutcome, RunOutput, RunRecord,
 };
-use craft_ai_core::job::{Event, JobState, Output, Usage};
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_core::job::{Event, JobState, Output, Usage};
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AiError, AppId, Binding, CapabilityId, Connection, ConsentLedger, ErrorKind, InputRole,
     ModelId, Payload, Provider, Request, Role, RoleId, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::{Value, json};
 use support::{Reply, Server};
 use time::macros::datetime;
@@ -45,7 +45,7 @@ fn request() -> Request {
 
 /// A saved connection offering `gpt-4o`; a remote one uses a key named `<id>-key` and is metered.
 fn connection(id: &str, provider: &str, endpoint: &str, remote: bool) -> Connection {
-    let models: Vec<_> = craft_ai_openai::catalog::classify("gpt-4o")
+    let models: Vec<_> = snipe_ai_openai::catalog::classify("gpt-4o")
         .into_iter()
         .collect();
     serde_json::from_value(json!({

@@ -4,10 +4,10 @@
 //! for a tool (a model, an ability, an input) is put back on top of the new list, and every choice
 //! the new list can no longer serve is reported, never removed.
 
-use craft_ai_core::model::{CapabilitySpec, InputRole, ModelInfo};
-use craft_ai_core::role::{ResolveError, resolve};
-use craft_ai_core::{Binding, CapabilityId, ConnectionId, ModelId, RoleId, StoreFile};
-use craft_ai_features::builtin;
+use snipe_ai_core::model::{CapabilitySpec, InputRole, ModelInfo};
+use snipe_ai_core::role::{ResolveError, resolve};
+use snipe_ai_core::{Binding, CapabilityId, ConnectionId, ModelId, RoleId, StoreFile};
+use snipe_ai_features::builtin;
 
 use super::{
     ChoiceScope, DECLARED_INPUT, DECLARED_MODEL, declared_input_tag, declared_tag, known_tool,

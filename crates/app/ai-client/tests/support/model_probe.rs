@@ -1,5 +1,5 @@
 //! A model-list-only provider shared by saved-probe integration fixtures.
-use craft_ai_core::{AiError, JobId, JobSnapshot, ModelId, ModelInfo, Provider, Request};
+use snipe_ai_core::{AiError, JobId, JobSnapshot, ModelId, ModelInfo, Provider, Request};
 
 pub struct ModelProbe<F> {
     read: F,

@@ -3,8 +3,8 @@
 //! Omni has reference images, not a dedicated mask field. The normalized mask is the second
 //! reference, and the shared instruction explains it. Callers composite only inside the mask.
 //! A person's own reference pictures follow, in request order, each a PNG checked in full here.
-use craft_ai_core::{AiError, InputRole, Request};
-use craft_ai_media::mask::{self, Bounds, Reference, ReferenceRule};
+use snipe_ai_core::{AiError, InputRole, Request};
+use snipe_ai_media::mask::{self, Bounds, Reference, ReferenceRule};
 
 const BOUNDS: Bounds = Bounds {
     service: "ArtCraft Omni fill",

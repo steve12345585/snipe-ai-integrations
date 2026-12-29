@@ -2,10 +2,10 @@
 //! This is a job, not a hover session: every call uploads an image and queues a graph.
 use crate::http::Http;
 use crate::output;
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::job::Event;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::job::Event;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{AiError, ErrorKind};
 use serde_json::{Value, json};
 use std::time::{Duration, Instant};
 

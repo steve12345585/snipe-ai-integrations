@@ -1,7 +1,7 @@
 //! Sample planning and approval, bound to the disclosure the person reviewed.
-use craft_ai_core::{AiError, ConsentLedger, Disclosure, Request, Role};
-use craft_ai_features::{Feature, sample_request_for};
-use craft_ai_native::ConsentFile;
+use snipe_ai_core::{AiError, ConsentLedger, Disclosure, Request, Role};
+use snipe_ai_features::{Feature, sample_request_for};
+use snipe_ai_native::ConsentFile;
 
 use super::{TestStart, ToolDesk};
 

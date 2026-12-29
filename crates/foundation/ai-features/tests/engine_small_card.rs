@@ -1,6 +1,6 @@
 //! An engine measured quick on the main chip is not called slow because the card that matches it
 //! is too small for it: the card is simply not needed. Pure data, no machine probed.
-use craft_ai_features::{EngineOffer, Gpu, GpuVendor, Os, Pace, SystemProfile, advise};
+use snipe_ai_features::{EngineOffer, Gpu, GpuVendor, Os, Pace, SystemProfile, advise};
 
 /// A Windows machine with one small Nvidia card.
 fn small_card_machine() -> SystemProfile {

@@ -6,11 +6,11 @@ mod media_support;
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_comfyui::{ComfyConfig, ComfyProvider, Workflow, WorkflowLibrary, WorkflowSpec};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{ErrorKind, Provider, Request};
+use snipe_ai_comfyui::{ComfyConfig, ComfyProvider, Workflow, WorkflowLibrary, WorkflowSpec};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{ErrorKind, Provider, Request};
 use media_support::file_handle;
 use serde_json::{Value, json};
 use support::{Reply, Server};
@@ -99,7 +99,7 @@ fn video(image: Option<Payload>) -> Request {
 fn submit(
     p: &ComfyProvider,
     request: &Request,
-) -> Result<craft_ai_core::JobId, craft_ai_core::AiError> {
+) -> Result<snipe_ai_core::JobId, snipe_ai_core::AiError> {
     media_support::submit(p, "wan-ti2v", request)
 }
 

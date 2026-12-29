@@ -1,6 +1,6 @@
 //! The shared reference-picture check and the instruction that names references.
-use craft_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
-use craft_ai_media::mask::{
+use snipe_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_media::mask::{
     Bounds, ReferenceRule, fill_instruction, fill_instruction_with_references, references,
 };
 

@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-http"
+name = "snipe-ai-http"
 description = "The one TLS setting, proxy policy and reply-parsing budget every call in Craft AI uses"
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
+snipe-ai-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }

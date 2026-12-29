@@ -27,13 +27,13 @@
 
 pub mod json;
 
-use craft_ai_core::endpoint::Endpoint;
+use snipe_ai_core::endpoint::Endpoint;
 use ureq::Proxy;
 use ureq::tls::{RootCerts, TlsConfig};
 
 /// The TLS setting for an agent: certificates are checked by the platform's own verifier.
 ///
-/// Use it as `ureq::Agent::config_builder().tls_config(craft_ai_http::tls_config())`.
+/// Use it as `ureq::Agent::config_builder().tls_config(snipe_ai_http::tls_config())`.
 pub fn tls_config() -> TlsConfig {
     TlsConfig::builder()
         .root_certs(RootCerts::PlatformVerifier)

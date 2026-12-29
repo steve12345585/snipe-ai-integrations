@@ -9,8 +9,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_comfy_env::ComfyInstall;
-use craft_ai_comfy_env::source::{
+use snipe_ai_comfy_env::ComfyInstall;
+use snipe_ai_comfy_env::source::{
     ApiBases, HostOverride, Installer, PackConsent, PackError, PackRefusal, Registry, Resolver,
     SourceSettings, parse_pack,
 };
@@ -141,7 +141,7 @@ impl Rig {
     pub fn registry(&self) -> Registry {
         Registry::at(self.dir.path().join("model-sources.json"))
     }
-    pub fn candidate(&self, base: &str) -> craft_ai_comfy_env::source::PackCandidate {
+    pub fn candidate(&self, base: &str) -> snipe_ai_comfy_env::source::PackCandidate {
         let spec = parse_pack("https://github.com/owner/Pack").unwrap();
         Resolver::new(settings(base, &["127.0.0.1"]))
             .resolve_pack(&spec, None)
@@ -204,8 +204,8 @@ pub fn consent() -> PackConsent {
 
 pub fn go(
     rig: &Rig,
-    c: &craft_ai_comfy_env::source::PackCandidate,
-) -> Result<craft_ai_comfy_env::source::PackEntry, PackError> {
+    c: &snipe_ai_comfy_env::source::PackCandidate,
+) -> Result<snipe_ai_comfy_env::source::PackEntry, PackError> {
     rig.installer
         .install_pack(c, Some(&consent()), &AtomicBool::new(false))
 }

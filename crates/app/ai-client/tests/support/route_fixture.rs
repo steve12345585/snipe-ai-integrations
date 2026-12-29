@@ -7,13 +7,13 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{
     AiError, AppId, JobId, JobSnapshot, ModelId, ModelInfo, Payload, Provider, Request, Role,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::{Value, json};
 
 /// An address every built-in adapter accepts besides its official one: a test server here.
@@ -103,21 +103,21 @@ impl SecretStore for Counting {
     /// Counts the read, then returns the saved key.
     fn get(
         &self,
-        key: &craft_ai_core::SecretRef,
-    ) -> Result<Option<craft_ai_core::SecretString>, AiError> {
+        key: &snipe_ai_core::SecretRef,
+    ) -> Result<Option<snipe_ai_core::SecretString>, AiError> {
         self.1.fetch_add(1, Ordering::SeqCst);
         self.0.get(key)
     }
     /// Saves the key without counting it as a read.
     fn set(
         &self,
-        key: &craft_ai_core::SecretRef,
-        value: &craft_ai_core::SecretString,
+        key: &snipe_ai_core::SecretRef,
+        value: &snipe_ai_core::SecretString,
     ) -> Result<(), AiError> {
         self.0.set(key, value)
     }
     /// Removes the key.
-    fn delete(&self, key: &craft_ai_core::SecretRef) -> Result<(), AiError> {
+    fn delete(&self, key: &snipe_ai_core::SecretRef) -> Result<(), AiError> {
         self.0.delete(key)
     }
 }
@@ -132,7 +132,7 @@ pub fn counted_client(
     secrets
         .set(
             &"one-key".parse().unwrap(),
-            &craft_ai_core::SecretString::new("k"),
+            &snipe_ai_core::SecretString::new("k"),
         )
         .unwrap();
     AiClient::new(

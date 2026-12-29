@@ -16,9 +16,9 @@
 use std::path::PathBuf;
 use std::time::Instant;
 
-use craft_ai_core::segment::{self, Area};
-use craft_ai_core::{CapabilityId, InputRole, Output, Payload, Request};
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_core::segment::{self, Area};
+use snipe_ai_core::{CapabilityId, InputRole, Output, Payload, Request};
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
 use serde_json::json;
 
 /// The files and picture named in the environment, or `None` when any is not set.
@@ -82,17 +82,17 @@ fn burn_selects_what_rten_selects_with_one_click() {
     };
     eprintln!(
         "graphics card answers: {}",
-        craft_ai_engine_burn::graphics_card_answers()
+        snipe_ai_engine_burn::graphics_card_answers()
     );
 
     let start = Instant::now();
-    let mut reference = craft_ai_engine_rten::Sam21Runner
-        .load(&onnx.join(craft_ai_engine_rten::ENCODER_FILE))
+    let mut reference = snipe_ai_engine_rten::Sam21Runner
+        .load(&onnx.join(snipe_ai_engine_rten::ENCODER_FILE))
         .unwrap();
     eprintln!("rten load: {:.2} s", start.elapsed().as_secs_f64());
     let start = Instant::now();
-    let mut model = craft_ai_engine_burn::Sam21Runner
-        .load(&burn.join(craft_ai_engine_burn::ENCODER_FILE))
+    let mut model = snipe_ai_engine_burn::Sam21Runner
+        .load(&burn.join(snipe_ai_engine_burn::ENCODER_FILE))
         .unwrap();
     eprintln!("burn load: {:.2} s", start.elapsed().as_secs_f64());
 
@@ -160,14 +160,14 @@ fn a_truncated_real_weights_file_is_an_error() {
     };
     let dir = tempfile::tempdir().unwrap();
     for name in [
-        craft_ai_engine_burn::ENCODER_FILE,
-        craft_ai_engine_burn::DECODER_FILE,
+        snipe_ai_engine_burn::ENCODER_FILE,
+        snipe_ai_engine_burn::DECODER_FILE,
     ] {
         let bytes = std::fs::read(burn.join(name)).unwrap();
         std::fs::write(dir.path().join(name), &bytes[..bytes.len() / 2]).unwrap();
     }
-    let error = craft_ai_engine_burn::Sam21Runner
-        .load(&dir.path().join(craft_ai_engine_burn::ENCODER_FILE))
+    let error = snipe_ai_engine_burn::Sam21Runner
+        .load(&dir.path().join(snipe_ai_engine_burn::ENCODER_FILE))
         .err()
         .unwrap();
     assert!(error.message.contains("Set up AI"), "{}", error.message);
@@ -190,7 +190,7 @@ fn loading_the_downloaded_files_prepares_once_beside_the_model_folder() {
         std::fs::copy(onnx.join(name), models.join(name)).unwrap();
     }
     let started = Instant::now();
-    craft_ai_engine_burn::Sam21Runner
+    snipe_ai_engine_burn::Sam21Runner
         .load(&models.join("encoder.onnx"))
         .unwrap();
     let first = started.elapsed();
@@ -207,7 +207,7 @@ fn loading_the_downloaded_files_prepares_once_beside_the_model_folder() {
         "nothing is written into the model folder"
     );
     let started = Instant::now();
-    craft_ai_engine_burn::Sam21Runner
+    snipe_ai_engine_burn::Sam21Runner
         .load(&models.join("encoder.onnx"))
         .unwrap();
     eprintln!("prepare+load {first:?}, reuse+load {:?}", started.elapsed());

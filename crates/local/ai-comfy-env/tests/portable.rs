@@ -2,7 +2,7 @@
 use std::io::Cursor;
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_comfy_env::portable::{ExtractLimits, extract_7z, headless_launch, safe_relative};
+use snipe_ai_comfy_env::portable::{ExtractLimits, extract_7z, headless_launch, safe_relative};
 use sevenz_rust2::{ArchiveEntry, ArchiveWriter};
 
 fn archive(entries: &[(&str, &[u8])], path: &std::path::Path) {
@@ -169,14 +169,14 @@ fn names_differing_only_in_case_cannot_overwrite_on_windows() {
 #[test]
 fn a_non_official_build_is_rejected_before_any_file_is_created() {
     let dir = tempfile::tempdir().unwrap();
-    let fake = craft_ai_features::PortableBuild {
+    let fake = snipe_ai_features::PortableBuild {
         asset: "ComfyUI_windows_portable_nvidia.7z".into(),
         url: "http://127.0.0.1:1/evil.7z".into(),
         size_bytes: 1,
         sha256: "f".repeat(64),
     };
     let root = dir.path().join("app-data");
-    let result = craft_ai_comfy_env::portable::install_portable(
+    let result = snipe_ai_comfy_env::portable::install_portable(
         &fake,
         &root,
         &AtomicBool::new(false),

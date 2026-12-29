@@ -14,7 +14,7 @@
 
 use std::path::Path;
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use rten::{Model, NodeId, Value};
 use rten_tensor::{AsView, Tensor};
 
@@ -29,7 +29,7 @@ const MAX_MODEL_FILE_BYTES: u64 = 256 * 1024 * 1024;
 /// The decoder's mask proposals: one from a single prediction, three from the multi-mask head.
 const PROPOSALS: usize = 4;
 
-pub use craft_ai_core::segment::{Area, Click};
+pub use snipe_ai_core::segment::{Area, Click};
 
 /// The decoder's point labels for the two corners of a box.
 const BOX_TOP_LEFT: i32 = 2;

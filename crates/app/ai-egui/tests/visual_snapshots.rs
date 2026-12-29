@@ -8,9 +8,9 @@
 //! Each test also checks the semantics behind its picture: field names and roles at a narrow
 //! viewport, visible and clickable Cancel buttons, and history row geometry at a larger font.
 
-use craft_ai_core::history::{EndRecord, HISTORY_SCHEMA, StartRecord, merge};
-use craft_ai_core::{HistoryLog, HistoryRecord, JobState, Locality, Outcome};
-use craft_ai_egui::{
+use snipe_ai_core::history::{EndRecord, HISTORY_SCHEMA, StartRecord, merge};
+use snipe_ai_core::{HistoryLog, HistoryRecord, JobState, Locality, Outcome};
+use snipe_ai_egui::{
     CANCEL, CLEAR, EXPORT, FormEvent, HistoryAction, HistoryViewState, ProgressAction, REFRESH,
     Range, connection_form, history_view, job_progress,
 };
@@ -350,7 +350,7 @@ fn progress_cancel_is_visible_and_clickable_right_to_left() {
 // ---- connection form: names, roles and bounds at a narrow viewport ----
 
 struct FormState {
-    form: craft_ai_egui::ConnectionFormState,
+    form: snipe_ai_egui::ConnectionFormState,
     event: Option<FormEvent>,
 }
 
@@ -365,7 +365,7 @@ fn connection_harness() -> Harness<'static, FormState> {
             }
         },
         FormState {
-            form: craft_ai_egui::ConnectionFormState::new(),
+            form: snipe_ai_egui::ConnectionFormState::new(),
             event: None,
         },
     )

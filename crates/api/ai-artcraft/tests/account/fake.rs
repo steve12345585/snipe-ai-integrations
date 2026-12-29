@@ -1,7 +1,7 @@
 //! What every test here shares: a clock, a session and the plain answers of the service.
 use crate::server::Reply;
-use craft_ai_artcraft::account::{AccountSession, CancelToken, Clock, Error, SessionHeader};
-use craft_ai_core::SecretString;
+use snipe_ai_artcraft::account::{AccountSession, CancelToken, Clock, Error, SessionHeader};
+use snipe_ai_core::SecretString;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime};
 

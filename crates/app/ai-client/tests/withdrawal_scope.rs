@@ -4,10 +4,10 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{Ability, AiClient, ChoiceScope, ConnectionManager, Withdraw};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{AppId, ConnectionDraft, ConnectionId, Role, RoleId};
-use craft_ai_native::secrets::MemoryStore;
+use snipe_ai_client::{Ability, AiClient, ChoiceScope, ConnectionManager, Withdraw};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{AppId, ConnectionDraft, ConnectionId, Role, RoleId};
+use snipe_ai_native::secrets::MemoryStore;
 
 #[path = "support/assignment_world.rs"]
 mod assignment_world;

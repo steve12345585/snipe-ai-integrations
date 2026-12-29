@@ -8,13 +8,13 @@ mod support;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use craft_ai_comfy_env::ComfyInstall;
-use craft_ai_comfy_env::source::{
+use snipe_ai_comfy_env::ComfyInstall;
+use snipe_ai_comfy_env::source::{
     Candidate, Checksum, Consents, Entry, Format, HostOverride, InstallError, Installer, Refusal,
     Registry, SourceKind, SourceSettings,
 };
-use craft_ai_core::{ErrorKind, SecretString};
-use craft_ai_features::Licence;
+use snipe_ai_core::{ErrorKind, SecretString};
+use snipe_ai_features::Licence;
 use sha2::{Digest, Sha256};
 use support::{Server, http_bytes};
 

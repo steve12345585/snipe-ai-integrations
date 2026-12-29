@@ -1,10 +1,10 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{ModelId, Provider, Request};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{ModelId, Provider, Request};
 use serde_json::json;
 use support::{Reply, Server};
 

@@ -11,16 +11,16 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{
     AiError, AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request, StoreFile,
 };
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn remove_background() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "remove-background")
         .unwrap()

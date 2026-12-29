@@ -11,7 +11,7 @@ use crate::account::{
     error::{Error, ErrorKind},
     http::Fail,
 };
-use craft_ai_core::SecretString as Secret;
+use snipe_ai_core::SecretString as Secret;
 use serde_json::Value;
 use std::{path::Path, time::Duration};
 

@@ -2,13 +2,13 @@
 //! unless a licence needs one, and adopting only files that passed their checks. Scripted
 //! localhost only; no real download, model or service is used.
 mod native_setup_support;
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, FolderDesk, NativeSetupPlan, ProviderFactory, SetupBlock, SetupSession, SetupTask,
     ToolDesk,
 };
-use craft_ai_core::{AiError, AppId, Binding, ConnectionId, ModelId, RoleId};
-use craft_ai_features::Feature;
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_core::{AiError, AppId, Binding, ConnectionId, ModelId, RoleId};
+use snipe_ai_features::Feature;
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{candle_mut, feature, world};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -173,7 +173,7 @@ fn adopting_checked_files_binds_once_and_reports_the_choice_it_kept() {
     let mut session = SetupSession::new(plan_for(&desk, &f, dir.path()));
     let request = session.start().unwrap();
     let result = request.run(
-        &craft_ai_comfy_env::Downloader::new(Default::default()),
+        &snipe_ai_comfy_env::Downloader::new(Default::default()),
         None,
         &mut |_, _| {},
     );

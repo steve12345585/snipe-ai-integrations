@@ -11,7 +11,7 @@
 //!    matted by both the small and the base ViTMatte and the two alphas are averaged: on AIM-500
 //!    the pair beat either model alone, hair and hard edges alike.
 
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 
 use super::plane::{Plane, Tile, bilinear, dilate, erode, mask, ramp_weight, tiles};
 

@@ -1,9 +1,9 @@
 //! Native installation boundaries, using tiny files and refused or scripted local sources only.
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_client::NativeInstall;
-use craft_ai_comfy_env::{DownloadConfig, Downloader};
-use craft_ai_core::ErrorKind;
+use snipe_ai_client::NativeInstall;
+use snipe_ai_comfy_env::{DownloadConfig, Downloader};
+use snipe_ai_core::ErrorKind;
 
 mod native_setup_support;
 use native_setup_support::{candle, candle_mut, feature, sam3_mut, world};

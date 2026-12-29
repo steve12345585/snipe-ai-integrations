@@ -16,7 +16,7 @@
 //! opened through a link, and on Unix one left readable by others is made private. Different
 //! accounts sharing one ComfyUI therefore do not coordinate slots: that is the trust boundary, not
 //! a gap.
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -61,7 +61,7 @@ impl SlotLease {
 
     /// The graph node id that names this slot on the server.
     pub(crate) fn node_id(&self) -> String {
-        format!("craft_ai_sam3_{}", self.slot)
+        format!("snipe_ai_sam3_{}", self.slot)
     }
 }
 
@@ -69,7 +69,7 @@ impl SlotLease {
 /// Snipe app this user runs agrees on it and no other account can create it first.
 pub(crate) fn default_dir() -> PathBuf {
     #[cfg(not(target_arch = "wasm32"))]
-    let ai_dir = craft_ai_native::paths::ai_dir();
+    let ai_dir = snipe_ai_native::paths::ai_dir();
     #[cfg(target_arch = "wasm32")]
     let ai_dir = None;
     choose_dir(ai_dir, std::env::temp_dir())
@@ -93,12 +93,12 @@ fn choose_dir(ai_dir: Option<PathBuf>, temp: PathBuf) -> PathBuf {
 /// Creates the lock folder private to this user, and on Unix refuses one that is not.
 fn private_dir(dir: &Path) -> io::Result<()> {
     #[cfg(not(target_arch = "wasm32"))]
-    craft_ai_native::owner_only::create_dir_all(dir)?;
+    snipe_ai_native::owner_only::create_dir_all(dir)?;
     #[cfg(target_arch = "wasm32")]
     std::fs::create_dir_all(dir)?;
     // A folder that already existed is left as it was by the call above, so it is checked here.
     #[cfg(windows)]
-    craft_ai_native::owner_only::check_private_dir(dir)?;
+    snipe_ai_native::owner_only::check_private_dir(dir)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;

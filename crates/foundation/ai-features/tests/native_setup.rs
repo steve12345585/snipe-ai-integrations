@@ -1,5 +1,5 @@
 //! Built-in model setup must use the files its own runner loads, not the ComfyUI recipe.
-use craft_ai_features::{
+use snipe_ai_features::{
     InstalledFile, Inventory, Route, State, builtin, plan_native, setup_options,
 };
 
@@ -126,7 +126,7 @@ fn a_recipe_apps_cannot_run_yet_offers_no_native_download() {
 /// `select-subject` with a SAM 3 recipe that cannot run listed before the real one, and a later
 /// copy of the real one under another workflow id. Only the first usable recipe that lists Candle
 /// may serve it, the same one `enable_native_with` and file setup use.
-fn unusable_first() -> craft_ai_features::Feature {
+fn unusable_first() -> snipe_ai_features::Feature {
     let mut feature = builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
@@ -197,7 +197,7 @@ fn native_options_follow_every_local_option_of_every_feature() {
     second.id = "another-tool".to_owned();
     second.locals.iter_mut().for_each(|r| r.native.clear());
     let options = setup_options(&[first, second]);
-    let kind = |o: &craft_ai_features::SetupOption| match o.route {
+    let kind = |o: &snipe_ai_features::SetupOption| match o.route {
         Route::Local { .. } => 0,
         Route::Native { .. } => 1,
         Route::Service { .. } => 2,

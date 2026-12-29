@@ -1,7 +1,7 @@
 //! Negative lifecycle checks for a local, cross-app cache.
 
 use super::*;
-use craft_ai_core::ErrorKind;
+use snipe_ai_core::ErrorKind;
 use std::sync::atomic::Ordering;
 
 /// Cancellation already given must leave even the destination directory absent.

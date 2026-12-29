@@ -2,7 +2,7 @@
 //! an end marker inside a metadata segment does not make a cut-short picture look whole.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use craft_ai_media::decoded_result;
+use snipe_ai_media::decoded_result;
 use image::{ImageFormat, RgbImage};
 use std::io::Cursor;
 
@@ -41,6 +41,6 @@ fn an_end_marker_inside_metadata_does_not_count() {
     let whole = with_end_marker_in_metadata(&jpeg());
     assert_eq!(decoded_result(&whole), Some("image/jpeg"));
     let cut = &whole[..whole.len() - 40];
-    assert!(craft_ai_media::image_size(cut).is_some());
+    assert!(snipe_ai_media::image_size(cut).is_some());
     assert_eq!(decoded_result(cut), None);
 }

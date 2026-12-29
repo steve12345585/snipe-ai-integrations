@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-openai"
+name = "snipe-ai-openai"
 description = "OpenAI-compatible provider for the Craft AI layer: text (streaming, tools, structured output) and images (generate, edit, inpaint). Native only."
 version.workspace = true
 edition.workspace = true
@@ -9,8 +9,8 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-http.workspace = true
+snipe-ai-core.workspace = true
+snipe-ai-http.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 ureq = { version = "3", default-features = false, features = ["rustls"] }

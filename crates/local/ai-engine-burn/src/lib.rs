@@ -7,7 +7,7 @@
 //!   picture alone, at any picture size. See the `inspyrenet` module and `docs/BURN-ENGINE.md`.
 //!
 //! An app does not use this crate directly. It puts [`runners`] in an
-//! [`EngineRegistry`](craft_ai_engine::EngineRegistry), or turns on the `burn` feature of
+//! [`EngineRegistry`](snipe_ai_engine::EngineRegistry), or turns on the `burn` feature of
 //! `craft-ai-client`, and asks the client for a capability. See `docs/ADD-AN-ENGINE.md`.
 //!
 //! - **Same contract as rten**: clicks and a box in, a mask at the picture's size and a `Found`

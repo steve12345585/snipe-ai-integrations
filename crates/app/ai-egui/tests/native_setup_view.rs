@@ -1,10 +1,10 @@
 //! The shared setup widget through actual layout and clicks, with tiny checked local files.
 #[path = "../../ai-client/tests/native_setup_support/mod.rs"]
 mod fixtures;
-use craft_ai_client::{AiClient, ProviderFactory, SetupSession};
-use craft_ai_core::{AiError, AppId};
-use craft_ai_egui::{ACCEPT_LICENCES, DOWNLOAD_MODEL, NativeSetupAction, native_model_setup};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory, SetupSession};
+use snipe_ai_core::{AiError, AppId};
+use snipe_ai_egui::{ACCEPT_LICENCES, DOWNLOAD_MODEL, NativeSetupAction, native_model_setup};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use egui_kittest::{
     Harness,
     kittest::{NodeT, Queryable},
@@ -126,7 +126,7 @@ fn checked_files_are_offered_for_use_but_are_not_mislabelled_as_tested_inference
         _ => panic!("expected work"),
     };
     let result = request.run(
-        &craft_ai_client::ModelDownloader::new(Default::default()),
+        &snipe_ai_client::ModelDownloader::new(Default::default()),
         None,
         &mut |_, _| {},
     );
@@ -165,7 +165,7 @@ fn existing_files_can_be_checked_without_agreeing_to_a_download() {
         Arc::new(MemoryStore::new()),
     )
     .with_factory(factory);
-    let next = craft_ai_client::FolderDesk::new(shared)
+    let next = snipe_ai_client::FolderDesk::new(shared)
         .prepare_native_setup(plan.feature(), "candle", &client)
         .unwrap();
     let _ = h.state_mut().session.review(next);
@@ -176,11 +176,11 @@ fn existing_files_can_be_checked_without_agreeing_to_a_download() {
         NativeSetupAction::Work(request) => request.clone(),
         _ => panic!("expected work"),
     };
-    assert_eq!(request.task(), craft_ai_client::SetupTask::CheckExisting);
+    assert_eq!(request.task(), snipe_ai_client::SetupTask::CheckExisting);
     assert!(!request.approved());
     let checked = request
         .run(
-            &craft_ai_client::ModelDownloader::new(Default::default()),
+            &snipe_ai_client::ModelDownloader::new(Default::default()),
             None,
             &mut |_, _| {},
         )
@@ -219,8 +219,8 @@ fn a_worker_reports_checking_progress_without_hiding_cancel() {
     assert!(h.state_mut().session.report_progress(
         ticket,
         0,
-        craft_ai_client::SetupProgress {
-            phase: craft_ai_client::SetupPhase::Verifying,
+        snipe_ai_client::SetupProgress {
+            phase: snipe_ai_client::SetupPhase::Verifying,
             done: 1,
             total: 2
         }
@@ -245,7 +245,7 @@ fn a_download_error_is_actionable_and_does_not_echo_a_sources_message() {
     assert!(h.state_mut().session.complete(
         ticket,
         Err(AiError::new(
-            craft_ai_core::ErrorKind::Auth,
+            snipe_ai_core::ErrorKind::Auth,
             "deliberately-echoed-test-value"
         ))
     ));
@@ -286,7 +286,7 @@ fn the_routes_advice_is_shown_with_the_plan() {
         },
         State {
             _dir: dir,
-            session: craft_ai_client::SetupSession::new(plan),
+            session: snipe_ai_client::SetupSession::new(plan),
             last: None,
         },
     );

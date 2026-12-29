@@ -17,14 +17,14 @@
 //! # Using it
 //!
 //! ```no_run
-//! use craft_ai_core::{Provider, SecretString};
-//! use craft_ai_openai::{OpenAiConfig, OpenAiProvider};
+//! use snipe_ai_core::{Provider, SecretString};
+//! use snipe_ai_openai::{OpenAiConfig, OpenAiProvider};
 //!
 //! let config = OpenAiConfig::new("https://api.openai.com/v1")
 //!     .with_key(SecretString::new("sk-..."));
 //! let provider = OpenAiProvider::new(config)?;
 //! let models = provider.models()?;
-//! # Ok::<(), craft_ai_core::AiError>(())
+//! # Ok::<(), snipe_ai_core::AiError>(())
 //! ```
 //!
 //! # Safety properties
@@ -57,9 +57,9 @@ mod stream;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::payload::Limits;
-use craft_ai_core::{
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::payload::Limits;
+use snipe_ai_core::{
     AiError, Backoff, JobId, JobSnapshot, ModelId, ModelInfo, Provider, Request, SecretString,
 };
 

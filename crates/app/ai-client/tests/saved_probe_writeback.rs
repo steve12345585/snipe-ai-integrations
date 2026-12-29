@@ -4,9 +4,9 @@ mod model_probe;
 
 use std::sync::{Arc, Mutex};
 
-use craft_ai_client::{ConnectionManager, ProviderFactory};
-use craft_ai_core::*;
-use craft_ai_native::{
+use snipe_ai_client::{ConnectionManager, ProviderFactory};
+use snipe_ai_core::*;
+use snipe_ai_native::{
     secrets::{MemoryStore, SecretStore},
     shared::SharedStore,
 };

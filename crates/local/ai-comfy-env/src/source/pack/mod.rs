@@ -24,7 +24,7 @@ mod install;
 mod resolve;
 mod status;
 
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 use serde::{Deserialize, Serialize};
 use url::Url;
 

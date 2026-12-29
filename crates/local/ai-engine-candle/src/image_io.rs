@@ -3,7 +3,7 @@
 
 use std::io::Cursor;
 
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 use png::{BitDepth, ColorType, Transformations};
 
 /// Pictures larger than this are refused before any pixel is read.
@@ -92,7 +92,7 @@ pub(crate) fn decode_png(data: &[u8]) -> Result<Rgb, AiError> {
 pub(crate) fn encode_mask(alpha: &[f32], width: usize, height: usize) -> Result<Vec<u8>, AiError> {
     fn fail<E>(_: E) -> AiError {
         AiError::new(
-            craft_ai_core::ErrorKind::Internal,
+            snipe_ai_core::ErrorKind::Internal,
             "The mask could not be saved.",
         )
     }

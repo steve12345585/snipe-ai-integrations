@@ -5,8 +5,8 @@
 
 use std::io::Read;
 
-use craft_ai_core::{AiError, ErrorKind, SecretString};
-use craft_ai_media::links;
+use snipe_ai_core::{AiError, ErrorKind, SecretString};
+use snipe_ai_media::links;
 use serde_json::Value;
 use url::Url;
 
@@ -25,8 +25,8 @@ impl<'a> Api<'a> {
     pub fn new(settings: &'a SourceSettings) -> Self {
         let agent = ureq::Agent::new_with_config(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::loopback_proxy())
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::loopback_proxy())
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)
@@ -106,7 +106,7 @@ impl<'a> Api<'a> {
             self.agent
                 .get(url.as_str())
                 .config()
-                .proxy(craft_ai_http::hosted_proxy())
+                .proxy(snipe_ai_http::hosted_proxy())
                 .build()
         };
         if let Some(token) = token {
@@ -132,7 +132,7 @@ impl<'a> Api<'a> {
             self.agent
                 .post(url.as_str())
                 .config()
-                .proxy(craft_ai_http::hosted_proxy())
+                .proxy(snipe_ai_http::hosted_proxy())
                 .build()
         }
         .content_type("application/json");

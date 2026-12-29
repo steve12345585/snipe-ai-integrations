@@ -4,14 +4,14 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, Choice, ToolDesk};
-use craft_ai_core::picks::CatalogEntry;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, Choice, ToolDesk};
+use snipe_ai_core::picks::CatalogEntry;
+use snipe_ai_core::{
     Binding, CapabilityId, Catalog, Connection, ConnectionId, InputRole, ModelId, Role, RoleId,
     SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 fn role(id: &str) -> Role {
@@ -26,7 +26,7 @@ fn role(id: &str) -> Role {
 fn hosted(models: &[&str]) -> Connection {
     let models: Vec<_> = models
         .iter()
-        .map(|m| craft_ai_openai::catalog::classify(m).unwrap())
+        .map(|m| snipe_ai_openai::catalog::classify(m).unwrap())
         .collect();
     serde_json::from_value(json!({
         "id": "or", "label": "Connection or", "provider": "openrouter",

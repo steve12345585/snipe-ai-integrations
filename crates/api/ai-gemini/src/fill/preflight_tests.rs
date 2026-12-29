@@ -2,7 +2,7 @@
 //! decoding a picture, it holds to the byte, and it never counts more than would be sent.
 #![allow(clippy::unwrap_used)]
 use super::*;
-use craft_ai_core::CapabilityId;
+use snipe_ai_core::CapabilityId;
 
 /// A one-colour 8 x 8 RGB PNG.
 fn png_rgb(rgb: [u8; 3]) -> Vec<u8> {

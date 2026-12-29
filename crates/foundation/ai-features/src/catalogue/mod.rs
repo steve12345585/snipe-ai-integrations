@@ -15,7 +15,7 @@ mod inspyrenet;
 mod sam21;
 mod sam3;
 use ben2_vitmatte::ben2_vitmatte;
-use craft_ai_core::{CapabilityId, InputRole};
+use snipe_ai_core::{CapabilityId, InputRole};
 pub use enlarge::enlarge_picture;
 pub use florence2::FLORENCE2_LARGE_DIR;
 use inspyrenet::inspyrenet;

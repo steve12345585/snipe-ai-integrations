@@ -4,9 +4,9 @@ use std::sync::{
     atomic::{AtomicUsize, Ordering},
 };
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::*;
-use craft_ai_native::{HistoryFile, secrets::SecretStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::*;
+use snipe_ai_native::{HistoryFile, secrets::SecretStore, shared::SharedStore};
 
 /// A text role available through the fixture's shared binding.
 fn role() -> Role {

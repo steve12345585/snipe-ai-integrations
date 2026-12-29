@@ -2,8 +2,8 @@
 
 use super::*;
 use crate::HistoryFile;
-use craft_ai_core::HistoryRecord;
-use craft_ai_core::history::{EndRecord, HISTORY_SCHEMA, Outcome};
+use snipe_ai_core::HistoryRecord;
+use snipe_ai_core::history::{EndRecord, HISTORY_SCHEMA, Outcome};
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 

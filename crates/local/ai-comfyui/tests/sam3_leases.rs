@@ -3,7 +3,7 @@
 //! hold an exclusive slot (a lock the operating system frees if its holder dies) and the number
 //! of slots is bounded. Sessions in other processes are real: one test re-runs this binary.
 mod sam3_support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use sam3_support::{Reply, Server, sized_mask};
 use serde_json::json;
 use std::io::{BufRead, BufReader, Read};
@@ -99,7 +99,7 @@ fn two_sessions_on_one_server_hold_different_slots_and_hover_with_their_own() {
         ids[0], ids[1],
         "no shared node id, so no shared cache entry"
     );
-    assert!(ids.iter().all(|id| id.starts_with("craft_ai_sam3_")));
+    assert!(ids.iter().all(|id| id.starts_with("snipe_ai_sam3_")));
     a.preview(1.0, 1.0).unwrap();
     b.preview(2.0, 2.0).unwrap();
     assert_eq!(hover_ids(&server), ids, "each hover names its own slot");

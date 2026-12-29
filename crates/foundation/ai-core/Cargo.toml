@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-core"
+name = "snipe-ai-core"
 description = "Shared data model for AI connections, roles, requests and jobs across the Snipe apps (provisional contract, under review in craft-libs)"
 version.workspace = true
 edition.workspace = true

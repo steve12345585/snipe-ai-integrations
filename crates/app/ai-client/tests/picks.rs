@@ -3,14 +3,14 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::AiClient;
-use craft_ai_core::picks::CatalogEntry;
-use craft_ai_core::{
+use snipe_ai_client::AiClient;
+use snipe_ai_core::picks::CatalogEntry;
+use snipe_ai_core::{
     AppId, Billing, Binding, CapabilityId, Catalog, Connection, ConnectionId, InputRole, ModelId,
     ModelInfo, Pick, PickedBy, Pricing, Role, RoleId, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 fn role(id: &str, capability: &str) -> Role {
@@ -28,7 +28,7 @@ fn rewrite() -> Role {
 
 /// A text model with a price (millionths of a dollar per million tokens, in and out) and a date.
 fn text_model(id: &str, price: Option<(u64, u64)>, released: Option<u64>) -> ModelInfo {
-    let mut m = craft_ai_openai::catalog::classify(id).unwrap();
+    let mut m = snipe_ai_openai::catalog::classify(id).unwrap();
     m.pricing = price.map(|(i, o)| Pricing {
         input_micros_per_mtok: Some(i),
         output_micros_per_mtok: Some(o),
@@ -197,7 +197,7 @@ fn recommended_offers_a_model_only_for_features_that_cannot_run_yet_and_binds_no
     // Offering is not choosing: rewrite is still unbound.
     assert!(matches!(
         client.status(&rewrite()),
-        craft_ai_client::RoleStatus::Unavailable { .. }
+        snipe_ai_client::RoleStatus::Unavailable { .. }
     ));
     // Agreeing is the app calling bind with the offered choice.
     client
@@ -205,7 +205,7 @@ fn recommended_offers_a_model_only_for_features_that_cannot_run_yet_and_binds_no
         .unwrap();
     assert!(matches!(
         client.status(&rewrite()),
-        craft_ai_client::RoleStatus::Ready(_)
+        snipe_ai_client::RoleStatus::Ready(_)
     ));
 }
 
@@ -247,7 +247,7 @@ fn a_catalog_file_in_the_shared_folder_changes_the_picks_without_a_new_app() {
         ],
     );
     let (dir, client) = client(vec![hosted], Vec::new(), Catalog::default());
-    let file = craft_ai_native::CatalogFile::new(dir.path().join("catalog.json"));
+    let file = snipe_ai_native::CatalogFile::new(dir.path().join("catalog.json"));
     let recommended = |c: &AiClient| {
         c.picks(&rewrite())
             .unwrap()

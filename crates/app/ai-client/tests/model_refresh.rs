@@ -3,46 +3,46 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{Ability, ChoiceScope, ConnectionManager, UnavailableChoice, Withdraw};
-use craft_ai_core::{ModelId, RoleId};
-use craft_ai_native::secrets::MemoryStore;
+use snipe_ai_client::{Ability, ChoiceScope, ConnectionManager, UnavailableChoice, Withdraw};
+use snipe_ai_core::{ModelId, RoleId};
+use snipe_ai_native::secrets::MemoryStore;
 
 #[path = "support/assignment_world.rs"]
 mod assignment_world;
 use assignment_world::*;
 
 /// Answers a refresh with a fixed model list.
-struct Lists(Vec<craft_ai_core::ModelInfo>);
+struct Lists(Vec<snipe_ai_core::ModelInfo>);
 
-impl craft_ai_core::Provider for Lists {
+impl snipe_ai_core::Provider for Lists {
     /// The fixed list.
-    fn models(&self) -> Result<Vec<craft_ai_core::ModelInfo>, craft_ai_core::AiError> {
+    fn models(&self) -> Result<Vec<snipe_ai_core::ModelInfo>, snipe_ai_core::AiError> {
         Ok(self.0.clone())
     }
     /// Fails the test: a refresh never submits.
     fn submit(
         &self,
         _: &ModelId,
-        _: &craft_ai_core::Request,
-    ) -> Result<craft_ai_core::JobId, craft_ai_core::AiError> {
+        _: &snipe_ai_core::Request,
+    ) -> Result<snipe_ai_core::JobId, snipe_ai_core::AiError> {
         panic!("a refresh must not submit a job");
     }
     /// Fails the test: a refresh never polls.
     fn poll(
         &self,
-        _: &craft_ai_core::JobId,
-    ) -> Result<craft_ai_core::JobSnapshot, craft_ai_core::AiError> {
+        _: &snipe_ai_core::JobId,
+    ) -> Result<snipe_ai_core::JobSnapshot, snipe_ai_core::AiError> {
         panic!("a refresh must not poll a job");
     }
     /// Accepts a cancel, which sends nothing.
-    fn cancel(&self, _: &craft_ai_core::JobId) -> Result<(), craft_ai_core::AiError> {
+    fn cancel(&self, _: &snipe_ai_core::JobId) -> Result<(), snipe_ai_core::AiError> {
         Ok(())
     }
 }
 
 /// Tests the saved connection `one` with `remember`, the server answering `list`.
-fn refresh(w: &World, list: Vec<craft_ai_core::ModelInfo>) -> craft_ai_client::TestReport {
-    let mut factory = craft_ai_client::ProviderFactory::standard();
+fn refresh(w: &World, list: Vec<snipe_ai_core::ModelInfo>) -> snipe_ai_client::TestReport {
+    let mut factory = snipe_ai_client::ProviderFactory::standard();
     factory.register("openai", move |_, _| Ok(Arc::new(Lists(list.clone()))));
     ConnectionManager::new(w.shared.clone(), Arc::new(MemoryStore::new()))
         .with_probe_factory(factory)
@@ -66,7 +66,7 @@ fn a_refresh_keeps_declared_abilities_and_models() {
             )
             .unwrap();
     }
-    let reported = vec![craft_ai_core::ModelInfo::new(model("bare"), "Bare")];
+    let reported = vec![snipe_ai_core::ModelInfo::new(model("bare"), "Bare")];
     let report = refresh(&w, reported);
     assert_eq!(report.unavailable_choices, Vec::new());
     let store = saved(&w);
@@ -85,7 +85,7 @@ fn a_refresh_keeps_declared_abilities_and_models() {
 fn a_refresh_keeps_an_input_a_person_added_to_a_reported_ability() {
     let w = world(Some(file()));
     let mut wider = tool("fill");
-    wider.inputs.push(craft_ai_core::model::InputRole::Mask);
+    wider.inputs.push(snipe_ai_core::model::InputRole::Mask);
     w.desk
         .assign_model(
             &wider,
@@ -95,10 +95,10 @@ fn a_refresh_keeps_an_input_a_person_added_to_a_reported_ability() {
             &declared(),
         )
         .unwrap();
-    let mut reported = craft_ai_core::ModelInfo::new(model("reported"), "Reported");
+    let mut reported = snipe_ai_core::ModelInfo::new(model("reported"), "Reported");
     reported.capabilities.push(
-        craft_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
-            .accepting(craft_ai_core::model::InputRole::Prompt, 1),
+        snipe_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
+            .accepting(snipe_ai_core::model::InputRole::Prompt, 1),
     );
     refresh(&w, vec![reported]);
     let state = w
@@ -126,12 +126,12 @@ fn a_refresh_keeps_an_input_a_person_added_to_a_reported_ability() {
         .unwrap();
     assert!(
         spec.accepts
-            .contains_key(&craft_ai_core::model::InputRole::Prompt)
+            .contains_key(&snipe_ai_core::model::InputRole::Prompt)
     );
     assert!(
         !spec
             .accepts
-            .contains_key(&craft_ai_core::model::InputRole::Mask)
+            .contains_key(&snipe_ai_core::model::InputRole::Mask)
     );
 }
 
@@ -150,7 +150,7 @@ fn a_refresh_reports_a_choice_it_could_not_keep_and_leaves_the_binding() {
         .unwrap();
     let report = refresh(
         &w,
-        vec![craft_ai_core::ModelInfo::new(model("bare"), "Bare")],
+        vec![snipe_ai_core::ModelInfo::new(model("bare"), "Bare")],
     );
     assert_eq!(
         report.unavailable_choices,
@@ -177,9 +177,9 @@ fn an_ability_the_server_now_reports_stops_counting_as_declared() {
             &declared(),
         )
         .unwrap();
-    let spec = craft_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
-        .accepting(craft_ai_core::model::InputRole::Prompt, 4);
-    let now = craft_ai_core::ModelInfo::new(model("bare"), "Bare").with(spec);
+    let spec = snipe_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
+        .accepting(snipe_ai_core::model::InputRole::Prompt, 4);
+    let now = snipe_ai_core::ModelInfo::new(model("bare"), "Bare").with(spec);
     refresh(&w, vec![now]);
     let done = w
         .desk
@@ -205,8 +205,8 @@ fn a_refresh_reports_a_choice_whose_model_stays_listed_but_lost_the_ability() {
     for spec in [
         None,
         Some(
-            craft_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
-                .accepting(craft_ai_core::model::InputRole::Mask, 1),
+            snipe_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
+                .accepting(snipe_ai_core::model::InputRole::Mask, 1),
         ),
     ] {
         let w = world(Some(file()));
@@ -221,7 +221,7 @@ fn a_refresh_reports_a_choice_whose_model_stays_listed_but_lost_the_ability() {
                 &Ability::AlreadyListed,
             )
             .unwrap();
-        let mut listed = craft_ai_core::ModelInfo::new(model("reported"), "Reported");
+        let mut listed = snipe_ai_core::ModelInfo::new(model("reported"), "Reported");
         listed.capabilities.extend(spec);
         let report = refresh(&w, vec![listed]);
         assert_eq!(
@@ -242,7 +242,7 @@ fn a_refresh_reports_a_choice_whose_model_stays_listed_but_lost_the_ability() {
 fn a_declared_input_survives_two_refreshes_that_drop_and_restore_the_ability() {
     let w = world(Some(file()));
     let mut wider = tool("fill");
-    wider.inputs.push(craft_ai_core::model::InputRole::Mask);
+    wider.inputs.push(snipe_ai_core::model::InputRole::Mask);
     w.desk
         .assign_model(
             &wider,
@@ -255,12 +255,12 @@ fn a_declared_input_survives_two_refreshes_that_drop_and_restore_the_ability() {
 
     refresh(
         &w,
-        vec![craft_ai_core::ModelInfo::new(model("reported"), "Reported")],
+        vec![snipe_ai_core::ModelInfo::new(model("reported"), "Reported")],
     );
-    let mut restored = craft_ai_core::ModelInfo::new(model("reported"), "Reported");
+    let mut restored = snipe_ai_core::ModelInfo::new(model("reported"), "Reported");
     restored.capabilities.push(
-        craft_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
-            .accepting(craft_ai_core::model::InputRole::Prompt, 1),
+        snipe_ai_core::model::CapabilitySpec::new("image.generate".parse().unwrap())
+            .accepting(snipe_ai_core::model::InputRole::Prompt, 1),
     );
     refresh(&w, vec![restored]);
 

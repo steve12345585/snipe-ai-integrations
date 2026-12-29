@@ -1,7 +1,7 @@
 use std::sync::Mutex;
 use std::sync::atomic::AtomicUsize;
 
-use craft_ai_core::ErrorKind;
+use snipe_ai_core::ErrorKind;
 
 use super::*;
 

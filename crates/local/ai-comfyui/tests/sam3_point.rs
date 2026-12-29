@@ -1,6 +1,6 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_comfyui::Sam3Point;
+use snipe_ai_comfyui::Sam3Point;
 use serde_json::json;
 use support::{Reply, Server};
 

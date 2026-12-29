@@ -14,13 +14,13 @@ mod describe_tool;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, Finished, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::job::Event;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, Finished, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::job::Event;
+use snipe_ai_core::{
     AppId, ConsentLedger, ErrorKind, JobState, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use describe_tool::{KEY_NAME, Rig, Seen, connection, model, photo_request, tool};
 
 struct World {
@@ -71,7 +71,7 @@ impl World {
 }
 
 /// Waits for a stand-in job to finish with a bounded timeout.
-fn finish(job: &craft_ai_client::Job) -> Finished {
+fn finish(job: &snipe_ai_client::Job) -> Finished {
     job.wait(Duration::from_millis(2), Duration::from_secs(10))
         .unwrap()
 }
@@ -253,7 +253,7 @@ fn a_connections_file_from_before_custom_tools_keeps_working() {
     let path = dir.path().join("connections.json");
     let old = StoreFile {
         connections: vec![connection(false)],
-        defaults: vec![craft_ai_core::Binding {
+        defaults: vec![snipe_ai_core::Binding {
             role: tool().id,
             connection: connection(false).id,
             model: model().id,

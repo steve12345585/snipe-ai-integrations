@@ -6,10 +6,10 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{Ability, AiClient, ChoiceScope, ToolDesk};
-use craft_ai_core::{AppId, ConnectionId, ModelId, Role, RoleId, StoreFile};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{Ability, AiClient, ChoiceScope, ToolDesk};
+use snipe_ai_core::{AppId, ConnectionId, ModelId, Role, RoleId, StoreFile};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// A temporary store and a tool desk over it. The folder lives as long as the world.
@@ -69,7 +69,7 @@ pub fn tool(id: &str) -> Role {
         id: RoleId::new(id).unwrap(),
         label: id.to_owned(),
         capability: "image.generate".parse().unwrap(),
-        inputs: vec![craft_ai_core::model::InputRole::Prompt],
+        inputs: vec![snipe_ai_core::model::InputRole::Prompt],
     }
 }
 

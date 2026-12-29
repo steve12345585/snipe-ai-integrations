@@ -10,14 +10,14 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory, ToolDesk};
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, ToolDesk};
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AppId, CapabilityId, CapabilitySpec, Connection, ConnectionId, InputRole, ModelId, ModelInfo,
     Output, Payload, Provider, Request, Role, RoleId, SecretRef, SecretString,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 
 /// What a guide test returns, so a block can use `?` as an app would.
 pub type TestResult = Result<(), Box<dyn std::error::Error>>;

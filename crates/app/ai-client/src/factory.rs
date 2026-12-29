@@ -15,15 +15,15 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_bfl::{BflConfig, BflProvider};
-use craft_ai_core::{AiError, Backoff, Connection, Locality, Provider, SecretString};
-use craft_ai_features::GpuVendor;
-use craft_ai_gemini::{GeminiConfig, GeminiProvider};
-use craft_ai_media::{MediaStore, MediaStoreConfig, PersistingProvider};
-use craft_ai_openai::{OpenAiConfig, OpenAiProvider};
-use craft_ai_sam3::{Sam3Config, Sam3Provider};
-use craft_ai_seedance::{SeedanceConfig, SeedanceProvider};
-use craft_ai_vertex::{VertexConfig, VertexProvider};
+use snipe_ai_bfl::{BflConfig, BflProvider};
+use snipe_ai_core::{AiError, Backoff, Connection, Locality, Provider, SecretString};
+use snipe_ai_features::GpuVendor;
+use snipe_ai_gemini::{GeminiConfig, GeminiProvider};
+use snipe_ai_media::{MediaStore, MediaStoreConfig, PersistingProvider};
+use snipe_ai_openai::{OpenAiConfig, OpenAiProvider};
+use snipe_ai_sam3::{Sam3Config, Sam3Provider};
+use snipe_ai_seedance::{SeedanceConfig, SeedanceProvider};
+use snipe_ai_vertex::{VertexConfig, VertexProvider};
 
 use crate::route_support::{
     AddressRule, RouteQuery, RouteSupport, SupportFn, at_address, gemini_check, list_check,
@@ -78,9 +78,9 @@ pub struct ProviderFactory {
     /// models can be listed and freed. Registering or unregistering a name drops its entry.
     pub(crate) engines: HashMap<String, Arc<crate::engines::Kept>>,
     /// How built-in engines read free memory before a load (see `set_free_memory`).
-    pub(crate) free_memory: Option<craft_ai_engine::FreeMemory>,
+    pub(crate) free_memory: Option<snipe_ai_engine::FreeMemory>,
     /// Shared by every built-in engine (and by clones), so loads at once are judged together.
-    pub(crate) load_admission: craft_ai_engine::LoadAdmission,
+    pub(crate) load_admission: snipe_ai_engine::LoadAdmission,
 }
 
 impl ProviderFactory {
@@ -124,7 +124,7 @@ impl ProviderFactory {
             comfyui_built_in: false,
             engines: HashMap::new(),
             free_memory: None,
-            load_admission: craft_ai_engine::LoadAdmission::default(),
+            load_admission: snipe_ai_engine::LoadAdmission::default(),
         };
         for name in OPENAI_FAMILY {
             f.register(name, move |c, s| {
@@ -137,7 +137,7 @@ impl ProviderFactory {
                 .as_deref()
                 .ok_or_else(|| AiError::invalid("BFL address is required"))?;
             let key = s.ok_or_else(|| {
-                AiError::new(craft_ai_core::ErrorKind::Auth, "BFL API key is required")
+                AiError::new(snipe_ai_core::ErrorKind::Auth, "BFL API key is required")
             })?;
             let mut cfg = BflConfig::new(base, key);
             if let Some((connect, request)) = timeouts {
@@ -156,7 +156,7 @@ impl ProviderFactory {
                 .ok_or_else(|| AiError::invalid("ModelArk address is required"))?;
             let key = s.ok_or_else(|| {
                 AiError::new(
-                    craft_ai_core::ErrorKind::Auth,
+                    snipe_ai_core::ErrorKind::Auth,
                     "ModelArk API key is required",
                 )
             })?;
@@ -174,7 +174,7 @@ impl ProviderFactory {
                 .ok_or_else(|| AiError::invalid("Vertex address is required"))?;
             let key = s.ok_or_else(|| {
                 AiError::new(
-                    craft_ai_core::ErrorKind::Auth,
+                    snipe_ai_core::ErrorKind::Auth,
                     "Vertex express API key is required",
                 )
             })?;
@@ -430,7 +430,7 @@ fn build_gemini(
         .as_deref()
         .ok_or_else(|| AiError::invalid("Gemini API address is required"))?;
     let key = secret.ok_or_else(|| {
-        AiError::new(craft_ai_core::ErrorKind::Auth, "Gemini API key is required")
+        AiError::new(snipe_ai_core::ErrorKind::Auth, "Gemini API key is required")
     })?;
     let mut cfg = GeminiConfig::new(base, key);
     if let Some((connect, request)) = timeouts {

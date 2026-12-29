@@ -27,12 +27,12 @@ mod registry;
 pub use fill::fill_instruction;
 use registry::{Jobs, Slot, lock};
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, Backoff, ErrorKind, Event, InputRole, JobId, JobSnapshot, JobState, ModelId,
     ModelInfo, Output, Payload, Provider, Request, SecretString, capability::CapabilityId,
     endpoint::Endpoint, model::CapabilitySpec, payload::Limits,
 };
-use craft_ai_http::json::ReplyError;
+use snipe_ai_http::json::ReplyError;
 use serde_json::Value;
 use std::{
     collections::HashMap,
@@ -51,7 +51,7 @@ pub const DEFAULT_MODEL: &str = "gemini-nano-banana-2.1";
 
 /// The largest answer read: a 4K picture in base64 inside JSON fits easily.
 const MAX_REPLY: u64 = 48 * 1024 * 1024;
-/// The estimated memory an answer may cost once parsed ([`craft_ai_http::json::parse`]). A
+/// The estimated memory an answer may cost once parsed ([`snipe_ai_http::json::parse`]). A
 /// picture's base64 costs about its length, so this leaves room above [`MAX_REPLY`] for the
 /// answer's structure; an answer of many tiny objects, which would cost about a hundred times
 /// its size, is refused instead.
@@ -144,8 +144,8 @@ impl GeminiProvider {
         }
         let agent = ureq::Agent::new_with_config(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::proxy_for(base))
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::proxy_for(base))
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)
@@ -286,7 +286,7 @@ fn call(
     }
     let bytes = read_bounded(response.into_body(), MAX_REPLY)?
         .ok_or_else(|| AiError::new(ErrorKind::Provider, "Gemini reply is too large"))?;
-    craft_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
+    snipe_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
         ReplyError::TooLarge => AiError::new(ErrorKind::Provider, "Gemini reply is too large"),
         ReplyError::NotJson => AiError::new(ErrorKind::Provider, "Gemini returned invalid JSON"),
     })

@@ -7,11 +7,11 @@ mod support;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use craft_ai_client::ConnectionManager;
-use craft_ai_core::ConnectionId;
-use craft_ai_egui::{ConnectionPanel, PanelEvent, TestLine};
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::ConnectionManager;
+use snipe_ai_core::ConnectionId;
+use snipe_ai_egui::{ConnectionPanel, PanelEvent, TestLine};
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use egui::accesskit::{Role, Toggled};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};

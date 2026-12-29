@@ -1,5 +1,5 @@
-use craft_ai_comfy_env::{ComfyInstall, parse_extra_paths, scan};
-use craft_ai_features::{Feature, Inventory, Plan, State, builtin, plan, plans};
+use snipe_ai_comfy_env::{ComfyInstall, parse_extra_paths, scan};
+use snipe_ai_features::{Feature, Inventory, Plan, State, builtin, plan, plans};
 use std::fs;
 use std::path::{Path, PathBuf};
 

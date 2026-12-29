@@ -20,9 +20,9 @@ use burn::backend::wgpu::WgpuDevice;
 use burn::prelude::*;
 use burn::tensor::TensorData;
 use burn_store::{ApplyResult, BurnpackStore, ModuleSnapshot};
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_engine_rten::resample::{MASK_SIDE, SIDE};
-use craft_ai_engine_rten::{Area, Backend, Click, Prediction, best_proposal, prompt_points};
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_engine_rten::resample::{MASK_SIDE, SIDE};
+use snipe_ai_engine_rten::{Area, Backend, Click, Prediction, best_proposal, prompt_points};
 
 use crate::model::{decoder, encoder};
 

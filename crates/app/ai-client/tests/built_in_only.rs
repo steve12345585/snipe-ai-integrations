@@ -3,14 +3,14 @@
 //! not offer ComfyUI for it.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory, ToolDesk};
-use craft_ai_core::{AiError, AppId, ErrorKind, StoreFile};
-use craft_ai_features::{Feature, Gpu, GpuVendor, Os, SystemProfile};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ProviderFactory, ToolDesk};
+use snipe_ai_core::{AiError, AppId, ErrorKind, StoreFile};
+use snipe_ai_features::{Feature, Gpu, GpuVendor, Os, SystemProfile};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn remove_background() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "remove-background")
         .unwrap()

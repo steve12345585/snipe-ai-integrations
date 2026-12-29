@@ -10,16 +10,16 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus};
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus};
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AppId, Binding, CapabilityId, Connection, ConnectionId, ConsentLedger, ErrorKind, InputRole,
     JobState, ModelId, Payload, Provider, Request, Role, RoleId, SecretRef, SecretString,
     StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -59,7 +59,7 @@ fn connection(
 ) -> Connection {
     let models: Vec<_> = models
         .iter()
-        .filter_map(|m| craft_ai_openai::catalog::classify(m))
+        .filter_map(|m| snipe_ai_openai::catalog::classify(m))
         .collect();
     serde_json::from_value(json!({
         "id": id, "label": format!("Connection {id}"), "provider": provider,
@@ -91,14 +91,14 @@ impl SecretStore for Counting {
     fn name(&self) -> &'static str {
         "counting"
     }
-    fn get(&self, k: &SecretRef) -> Result<Option<SecretString>, craft_ai_core::AiError> {
+    fn get(&self, k: &SecretRef) -> Result<Option<SecretString>, snipe_ai_core::AiError> {
         self.gets.fetch_add(1, Ordering::SeqCst);
         self.inner.get(k)
     }
-    fn set(&self, k: &SecretRef, v: &SecretString) -> Result<(), craft_ai_core::AiError> {
+    fn set(&self, k: &SecretRef, v: &SecretString) -> Result<(), snipe_ai_core::AiError> {
         self.inner.set(k, v)
     }
-    fn delete(&self, k: &SecretRef) -> Result<(), craft_ai_core::AiError> {
+    fn delete(&self, k: &SecretRef) -> Result<(), snipe_ai_core::AiError> {
         self.inner.delete(k)
     }
 }
@@ -141,7 +141,7 @@ fn completion(text: &str) -> String {
     json!({"choices":[{"message":{"content":text}}]}).to_string()
 }
 
-fn run(client: &AiClient, request: Request, ledger: &ConsentLedger) -> craft_ai_client::Finished {
+fn run(client: &AiClient, request: Request, ledger: &ConsentLedger) -> snipe_ai_client::Finished {
     let plan = client.plan(&role(), request).unwrap();
     let job = client.start(&plan, ledger).unwrap();
     job.wait(Duration::from_millis(5), Duration::from_secs(10))

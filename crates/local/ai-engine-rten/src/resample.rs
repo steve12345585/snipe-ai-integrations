@@ -5,7 +5,7 @@
 //! Its mask comes back 256 by 256 over the same stretched square, so it is resampled straight to
 //! the source size. This is the preparation the published ONNX export documents.
 
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 
 /// The side of the square the model reads.
 pub const SIDE: usize = 1024;

@@ -5,11 +5,11 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use craft_ai_client::{ProviderFactory, RouteSupport};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{ConsentLedger, ErrorKind, ModelId, Payload};
-use craft_ai_native::HistoryFile;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{ProviderFactory, RouteSupport};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{ConsentLedger, ErrorKind, ModelId, Payload};
+use snipe_ai_native::HistoryFile;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 #[path = "support/route_fixture.rs"]
@@ -242,7 +242,7 @@ fn a_refused_choice_does_not_rewrite_the_store() {
         ProviderFactory::standard(),
         Arc::new(AtomicUsize::new(0)),
     );
-    let desk = craft_ai_client::ToolDesk::new(c, shared.clone(), None);
+    let desk = snipe_ai_client::ToolDesk::new(c, shared.clone(), None);
     let refused = desk.choose(
         &role_for(cap),
         &"one".parse().unwrap(),
@@ -343,7 +343,7 @@ fn a_provider_with_no_adapter_is_refused_for_this_app_but_the_suite_default_stay
     assert_eq!(refused.kind, ErrorKind::Unsupported);
     assert_eq!(std::fs::read(shared.path()).unwrap(), before);
 
-    let desk = craft_ai_client::ToolDesk::new(c, shared.clone(), None);
+    let desk = snipe_ai_client::ToolDesk::new(c, shared.clone(), None);
     desk.choose(
         &role(),
         &"one".parse().unwrap(),

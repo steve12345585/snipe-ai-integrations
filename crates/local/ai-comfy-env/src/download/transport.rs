@@ -2,12 +2,12 @@
 //! small reads built on it (a size probe and a bounded in-memory body).
 //!
 //! Invariants: every hop passes the shared link rules and the allowed-host list, and the agent's
-//! resolver ([`craft_ai_media::links::GuardedResolver`]) connects only to allowed addresses; the token goes
+//! resolver ([`snipe_ai_media::links::GuardedResolver`]) connects only to allowed addresses; the token goes
 //! only to `auth_host`; redirects are never followed by the HTTP client itself; the agent
 //! carries no proxy and each hop takes the proxy its own address decides (none for loopback).
 
-use craft_ai_core::{AiError, ErrorKind, SecretString};
-use craft_ai_media::links;
+use snipe_ai_core::{AiError, ErrorKind, SecretString};
+use snipe_ai_media::links;
 use std::io::Read;
 use std::time::Duration;
 use url::Url;
@@ -150,7 +150,7 @@ impl Downloader {
                 .config()
                 .timeout_recv_body(whole_body);
             if !links::is_loopback(&url) {
-                config = config.proxy(craft_ai_http::hosted_proxy());
+                config = config.proxy(snipe_ai_http::hosted_proxy());
             }
             let mut request = config.build();
             if let Some(range) = &range {

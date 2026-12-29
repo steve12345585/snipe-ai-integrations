@@ -1,10 +1,10 @@
 //! The panel for pictures with ArtCraft credits: what a press reports, and which presses report nothing.
 //! No test reaches a network or a record.
-use craft_ai_artcraft::account::generate::{
+use snipe_ai_artcraft::account::generate::{
     Actor, Candidates, Failure, Job, JobId, JobState, Model, Privacy, SaveProblem, Settings, Shape,
     Size, sample,
 };
-use craft_ai_egui::{
+use snipe_ai_egui::{
     ModelsView, PictureAction, PictureDraft, PicturePanelState, PictureView, PriceView,
     account_pictures, account_text as words,
 };

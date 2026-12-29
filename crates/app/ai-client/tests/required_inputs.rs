@@ -3,14 +3,14 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use craft_ai_client::{AiClient, RoleStatus};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, RoleStatus};
+use snipe_ai_core::{
     AiError, AppId, Auth, Binding, CapabilityId, CapabilitySpec, ConnectionDraft, ErrorKind,
     InputRole, ModelId, ModelInfo, Payload, Request, Role, RoleId, SecretRef, SecretString,
     StoreFile,
 };
-use craft_ai_native::secrets::SecretStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::SecretStore;
+use snipe_ai_native::shared::SharedStore;
 
 #[derive(Default)]
 struct UntouchedSecrets(AtomicUsize);

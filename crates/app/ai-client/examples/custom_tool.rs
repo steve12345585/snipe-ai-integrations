@@ -11,11 +11,11 @@ mod describe_tool;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, RoleStatus, ToolDesk};
-use craft_ai_core::job::Event;
-use craft_ai_core::{AppId, ConsentLedger};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, RoleStatus, ToolDesk};
+use snipe_ai_core::job::Event;
+use snipe_ai_core::{AppId, ConsentLedger};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use describe_tool::{Rig, connection, model, photo_request, tool};
 
 fn main() {

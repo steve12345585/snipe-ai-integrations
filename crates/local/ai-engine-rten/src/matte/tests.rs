@@ -1,5 +1,5 @@
 use super::*;
-use craft_ai_core::{ErrorKind, Request};
+use snipe_ai_core::{ErrorKind, Request};
 
 /// Models that are never asked: a run that reaches them fails the test.
 struct Unused;

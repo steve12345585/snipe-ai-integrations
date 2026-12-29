@@ -1,5 +1,5 @@
 //! A neutral setup surface. Hosts keep their own chrome and use the same SetupSession state.
-use craft_ai_client::{CheckedNative, SetupRequest, SetupSession, SetupTicket};
+use snipe_ai_client::{CheckedNative, SetupRequest, SetupSession, SetupTicket};
 use egui::{RichText, Ui};
 
 /// What the host should do after a frame. `Work` runs off the UI thread; the others are plain host actions.
@@ -58,7 +58,7 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
         ui.label("Choose a model folder before downloading.");
         // Taking the suggestion makes the folder, so show where it is first, and offer it only
         // when this computer has one.
-        if let Some(suggested) = craft_ai_native::paths::suggested_models_dir() {
+        if let Some(suggested) = snipe_ai_native::paths::suggested_models_dir() {
             ui.label(format!("Suggested folder: {}", suggested.to_string_lossy()));
             if ui
                 .add_enabled(
@@ -94,8 +94,8 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
     if session.busy() {
         if let Some((file, progress)) = session.progress() {
             let verb = match progress.phase {
-                craft_ai_client::SetupPhase::Downloading => "Downloading",
-                craft_ai_client::SetupPhase::Verifying => "Checking",
+                snipe_ai_client::SetupPhase::Downloading => "Downloading",
+                snipe_ai_client::SetupPhase::Verifying => "Checking",
             };
             ui.label(format!(
                 "{verb} file {} of {}",
@@ -123,7 +123,7 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
     if let Some(kind) = session.problem() {
         ui.colored_label(ui.visuals().warn_fg_color, setup_problem(kind));
     }
-    if session.blocker() == Some(craft_ai_client::SetupBlock::NeedsFreshFolder) {
+    if session.blocker() == Some(snipe_ai_client::SetupBlock::NeedsFreshFolder) {
         ui.label("These files did not pass their check. Choose a new empty model folder for the download. The old files will be left alone.");
     }
     if !plan.available() {
@@ -138,7 +138,7 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
     let task = session.next_task();
     // Ask only when a licence needs it: files with no terms to agree to need no tick box, and
     // checking files already on disk agrees to nothing.
-    let needs_agreement = plan.needs_agreement() && task == craft_ai_client::SetupTask::Download;
+    let needs_agreement = plan.needs_agreement() && task == snipe_ai_client::SetupTask::Download;
     let mut accepted = session.accepted();
     if needs_agreement {
         ui.add_enabled_ui(plan.available(), |ui| {
@@ -147,8 +147,8 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
         session.accept_licences(accepted);
     }
     let label = match task {
-        craft_ai_client::SetupTask::CheckExisting => CHECK_FILES,
-        craft_ai_client::SetupTask::Download => DOWNLOAD_MODEL,
+        snipe_ai_client::SetupTask::CheckExisting => CHECK_FILES,
+        snipe_ai_client::SetupTask::Download => DOWNLOAD_MODEL,
     };
     if ui
         .add_enabled(session.blocker().is_none(), egui::Button::new(label))
@@ -175,8 +175,8 @@ pub fn native_model_setup(ui: &mut Ui, session: &mut SetupSession) -> Option<Nat
 }
 
 /// Safe wording for host renderers too. A source's error body is intentionally not displayed.
-pub fn setup_problem(kind: craft_ai_core::ErrorKind) -> &'static str {
-    use craft_ai_core::ErrorKind;
+pub fn setup_problem(kind: snipe_ai_core::ErrorKind) -> &'static str {
+    use snipe_ai_core::ErrorKind;
     match kind {
         ErrorKind::Auth => {
             "Access to these model files was refused. Check access with their maker."

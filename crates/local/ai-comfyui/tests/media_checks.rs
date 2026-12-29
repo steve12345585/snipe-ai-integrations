@@ -6,11 +6,11 @@ mod media_support;
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{ErrorKind, JobState, ModelId, Provider, Request};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{ErrorKind, JobState, ModelId, Provider, Request};
 use media_support::file_handle;
 use serde_json::json;
 use support::{Reply, Server, http_bytes};
@@ -68,7 +68,7 @@ fn node_server(node: serde_json::Value, body: Vec<u8>) -> Server {
     })
 }
 
-fn finish(server: &Server, config: ComfyConfig, cap: &str) -> craft_ai_core::job::JobSnapshot {
+fn finish(server: &Server, config: ComfyConfig, cap: &str) -> snipe_ai_core::job::JobSnapshot {
     let provider = ComfyProvider::new(config.with_workflow(generate_workflow(cap))).unwrap();
     let _ = server;
     let request = Request::new(CapabilityId::parse(cap).unwrap())
@@ -277,7 +277,7 @@ fn provider(server: &Server, config: impl FnOnce(ComfyConfig) -> ComfyConfig) ->
 fn submit(
     p: &ComfyProvider,
     request: &Request,
-) -> Result<craft_ai_core::JobId, craft_ai_core::AiError> {
+) -> Result<snipe_ai_core::JobId, snipe_ai_core::AiError> {
     media_support::submit(p, "repair", request)
 }
 

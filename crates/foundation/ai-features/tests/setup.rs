@@ -1,13 +1,13 @@
 //! The Install offer: what one click would do for each kind of computer, and that every sentence
 //! in it is plain language.
-use craft_ai_features::{
+use snipe_ai_features::{
     Feature, Gpu, GpuVendor, InstalledFile, Inventory, Os, SetupOffer, SetupRoute, StepKind,
     SystemProfile, agreement, agreement_for, gigabytes, portable_for, setup_offer,
     setup_offer_native,
 };
 
 fn select_subject() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()
@@ -175,7 +175,7 @@ fn the_download_is_pinned_and_checkable() {
             b.url,
             format!(
                 "https://github.com/comfyanonymous/ComfyUI/releases/download/{}/{}",
-                craft_ai_features::COMFYUI_TAG,
+                snipe_ai_features::COMFYUI_TAG,
                 b.asset
             )
         );
@@ -265,7 +265,7 @@ fn what_is_already_there_is_not_offered_again() {
 #[test]
 fn a_tool_with_no_local_model_has_no_offer() {
     let p = pc(Os::Windows, vec![]);
-    let hosted_only = craft_ai_features::builtin()
+    let hosted_only = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.locals.is_empty())
         .unwrap();

@@ -5,9 +5,9 @@
 //! show a secret, and say money in the currency the provider reported without floating point
 //! surprises.
 
-use craft_ai_client::RoleStatus;
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::{Billing, CostEstimate, Disclosure, JobState, Locality, PayloadKind};
+use snipe_ai_client::RoleStatus;
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::{Billing, CostEstimate, Disclosure, JobState, Locality, PayloadKind};
 
 /// `1536` becomes `1.5 KB`. Sizes are decimal-free for bytes and one decimal above.
 pub fn bytes(n: u64) -> String {
@@ -185,8 +185,8 @@ pub fn state_label(state: &JobState) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use craft_ai_client::RoleReady;
-    use craft_ai_core::{
+    use snipe_ai_client::RoleReady;
+    use snipe_ai_core::{
         AiError, AppId, CapabilityId, ConnectionId, ErrorKind, InputRole, ModelId,
     };
 

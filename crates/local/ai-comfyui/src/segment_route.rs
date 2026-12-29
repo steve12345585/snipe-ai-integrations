@@ -1,6 +1,6 @@
 //! The generic `image.segment` route on ComfyUI: what an imported selection graph must satisfy
 //! before an app sees its answer, so it speaks the same contract as the built-in engines
-//! (`craft_ai_core::segment`).
+//! (`snipe_ai_core::segment`).
 //!
 //! A graph maps a text prompt and one source picture to an image that is the mask. This module
 //! makes that image trustworthy:
@@ -22,9 +22,9 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::io::Cursor;
 
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::segment::{self, Found};
-use craft_ai_core::{AiError, ErrorKind, Payload};
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::segment::{self, Found};
+use snipe_ai_core::{AiError, ErrorKind, Payload};
 use png::{BitDepth, ColorType, Transformations};
 
 use crate::input::Image;

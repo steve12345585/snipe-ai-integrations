@@ -1,7 +1,7 @@
 //! A returned picture is decoded in full before an adapter calls its job a success.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use craft_ai_media::decoded_result;
+use snipe_ai_media::decoded_result;
 use image::{ImageFormat, RgbImage};
 use std::io::Cursor;
 
@@ -38,7 +38,7 @@ fn a_result_cut_short_is_refused() {
         let whole = encoded(format, 64, 48);
         let cut = &whole[..whole.len() / 2];
         assert!(
-            craft_ai_media::image_size(cut).is_some(),
+            snipe_ai_media::image_size(cut).is_some(),
             "{format:?}: the header must still read, or this test proves nothing"
         );
         assert_eq!(decoded_result(cut), None, "{format:?}");

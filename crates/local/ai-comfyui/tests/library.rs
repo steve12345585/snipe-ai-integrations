@@ -1,4 +1,4 @@
-use craft_ai_comfyui::{Binding, WorkflowLibrary, WorkflowSpec};
+use snipe_ai_comfyui::{Binding, WorkflowLibrary, WorkflowSpec};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -58,7 +58,7 @@ fn inpaint_bindings_survive_the_shared_workflow_library() {
     assert!(
         loaded[0].info().capabilities[0]
             .requires
-            .contains(&craft_ai_core::model::InputRole::Mask)
+            .contains(&snipe_ai_core::model::InputRole::Mask)
     );
 }
 
@@ -84,12 +84,12 @@ fn a_json_file_lands_in_the_library_and_loads_back() {
     assert_eq!(workflows[0].id().as_str(), "kite-image");
     let rendered = workflows[0]
         .render(
-            &craft_ai_core::Request::new(
-                craft_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
+            &snipe_ai_core::Request::new(
+                snipe_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
             )
             .with_input(
-                craft_ai_core::model::InputRole::Prompt,
-                craft_ai_core::payload::Payload::text("a kite"),
+                snipe_ai_core::model::InputRole::Prompt,
+                snipe_ai_core::payload::Payload::text("a kite"),
             ),
         )
         .unwrap();
@@ -110,12 +110,12 @@ fn a_bare_api_graph_gets_defaults_and_a_derived_id() {
     // Default binding: the only text-input node found.
     let rendered = workflows[0]
         .render(
-            &craft_ai_core::Request::new(
-                craft_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
+            &snipe_ai_core::Request::new(
+                snipe_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
             )
             .with_input(
-                craft_ai_core::model::InputRole::Prompt,
-                craft_ai_core::payload::Payload::text("a kite"),
+                snipe_ai_core::model::InputRole::Prompt,
+                snipe_ai_core::payload::Payload::text("a kite"),
             ),
         )
         .unwrap();
@@ -240,12 +240,12 @@ fn workflow_specs_round_trip_through_the_library_file() {
     assert_eq!(
         loaded[0]
             .render(
-                &craft_ai_core::Request::new(
-                    craft_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
+                &snipe_ai_core::Request::new(
+                    snipe_ai_core::capability::CapabilityId::parse("image.generate").unwrap(),
                 )
                 .with_input(
-                    craft_ai_core::model::InputRole::Prompt,
-                    craft_ai_core::payload::Payload::text("checked"),
+                    snipe_ai_core::model::InputRole::Prompt,
+                    snipe_ai_core::payload::Payload::text("checked"),
                 )
             )
             .unwrap()["1"]["inputs"]["text"],
@@ -548,7 +548,7 @@ fn a_spec_with_an_unknown_capability_is_refused() {
         Some("2".to_owned()),
     )
     .unwrap_err();
-    assert_eq!(err.kind, craft_ai_core::ErrorKind::Unsupported);
+    assert_eq!(err.kind, snipe_ai_core::ErrorKind::Unsupported);
 }
 
 /// A bare graph of `count` nodes: one prompt node, every other node linked to all its
@@ -582,7 +582,7 @@ fn the_output_node_of_a_graph_at_the_node_limit_is_found() {
 #[test]
 fn a_graph_over_the_node_limit_is_refused_before_its_output_is_inferred() {
     let err = WorkflowSpec::parse(&crowded_graph(2049), Some("crowded")).unwrap_err();
-    assert_eq!(err.kind, craft_ai_core::ErrorKind::InvalidRequest);
+    assert_eq!(err.kind, snipe_ai_core::ErrorKind::InvalidRequest);
     assert!(err.message.contains("too large"), "{}", err.message);
 }
 

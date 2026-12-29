@@ -1,6 +1,6 @@
-use craft_ai_client::FolderDesk;
-use craft_ai_core::model_folders::download_target;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::FolderDesk;
+use snipe_ai_core::model_folders::download_target;
+use snipe_ai_native::shared::SharedStore;
 
 /// Linking an existing folder is discovery, not approval to write downloads into it.
 #[test]

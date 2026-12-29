@@ -1,9 +1,9 @@
 //! Parse one declared output node and fetch its locally saved media.
 use crate::http::{Http, encode_query};
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_media::sniff;
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_media::sniff;
 use serde_json::Value;
 use std::io::Read;
 use std::path::Path;

@@ -2,7 +2,7 @@
 //! connection.
 //!
 //! The model is one file, the waifu2x `swin_unet` art model with noise level 2, named with its size
-//! and SHA-256 in the catalogue (`craft_ai_features::enlarge_picture`). It takes a `[1, 3, h, w]`
+//! and SHA-256 in the catalogue (`snipe_ai_features::enlarge_picture`). It takes a `[1, 3, h, w]`
 //! RGB picture in 0..1, takes 8 pixels away on each side, and answers [`SCALE`] times
 //! larger.
 //!
@@ -17,7 +17,7 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use rten::{Model, RunOptions, ThreadPool};
 use rten_tensor::NdTensor;
 use rten_tensor::prelude::*;

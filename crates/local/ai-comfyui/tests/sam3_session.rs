@@ -1,6 +1,6 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use serde_json::{Value, json};
 use support::{Reply, Server};
 
@@ -98,7 +98,7 @@ fn multi_point_and_box_prompts_travel_in_one_prompt() {
     });
     let mut session = Sam3Session::new(server.url.trim_end_matches("/v1")).unwrap();
     session.prepare(&png()).unwrap();
-    let prompt = craft_ai_comfyui::sam3::Prompt {
+    let prompt = snipe_ai_comfyui::sam3::Prompt {
         positive_points: vec![(4.0, 6.0), (10.0, 20.0)],
         negative_points: vec![(30.0, 12.0)],
         box_: Some([2.0, 3.0, 40.0, 28.0]),
@@ -216,7 +216,7 @@ fn installed_comfyui_multi_point_selects_both_discs() {
         .write_image_data(&source)
         .unwrap();
     session.prepare(&image).unwrap();
-    let prompt = craft_ai_comfyui::sam3::Prompt {
+    let prompt = snipe_ai_comfyui::sam3::Prompt {
         positive_points: vec![(64.0, 64.0), (190.0, 64.0)],
         negative_points: vec![],
         box_: None,

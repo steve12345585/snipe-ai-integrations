@@ -5,13 +5,13 @@ mod support;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::job::{Event, JobState, Output};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::segment::{self, Click};
-use craft_ai_core::{ErrorKind, JobId, ModelId, Provider, Request};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::job::{Event, JobState, Output};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::segment::{self, Click};
+use snipe_ai_core::{ErrorKind, JobId, ModelId, Provider, Request};
 use png::{BitDepth, ColorType};
 use serde_json::json;
 use support::{Reply, Server, http_bytes};
@@ -364,7 +364,7 @@ fn a_stored_workflow_can_be_a_selection_workflow() {
         serde_json::to_vec(&v).unwrap()
     };
     let source = json!({"source":{"node":"1","class_type":"LoadImage","input":"image"}});
-    let parse = |bytes: Vec<u8>| craft_ai_comfyui::WorkflowSpec::parse(&bytes, None);
+    let parse = |bytes: Vec<u8>| snipe_ai_comfyui::WorkflowSpec::parse(&bytes, None);
     let workflow = parse(spec(source.clone())).unwrap().to_workflow().unwrap();
     assert_eq!(workflow.capability().as_str(), "image.segment");
     assert!(parse(spec(json!({}))).is_err(), "no source binding");

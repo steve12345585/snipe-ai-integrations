@@ -1,13 +1,13 @@
 //! The app-facing entry point of the Craft AI layer.
 //!
-//! An app declares its [`Role`](craft_ai_core::Role)s, builds one [`AiClient`], and for each
+//! An app declares its [`Role`](snipe_ai_core::Role)s, builds one [`AiClient`], and for each
 //! feature runs: `status` (can it run?), `plan` (what would be sent?), consent if needed, `start`
 //! (go), then polls the [`Job`]. Everything underneath (the launcher's shared store, the key
 //! stores, the provider adapters) is reached through that one type.
 //!
 //! ```no_run
-//! use craft_ai_client::AiClient;
-//! use craft_ai_core::{AppId, CapabilityId, ConsentLedger, InputRole, Payload, Request, Role, RoleId};
+//! use snipe_ai_client::AiClient;
+//! use snipe_ai_core::{AppId, CapabilityId, ConsentLedger, InputRole, Payload, Request, Role, RoleId};
 //!
 //! let client = AiClient::standard(AppId::new("wordcraft")?)?;
 //! let rewrite = Role {
@@ -16,7 +16,7 @@
 //!     capability: CapabilityId::parse("text.complete")?,
 //!     inputs: vec![InputRole::Prompt],
 //! };
-//! if let craft_ai_client::RoleStatus::Unavailable { reason } = client.status(&rewrite) {
+//! if let snipe_ai_client::RoleStatus::Unavailable { reason } = client.status(&rewrite) {
 //!     println!("Rewrite is off: {reason}");
 //!     return Ok(());
 //! }
@@ -70,17 +70,17 @@ pub use assignments::{
 };
 pub use client::{AiClient, Choice, Finished, Job, PickedChoice, Plan, RoleReady, RoleStatus};
 /// File transfer and progress types, so a host does not depend on the local server crate.
-pub use craft_ai_comfy_env::{
+pub use snipe_ai_comfy_env::{
     DownloadConfig as ModelDownloadConfig, Downloader as ModelDownloader, Phase as SetupPhase,
     Progress as SetupProgress,
 };
-pub use craft_ai_engine::{
+pub use snipe_ai_engine::{
     EngineRegistry, FreeMemory, LoadedModel, LoadedModelInfo, ModelRunner, RunContext, Unloaded,
 };
 /// Enlarging a small picture on this computer. Its model comes from
-/// [`FolderDesk::ready_native`] with `craft_ai_features::enlarge_picture`.
+/// [`FolderDesk::ready_native`] with `snipe_ai_features::enlarge_picture`.
 #[cfg(feature = "rten")]
-pub use craft_ai_engine_rten::enlarge;
+pub use snipe_ai_engine_rten::enlarge;
 pub use engines::LoadedEngineModel;
 pub use factory::{BuildFn, ProviderFactory};
 pub use folders::{

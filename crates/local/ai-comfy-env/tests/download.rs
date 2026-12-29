@@ -2,9 +2,9 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_comfy_env::{DownloadConfig, Downloader, Phase, Progress, verify_file};
-use craft_ai_core::{ErrorKind, SecretString};
-use craft_ai_features::{Licence, ModelFile, Source};
+use snipe_ai_comfy_env::{DownloadConfig, Downloader, Phase, Progress, verify_file};
+use snipe_ai_core::{ErrorKind, SecretString};
+use snipe_ai_features::{Licence, ModelFile, Source};
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -87,7 +87,7 @@ fn run(
     token: Option<&SecretString>,
     cancel: &AtomicBool,
 ) -> (
-    Result<std::path::PathBuf, craft_ai_core::AiError>,
+    Result<std::path::PathBuf, snipe_ai_core::AiError>,
     Vec<Progress>,
 ) {
     let seen = Arc::new(Mutex::new(Vec::new()));

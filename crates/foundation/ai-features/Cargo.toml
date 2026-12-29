@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-features"
+name = "snipe-ai-features"
 description = "What the Snipe apps can do with AI, how each tool can be run, and what a machine still needs. Wasm-safe."
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
+snipe-ai-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

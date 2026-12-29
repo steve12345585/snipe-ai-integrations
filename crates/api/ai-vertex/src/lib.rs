@@ -3,18 +3,18 @@
 //! represented by this adapter. There is no known non-billable key probe: `models()` refuses
 //! to claim that a saved key is verified. The preconfigured model can still be bound and used.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, ErrorKind, Event, InputRole, JobId, JobSnapshot, JobState, ModelId, Output, Payload,
     Provider, Request, SecretString,
     endpoint::Endpoint,
     payload::{Limits, base64_decode},
 };
-use craft_ai_http::json::ReplyError;
+use snipe_ai_http::json::ReplyError;
 use serde_json::{Value, json};
 
 /// The largest reply read, in bytes: one picture in base64 inside JSON.
 const MAX_REPLY: usize = 48 * 1024 * 1024;
-/// The estimated memory a reply may cost once parsed ([`craft_ai_http::json::parse`]). The
+/// The estimated memory a reply may cost once parsed ([`snipe_ai_http::json::parse`]). The
 /// picture's base64 costs about its length, so this leaves room above [`MAX_REPLY`] for the
 /// reply's structure; a reply of many tiny objects, which would cost about a hundred times its
 /// size, is refused instead.
@@ -98,8 +98,8 @@ impl VertexProvider {
         }
         let agent = ureq::Agent::new_with_config(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::proxy_for(base))
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::proxy_for(base))
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)
@@ -169,7 +169,7 @@ impl VertexProvider {
                 "Vertex image reply is too large",
             ));
         }
-        let reply = craft_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
+        let reply = snipe_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
             ReplyError::TooLarge => {
                 AiError::new(ErrorKind::Provider, "Vertex image reply is too large")
             }
@@ -204,7 +204,7 @@ impl VertexProvider {
     }
 }
 impl Provider for VertexProvider {
-    fn models(&self) -> Result<Vec<craft_ai_core::ModelInfo>, AiError> {
+    fn models(&self) -> Result<Vec<snipe_ai_core::ModelInfo>, AiError> {
         Err(AiError::unsupported(
             "Vertex express key cannot be checked without a billable generation; saved model is unverified",
         ))

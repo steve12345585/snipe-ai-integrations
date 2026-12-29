@@ -3,7 +3,7 @@
 
 use crate::detect::ComfyInstall;
 use crate::hardware;
-use craft_ai_features::{InstalledFile, Inventory};
+use snipe_ai_features::{InstalledFile, Inventory};
 use std::path::Path;
 
 const MODEL_EXTENSIONS: &[&str] = &[

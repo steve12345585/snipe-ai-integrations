@@ -1,6 +1,6 @@
 //! Existing linked outputs and immediate checked image delivery for fills.
 use crate::http::Http;
-use craft_ai_core::{AiError, ErrorKind, Payload, endpoint::Endpoint};
+use snipe_ai_core::{AiError, ErrorKind, Payload, endpoint::Endpoint};
 
 /// Fill results are downloaded without the API key. Other outputs retain the existing contract.
 pub(crate) fn payload(

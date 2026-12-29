@@ -3,16 +3,16 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory, SampleReport, TestStart, ToolDesk};
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::segment::{self, Found};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, SampleReport, TestStart, ToolDesk};
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::segment::{self, Found};
+use snipe_ai_core::{
     AiError, ConnectionId, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Payload,
     Provider, Request,
 };
-use craft_ai_features::{Feature, builtin};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_features::{Feature, builtin};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 /// Answers every job at once with a mask and a [`Found`], and keeps the requests it was given.
 struct Selector {

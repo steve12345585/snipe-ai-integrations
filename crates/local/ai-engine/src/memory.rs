@@ -12,8 +12,8 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, TryLockError};
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{AiError, ModelId};
-use craft_ai_features::gigabytes;
+use snipe_ai_core::{AiError, ModelId};
+use snipe_ai_features::gigabytes;
 
 use crate::runner::LoadedModel;
 
@@ -259,7 +259,7 @@ mod tests {
             Some(2_500_000_000),
         )
         .unwrap_err();
-        assert_eq!(err.kind, craft_ai_core::ErrorKind::Unsupported);
+        assert_eq!(err.kind, snipe_ai_core::ErrorKind::Unsupported);
         assert!(err.message.contains("Remove background"), "{}", err.message);
         assert!(err.message.contains("8.0 GB"), "{}", err.message);
         assert!(err.message.contains("2.5 GB"), "{}", err.message);
@@ -270,9 +270,9 @@ mod tests {
     impl LoadedModel for Held {
         fn run(
             &mut self,
-            _: &craft_ai_core::Request,
+            _: &snipe_ai_core::Request,
             _: &crate::RunContext,
-        ) -> Result<Vec<craft_ai_core::Output>, AiError> {
+        ) -> Result<Vec<snipe_ai_core::Output>, AiError> {
             Ok(Vec::new())
         }
     }
@@ -380,7 +380,7 @@ mod admission_tests {
         let first = gate.admit("A", Some(2), Some(&read)).unwrap();
         assert_eq!(gate.set_aside(), 2);
         let err = gate.admit("B", Some(2), Some(&read)).err().unwrap();
-        assert_eq!(err.kind, craft_ai_core::ErrorKind::Unsupported);
+        assert_eq!(err.kind, snipe_ai_core::ErrorKind::Unsupported);
         assert!(
             gate.admit("C", Some(1), Some(&read)).is_ok(),
             "one byte still fits"

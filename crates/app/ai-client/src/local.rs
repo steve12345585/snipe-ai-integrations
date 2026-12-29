@@ -8,13 +8,13 @@
 
 use std::path::{Path, PathBuf};
 
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::role::ResolveError;
-use craft_ai_core::{
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::role::ResolveError;
+use snipe_ai_core::{
     AiError, Auth, Billing, Binding, CapabilitySpec, Connection, ConnectionId, Locality, ModelId,
     ModelInfo, Role,
 };
-use craft_ai_features::Feature;
+use snipe_ai_features::Feature;
 
 use crate::client::AiClient;
 use crate::folders::CheckedNative;
@@ -116,7 +116,7 @@ impl ToolDesk {
     fn enable_recipe(
         &self,
         feature: &Feature,
-        recipe: &craft_ai_features::LocalRecipe,
+        recipe: &snipe_ai_features::LocalRecipe,
         endpoint: &str,
     ) -> Result<LocalEnabled, AiError> {
         let role = feature
@@ -156,7 +156,7 @@ impl ToolDesk {
     fn register(
         &self,
         connection: Connection,
-        role: craft_ai_core::RoleId,
+        role: snipe_ai_core::RoleId,
         model: ModelId,
     ) -> Result<LocalEnabled, AiError> {
         let id = connection.id.clone();
@@ -221,7 +221,7 @@ impl ToolDesk {
         })
     }
 
-    /// Registers the first built-in runtime ([`NativeRoute`](craft_ai_features::NativeRoute)) of
+    /// Registers the first built-in runtime ([`NativeRoute`](snipe_ai_features::NativeRoute)) of
     /// `feature`'s first recipe that can run, reading the weights at `weights`, and binds the tool
     /// to it if nothing is chosen yet.
     pub fn enable_native(

@@ -1,8 +1,8 @@
 //! Answering the question whether a picture was started.
 use super::*;
 use crate::fake::START;
-use craft_ai_artcraft::account::generate::Candidates;
-use craft_ai_artcraft::account::{ErrorKind, generate::Failure};
+use snipe_ai_artcraft::account::generate::Candidates;
+use snipe_ai_artcraft::account::{ErrorKind, generate::Failure};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 /// `after` is in seconds after the press, by ArtCraft's clock.

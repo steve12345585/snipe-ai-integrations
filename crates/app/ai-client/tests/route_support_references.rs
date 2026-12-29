@@ -1,9 +1,9 @@
 //! What each fill service's route check says about reference pictures: Gemini states no
 //! count of its own (the service judges it), FLUX.1 Fill takes none. The check reads no key and builds no provider.
 
-use craft_ai_client::{ProviderFactory, RouteQuery, RouteSupport};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{CapabilityId, Connection, ModelId};
+use snipe_ai_client::{ProviderFactory, RouteQuery, RouteSupport};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{CapabilityId, Connection, ModelId};
 use serde_json::json;
 
 /// A saved connection for `provider` at `endpoint`.

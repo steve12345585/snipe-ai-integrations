@@ -20,9 +20,9 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use craft_ai_client::ProviderFactory;
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_client::ProviderFactory;
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, Connection, InputRole, InputRole::Source, JobId,
     JobSnapshot, ModelId, ModelInfo, Payload, Provider, Request, Role, RoleId,
 };

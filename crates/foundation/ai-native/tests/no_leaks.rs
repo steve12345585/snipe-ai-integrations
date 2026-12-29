@@ -2,11 +2,11 @@
 //! file, never in a Debug dump or an error, and is found again by an app that only has the
 //! connection.
 
-use craft_ai_core::{AiError, Connection, ErrorKind, SecretRef, SecretString};
-use craft_ai_native::secrets::{
+use snipe_ai_core::{AiError, Connection, ErrorKind, SecretRef, SecretString};
+use snipe_ai_native::secrets::{
     EncryptedFileStore, EnvStore, KdfParams, LayeredStore, MemoryStore, SecretStore, secret_for,
 };
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::shared::SharedStore;
 
 const KEY_TEXT: &str = "sk-live-needle-0123456789";
 

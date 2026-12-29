@@ -6,15 +6,15 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::{
     AiError, AppId, Billing, Binding, CapabilityId, CapabilitySpec, Connection, ConnectionId,
     ConsentLedger, CostEstimate, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo,
     Payload, Pricing, Provider, Request, Role, RoleId, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::HistoryFile;
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::HistoryFile;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// A provider that finishes at once and reports `own` as its estimate.

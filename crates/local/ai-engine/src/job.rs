@@ -7,7 +7,7 @@
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use craft_ai_core::{AiError, ErrorKind, Event, JobSnapshot, JobState, Output};
+use snipe_ai_core::{AiError, ErrorKind, Event, JobSnapshot, JobState, Output};
 
 use crate::runner::RunContext;
 

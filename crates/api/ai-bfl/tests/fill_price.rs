@@ -1,8 +1,8 @@
 //! The prices the BFL catalogue carries: FLUX.1 Fill [pro] at its published flat price, and the
 //! FLUX 3 models with none, since BFL prices those by resolution tier.
 
-use craft_ai_bfl::BflProvider;
-use craft_ai_core::ModelInfo;
+use snipe_ai_bfl::BflProvider;
+use snipe_ai_core::ModelInfo;
 
 /// The catalogue entry with `id`.
 fn entry(id: &str) -> ModelInfo {

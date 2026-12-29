@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-vertex"
+name = "snipe-ai-vertex"
 description = "Google Vertex express-mode image provider for Craft AI"
 version.workspace = true
 edition.workspace = true
@@ -9,8 +9,8 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-http.workspace = true
+snipe-ai-core.workspace = true
+snipe-ai-http.workspace = true
 serde_json.workspace = true
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 

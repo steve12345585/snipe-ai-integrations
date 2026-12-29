@@ -3,8 +3,8 @@ mod downloads;
 
 use super::*;
 use crate::fake::{busy, status};
-use craft_ai_artcraft::account::generate::{Privacy, SaveProblem};
-use craft_ai_artcraft::account::{Clock, ErrorKind};
+use snipe_ai_artcraft::account::generate::{Privacy, SaveProblem};
+use snipe_ai_artcraft::account::{Clock, ErrorKind};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc;
 use std::time::Duration;

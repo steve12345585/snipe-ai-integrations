@@ -4,9 +4,9 @@ mod model_probe;
 
 use std::sync::{Arc, Mutex};
 
-use craft_ai_client::{ConnectionManager, ProviderFactory};
-use craft_ai_core::{Connection, ConnectionId, ErrorKind, ModelId, ModelInfo, StoreFile};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{ConnectionManager, ProviderFactory};
+use snipe_ai_core::{Connection, ConnectionId, ErrorKind, ModelId, ModelInfo, StoreFile};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use model_probe::ModelProbe;
 
 /// A valid connection with no real credential or service.

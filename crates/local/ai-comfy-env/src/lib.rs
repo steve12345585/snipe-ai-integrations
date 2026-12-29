@@ -1,7 +1,7 @@
 //! Finds an existing ComfyUI install, says what is in it, and downloads missing model files.
 //!
 //! - [`ComfyInstall`]: where ComfyUI Desktop (or a folder you point at) keeps models and node packs.
-//! - [`scan`]: an [`craft_ai_features::Inventory`] of what is installed, for `craft_ai_features::plan`.
+//! - [`scan`]: an [`snipe_ai_features::Inventory`] of what is installed, for `snipe_ai_features::plan`.
 //! - [`Downloader`]: resumable, checksummed model downloads that never send a token to a
 //!   storage host. [`verify_file`] re-checks a file already on disk.
 //!

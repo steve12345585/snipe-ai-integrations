@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-bfl"
+name = "snipe-ai-bfl"
 description = "Black Forest Labs FLUX image, video and FLUX.1 Fill inpainting provider for Craft AI"
 version.workspace = true
 edition.workspace = true
@@ -9,9 +9,9 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-http.workspace = true
-craft-ai-media = { path = "../../foundation/ai-media", package = "craft-ai-media" }
+snipe-ai-core.workspace = true
+snipe-ai-http.workspace = true
+snipe-ai-media = { path = "../../foundation/ai-media", package = "snipe-ai-media" }
 png = "0.18"
 serde_json.workspace = true
 ureq = { version = "3", default-features = false, features = ["rustls"] }

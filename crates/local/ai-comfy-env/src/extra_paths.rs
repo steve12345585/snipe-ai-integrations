@@ -7,7 +7,7 @@
 //! The text uses the small subset of YAML that [`parse_extra_paths`](crate::parse_extra_paths)
 //! reads back, so what is written can be checked by reading it again.
 
-use craft_ai_core::model_folders::{FolderOrigin, ModelFolder, validate_folders};
+use snipe_ai_core::model_folders::{FolderOrigin, ModelFolder, validate_folders};
 
 /// `'text'` with a quote inside doubled, which is how YAML writes one in single quotes.
 fn quoted(text: &str) -> String {

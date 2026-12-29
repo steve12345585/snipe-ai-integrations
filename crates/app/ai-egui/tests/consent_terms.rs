@@ -1,6 +1,6 @@
 //! Consent durations exercised through the actual prompt, without a native window or a key.
-use craft_ai_core::{AppId, CapabilityId, ConnectionId, ConsentTerm, Disclosure, Locality};
-use craft_ai_egui::{
+use snipe_ai_core::{AppId, CapabilityId, ConnectionId, ConsentTerm, Disclosure, Locality};
+use snipe_ai_egui::{
     ConsentChoice, ConsentPromptState, TimedConsentChoice, consent_prompt,
     consent_prompt_with_terms,
 };

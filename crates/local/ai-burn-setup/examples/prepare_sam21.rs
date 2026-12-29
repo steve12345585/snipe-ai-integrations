@@ -13,7 +13,7 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     };
     let start = Instant::now();
-    match craft_ai_burn_setup::prepare_sam21(
+    match snipe_ai_burn_setup::prepare_sam21(
         &PathBuf::from(source),
         &PathBuf::from(cache),
         &AtomicBool::new(false),

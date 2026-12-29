@@ -1,6 +1,6 @@
 //! Pinning a GitHub repository to one commit and describing it for the person.
 
-use craft_ai_core::{AiError, SecretString};
+use snipe_ai_core::{AiError, SecretString};
 use serde::Deserialize;
 use serde_json::Value;
 

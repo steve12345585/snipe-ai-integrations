@@ -1,8 +1,8 @@
 //! The models a person can choose and the price of the settings.
 use super::*;
 use crate::fake::{busy, status};
-use craft_ai_artcraft::account::ErrorKind;
-use craft_ai_artcraft::account::generate::Model;
+use snipe_ai_artcraft::account::ErrorKind;
+use snipe_ai_artcraft::account::generate::Model;
 
 fn read(models: Vec<Value>) -> Result<Vec<Model>, Error> {
     let studio = Studio::new();

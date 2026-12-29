@@ -2,10 +2,10 @@
 //! connection offers. Its answer confirms the address and must not replace them with nothing.
 
 use super::{ConnectionManager, ConnectionPanel, Duration, TestCapture, TestLine};
-use craft_ai_client::{ProbeReport, TestReport};
-use craft_ai_core::{ModelId, ModelInfo};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{ProbeReport, TestReport};
+use snipe_ai_core::{ModelId, ModelInfo};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use std::sync::Arc;
 
 /// A custom connection's answer for the form's own address keeps the declared models and passes.
@@ -43,7 +43,7 @@ fn a_custom_connection_test_keeps_the_declared_models() {
 }
 
 /// A passed test answer from a custom connection, which lists no models of its own.
-fn probe_answer() -> Result<TestReport, craft_ai_core::AiError> {
+fn probe_answer() -> Result<TestReport, snipe_ai_core::AiError> {
     Ok(TestReport {
         models: Vec::new(),
         elapsed: Duration::ZERO,

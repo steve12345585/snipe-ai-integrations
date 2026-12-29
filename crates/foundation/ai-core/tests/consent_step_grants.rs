@@ -1,7 +1,7 @@
 //! A new agreement changes only the exact workflow-step set the person agreed to.
 
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::*;
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::*;
 
 /// One remote disclosure with the named steps and kinds, without any request contents.
 fn disclosure(steps: &[&str], kinds: &[PayloadKind]) -> Disclosure {

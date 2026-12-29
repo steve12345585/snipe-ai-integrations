@@ -3,10 +3,10 @@
 //! clicks; tiny files, no network.
 #[path = "../../ai-client/tests/native_setup_support/mod.rs"]
 mod fixtures;
-use craft_ai_client::{AiClient, ProviderFactory, SetupSession, SetupTask};
-use craft_ai_core::{AiError, AppId};
-use craft_ai_egui::{CHECK_FILES, DOWNLOAD_MODEL, NativeSetupAction, native_model_setup};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory, SetupSession, SetupTask};
+use snipe_ai_core::{AiError, AppId};
+use snipe_ai_egui::{CHECK_FILES, DOWNLOAD_MODEL, NativeSetupAction, native_model_setup};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use egui_kittest::{
     Harness,
     kittest::{NodeT, Queryable},

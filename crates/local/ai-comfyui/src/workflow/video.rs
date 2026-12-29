@@ -1,7 +1,7 @@
 //! Video graphs that start from an image: a Wan 2.2 TI2V or I2V graph loads its first frame through
 //! a `LoadImage` node, and the request's source image replaces the file saved in the graph.
 use super::{Binding, Workflow};
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 use serde_json::Value;
 
 impl Workflow {

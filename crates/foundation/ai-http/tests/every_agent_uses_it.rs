@@ -1,9 +1,9 @@
 //! Every `ureq` agent in the workspace must take its TLS setting and its proxy setting from
-//! `craft_ai_http`.
+//! `snipe_ai_http`.
 //!
 //! Reads the source of every crate and checks that each `Agent::config_builder()` is followed
-//! by `.tls_config(craft_ai_http::tls_config())` and, before `.build()`, by a
-//! `.proxy(craft_ai_http::…)` call. A new adapter that forgets either fails here instead of
+//! by `.tls_config(snipe_ai_http::tls_config())` and, before `.build()`, by a
+//! `.proxy(snipe_ai_http::…)` call. A new adapter that forgets either fails here instead of
 //! failing on a customer's machine behind a re-signing proxy — or handing the environment's
 //! proxy the loopback traffic the consent architecture promises never leaves the computer.
 
@@ -11,8 +11,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 const BUILDER: &str = "ureq::Agent::config_builder()";
-const REQUIRED_TLS: &str = ".tls_config(craft_ai_http::tls_config())";
-const REQUIRED_PROXY: &str = ".proxy(craft_ai_http::";
+const REQUIRED_TLS: &str = ".tls_config(snipe_ai_http::tls_config())";
+const REQUIRED_PROXY: &str = ".proxy(snipe_ai_http::";
 
 fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
     let Ok(entries) = fs::read_dir(dir) else {
@@ -81,9 +81,9 @@ fn every_agent_uses_the_shared_settings() {
 
 #[test]
 fn the_scan_recognises_a_site_with_and_without_the_settings() {
-    let good = "let c = ureq::Agent::config_builder()\n    .tls_config(craft_ai_http::tls_config())\n    .proxy(craft_ai_http::hosted_proxy())\n    .build();";
-    let no_tls = "let c = ureq::Agent::config_builder()\n    .proxy(craft_ai_http::hosted_proxy())\n    .build();";
-    let no_proxy = "let c = ureq::Agent::config_builder()\n    .tls_config(craft_ai_http::tls_config())\n    .timeout_global(None)\n    .build();";
+    let good = "let c = ureq::Agent::config_builder()\n    .tls_config(snipe_ai_http::tls_config())\n    .proxy(snipe_ai_http::hosted_proxy())\n    .build();";
+    let no_tls = "let c = ureq::Agent::config_builder()\n    .proxy(snipe_ai_http::hosted_proxy())\n    .build();";
+    let no_proxy = "let c = ureq::Agent::config_builder()\n    .tls_config(snipe_ai_http::tls_config())\n    .timeout_global(None)\n    .build();";
     for (label, text, ok) in [
         ("both settings", good, true),
         ("no TLS setting", no_tls, false),

@@ -2,7 +2,7 @@
 //! with its mask, predicted score and measured bounds. Candidates are alternatives; nothing
 //! here names them or picks one for the person.
 mod sam3_support;
-use craft_ai_comfyui::{Sam3Session, sam3};
+use snipe_ai_comfyui::{Sam3Session, sam3};
 use sam3_support::{Server, mask, pixels, server_nodes};
 use serde_json::{Value, json};
 

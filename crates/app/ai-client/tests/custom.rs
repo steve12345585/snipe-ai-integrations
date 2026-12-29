@@ -9,17 +9,17 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, Confirmed, ConnectionManager, ModelChoice, RoleStatus, SaveError, Unconfirmed,
     declare_models,
 };
-use craft_ai_core::{
+use snipe_ai_core::{
     AppId, Billing, Binding, CapabilityId, ConnectionDraft, ConnectionId, ConsentLedger, ErrorKind,
     InputRole, JobState, ModelId, Payload, Request, Role, RoleId, SecretRef, SecretString,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
-use craft_ai_openai::catalog::Kind;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
+use snipe_ai_openai::catalog::Kind;
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -75,7 +75,7 @@ fn gateway() -> Server {
     })
 }
 
-fn probe_of(r: &Rig, d: &ConnectionDraft) -> craft_ai_client::ProbeReport {
+fn probe_of(r: &Rig, d: &ConnectionDraft) -> snipe_ai_client::ProbeReport {
     r.manager
         .test_draft(d)
         .unwrap()
@@ -201,7 +201,7 @@ fn only_a_custom_connection_gets_the_probe() {
     let r = rig();
     let server = Server::start(|_| Reply::Json(200, list(&["llama3"])));
     let mut d = ConnectionDraft::from_preset(
-        craft_ai_core::PRESETS
+        snipe_ai_core::PRESETS
             .iter()
             .find(|p| p.key == "ollama")
             .unwrap(),
@@ -212,7 +212,7 @@ fn only_a_custom_connection_gets_the_probe() {
     assert_eq!(report.models.len(), 1);
 }
 
-fn choose(ids: &[(&str, &[Kind])]) -> Vec<craft_ai_core::ModelInfo> {
+fn choose(ids: &[(&str, &[Kind])]) -> Vec<snipe_ai_core::ModelInfo> {
     let choices: Vec<_> = ids
         .iter()
         .map(|(id, kinds)| ModelChoice {
@@ -300,14 +300,14 @@ impl SecretStore for Counting {
     fn name(&self) -> &'static str {
         "counting"
     }
-    fn get(&self, k: &SecretRef) -> Result<Option<SecretString>, craft_ai_core::AiError> {
+    fn get(&self, k: &SecretRef) -> Result<Option<SecretString>, snipe_ai_core::AiError> {
         self.gets.fetch_add(1, Ordering::SeqCst);
         self.inner.get(k)
     }
-    fn set(&self, k: &SecretRef, v: &SecretString) -> Result<(), craft_ai_core::AiError> {
+    fn set(&self, k: &SecretRef, v: &SecretString) -> Result<(), snipe_ai_core::AiError> {
         self.inner.set(k, v)
     }
-    fn delete(&self, k: &SecretRef) -> Result<(), craft_ai_core::AiError> {
+    fn delete(&self, k: &SecretRef) -> Result<(), snipe_ai_core::AiError> {
         self.inner.delete(k)
     }
 }
@@ -394,7 +394,7 @@ fn a_remote_custom_connection_still_needs_agreement_before_anything_is_sent() {
 fn a_header_name_is_refused_by_the_manager_and_nothing_is_saved() {
     let (r, server) = (rig(), gateway());
     let e = r.manager.save(&custom(&server, "host")).unwrap_err();
-    assert!(matches!(e, SaveError::Invalid(f) if f.field == craft_ai_core::Field::KeyHeader));
+    assert!(matches!(e, SaveError::Invalid(f) if f.field == snipe_ai_core::Field::KeyHeader));
     assert!(r.manager.views().unwrap().is_empty());
     assert!(
         r.secrets

@@ -1,7 +1,7 @@
 //! Immutable, reviewable built-in model setup. No secret is stored in the plan.
 use crate::{AiClient, FolderDesk, NativeInstall};
-use craft_ai_core::AiError;
-use craft_ai_features::{Feature, ModelFile, NativeRoute};
+use snipe_ai_core::AiError;
+use snipe_ai_features::{Feature, ModelFile, NativeRoute};
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -47,7 +47,7 @@ impl NativeSetupPlan {
     pub fn check_existing(
         &self,
         cancel: &std::sync::atomic::AtomicBool,
-        progress: &mut dyn FnMut(usize, craft_ai_comfy_env::Progress),
+        progress: &mut dyn FnMut(usize, snipe_ai_comfy_env::Progress),
     ) -> Result<CheckedNative, AiError> {
         if !self.available {
             return Err(AiError::unsupported("this app cannot use this option yet"));
@@ -176,7 +176,7 @@ impl FolderDesk {
     ) -> Result<NativeSetupPlan, AiError> {
         let route = super::native::native_route(feature, provider)?;
         let found = self.native_files(feature, provider)?;
-        let complete = craft_ai_features::plan_native(feature, provider, &found.inventory)
+        let complete = snipe_ai_features::plan_native(feature, provider, &found.inventory)
             .missing_files
             .is_empty();
         let existing = found.directory.filter(|_| complete);

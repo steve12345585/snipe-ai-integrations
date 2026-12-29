@@ -1,8 +1,8 @@
 //! A built-in model must not advertise an actionable setup route to an app without its engine.
-use craft_ai_client::{AiClient, GroupState, ProviderFactory, SetupLink, ToolDesk};
-use craft_ai_core::{AiError, AppId, ConnectionId, ModelId};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, GroupState, ProviderFactory, SetupLink, ToolDesk};
+use snipe_ai_core::{AiError, AppId, ConnectionId, ModelId};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use std::sync::Arc;
 
 /// The built-in model offers setup only when this app has registered the engine.
@@ -14,7 +14,7 @@ fn the_builtin_model_only_offers_setup_when_this_app_has_the_engine() {
         SharedStore::new(dir.path().join("connections.json")),
         Arc::new(MemoryStore::new()),
     );
-    let features = craft_ai_features::builtin();
+    let features = snipe_ai_features::builtin();
     let role = features
         .iter()
         .find(|feature| feature.id == "select-subject")
@@ -22,7 +22,7 @@ fn the_builtin_model_only_offers_setup_when_this_app_has_the_engine() {
         .role()
         .unwrap();
     let view = client
-        .picker(&role, &craft_ai_features::setup_options(&features))
+        .picker(&role, &snipe_ai_features::setup_options(&features))
         .unwrap();
     let native = view
         .groups
@@ -54,7 +54,7 @@ fn a_built_in_model_whose_file_is_gone_can_be_set_up_again() {
         Arc::new(MemoryStore::new()),
     )
     .with_factory(factory);
-    let features = craft_ai_features::builtin();
+    let features = snipe_ai_features::builtin();
     let feature = features
         .iter()
         .find(|feature| feature.id == "select-subject")
@@ -70,7 +70,7 @@ fn a_built_in_model_whose_file_is_gone_can_be_set_up_again() {
     ToolDesk::new(launcher, shared, None)
         .enable_native_with(feature, "candle", &weights)
         .unwrap();
-    let options = craft_ai_features::setup_options(&features);
+    let options = snipe_ai_features::setup_options(&features);
     let native = |client: &AiClient| {
         client
             .picker(&role, &options)
@@ -106,7 +106,7 @@ fn a_built_in_connection_for_another_model_does_not_hide_this_one() {
         Arc::new(MemoryStore::new()),
     )
     .with_factory(factory);
-    let features = craft_ai_features::builtin();
+    let features = snipe_ai_features::builtin();
     let feature = features
         .iter()
         .find(|feature| feature.id == "select-subject")
@@ -126,7 +126,7 @@ fn a_built_in_connection_for_another_model_does_not_hide_this_one() {
     let mut store = shared.load().unwrap();
     store.connections[0].id = ConnectionId::new("local-another-model-candle").unwrap();
     shared.replace(&store).unwrap();
-    let options = craft_ai_features::setup_options(&features);
+    let options = snipe_ai_features::setup_options(&features);
     let view = client.picker(&role, &options).unwrap();
     assert!(
         view.groups
@@ -153,7 +153,7 @@ fn an_older_model_on_the_same_connection_does_not_hide_the_current_one() {
         Arc::new(MemoryStore::new()),
     )
     .with_factory(factory);
-    let features = craft_ai_features::builtin();
+    let features = snipe_ai_features::builtin();
     let feature = features
         .iter()
         .find(|feature| feature.id == "select-subject")
@@ -172,7 +172,7 @@ fn an_older_model_on_the_same_connection_does_not_hide_the_current_one() {
     let mut store = shared.load().unwrap();
     store.connections[0].models[0].id = ModelId::new("sam3-older").unwrap();
     shared.replace(&store).unwrap();
-    let options = craft_ai_features::setup_options(&features);
+    let options = snipe_ai_features::setup_options(&features);
     let view = client.picker(&role, &options).unwrap();
     assert!(
         view.groups

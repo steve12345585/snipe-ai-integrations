@@ -1,7 +1,7 @@
 //! Loopback-only SAM 3 bridge for text-prompted object detection.
 //! The bridge lives in `bridge/server.py` and requires a separately acquired SAM checkpoint.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, ErrorKind, Event, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output,
     Payload, Provider, Request,
     capability::CapabilityId,
@@ -56,8 +56,8 @@ impl Sam3Provider {
         }
         let agent = ureq::Agent::new_with_config(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::proxy_for(base))
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::proxy_for(base))
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)

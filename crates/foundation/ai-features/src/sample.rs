@@ -5,8 +5,8 @@
 
 use crate::feature::Feature;
 use crate::png;
-use craft_ai_core::segment::{self, Click};
-use craft_ai_core::{InputRole, Payload, Request};
+use snipe_ai_core::segment::{self, Click};
+use snipe_ai_core::{InputRole, Payload, Request};
 
 /// A white square with a mid-grey disc, so "the disc" means something to a segmenter.
 fn picture() -> Vec<u8> {

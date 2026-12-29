@@ -10,7 +10,7 @@
 
 use std::path::{Path, PathBuf};
 
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 
 /// The folder name for saved copies, beside the model folder.
 #[cfg(feature = "prepare")]
@@ -41,7 +41,7 @@ pub(super) fn prepared_folder(encoder: &Path) -> Result<PathBuf, AiError> {
     let never = AtomicBool::new(false);
     // The converter is third-party code that reports a bad graph by panicking.
     let prepared = catch_unwind(AssertUnwindSafe(|| {
-        craft_ai_burn_setup::prepare_sam21(source, &cache, &never)
+        snipe_ai_burn_setup::prepare_sam21(source, &cache, &never)
     }))
     .map_err(|_| {
         AiError::unsupported(
@@ -60,7 +60,7 @@ pub(super) fn prepared_folder(encoder: &Path) -> Result<PathBuf, AiError> {
 /// repaired), so the person is told to delete the folder; any other failure passes through.
 #[cfg(feature = "prepare")]
 pub(super) fn explain(error: AiError) -> AiError {
-    if error.message == craft_ai_burn_setup::DAMAGED_COPY {
+    if error.message == snipe_ai_burn_setup::DAMAGED_COPY {
         return AiError::unsupported(format!(
             "The saved copy of SAM 2.1 is damaged, so it was left as it is. Delete the {PREPARED_DIR} folder beside the model folder, then open this option again."
         ));

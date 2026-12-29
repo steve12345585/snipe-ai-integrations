@@ -12,8 +12,8 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{CapabilityId, Event, InputRole, JobState, Payload, Provider, Request};
-use craft_ai_engine::{EngineProvider, ModelRunner};
+use snipe_ai_core::{CapabilityId, Event, InputRole, JobState, Payload, Provider, Request};
+use snipe_ai_engine::{EngineProvider, ModelRunner};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -23,7 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "usage: segment <model.safetensors> <picture.png|jpg> <mask.png> <words | @x,y>".into(),
         );
     };
-    let runner: Arc<dyn ModelRunner> = Arc::new(craft_ai_engine_candle::Sam3Runner);
+    let runner: Arc<dyn ModelRunner> = Arc::new(snipe_ai_engine_candle::Sam3Runner);
     let model = runner.model().id;
     let provider = EngineProvider::new("candle", [(runner, weights.into())]);
 

@@ -3,11 +3,11 @@
 use std::path::Path;
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_client::{FolderDesk, NativeInstall};
-use craft_ai_comfy_env::{DownloadConfig, Downloader, parse_extra_paths};
-use craft_ai_core::model_folders::{FolderOrigin, ModelFolder};
-use craft_ai_features::{State, builtin, plan_native};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{FolderDesk, NativeInstall};
+use snipe_ai_comfy_env::{DownloadConfig, Downloader, parse_extra_paths};
+use snipe_ai_core::model_folders::{FolderOrigin, ModelFolder};
+use snipe_ai_features::{State, builtin, plan_native};
+use snipe_ai_native::shared::SharedStore;
 
 struct World {
     _dir: tempfile::TempDir,
@@ -274,7 +274,7 @@ fn a_known_native_tokenizer_file_is_mapped_without_renaming_it() {
             .iter()
             .any(|f| f.rel == "any-layout/merges.txt"
                 && f.kind.is_none()
-                && f.basis == Some(craft_ai_comfy_env::Basis::Recipe))
+                && f.basis == Some(snipe_ai_comfy_env::Basis::Recipe))
     );
     assert!(
         !added.folder.kinds.contains_key("sam3"),
@@ -326,7 +326,7 @@ fn removing_the_last_folder_leaves_none_not_the_old_list() {
 }
 
 /// The Candle route of `feature`, from that engine's own recipe (SAM 3), never by position.
-fn candle(feature: &craft_ai_features::Feature) -> &craft_ai_features::NativeRoute {
+fn candle(feature: &snipe_ai_features::Feature) -> &snipe_ai_features::NativeRoute {
     feature
         .engine_recipe("candle")
         .and_then(|r| r.native.iter().find(|n| n.provider == "candle"))
@@ -334,7 +334,7 @@ fn candle(feature: &craft_ai_features::Feature) -> &craft_ai_features::NativeRou
 }
 
 /// [`candle`], to change for one test.
-fn candle_mut(feature: &mut craft_ai_features::Feature) -> &mut craft_ai_features::NativeRoute {
+fn candle_mut(feature: &mut snipe_ai_features::Feature) -> &mut snipe_ai_features::NativeRoute {
     feature
         .locals
         .iter_mut()
@@ -344,7 +344,7 @@ fn candle_mut(feature: &mut craft_ai_features::Feature) -> &mut craft_ai_feature
 }
 
 /// The built-in `select-subject` feature with Candle's files given tiny sizes, so tests can write real files cheaply.
-fn small_native_feature() -> craft_ai_features::Feature {
+fn small_native_feature() -> snipe_ai_features::Feature {
     let mut feature = builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
@@ -472,7 +472,7 @@ fn native_install_requires_licence_and_rehashes_existing_files() {
     let destination = d.native_download_dir(&feature, "candle").unwrap();
     let downloader = Downloader::new(DownloadConfig::default());
     let cancel = AtomicBool::new(false);
-    let mut progress = |_: usize, _: craft_ai_comfy_env::Progress| {};
+    let mut progress = |_: usize, _: snipe_ai_comfy_env::Progress| {};
     assert!(
         d.install_native(
             &feature,

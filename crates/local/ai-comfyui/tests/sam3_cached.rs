@@ -1,6 +1,6 @@
 //! Reproduce ComfyUI's fully cached history lacking output entries on a repeated graph.
 mod sam3_support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use sam3_support::mask;
 use sam3_support::{Reply, Server};
 use serde_json::json;

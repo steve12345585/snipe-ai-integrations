@@ -3,15 +3,15 @@
 
 mod support;
 
-use craft_ai_core::conformance::{
+use snipe_ai_core::conformance::{
     run_cancel_paced, run_lifecycle_paced, run_rejects, run_unknown_job,
 };
-use craft_ai_core::job::{Event, JobState};
-use craft_ai_core::payload::base64_encode;
-use craft_ai_core::{
+use snipe_ai_core::job::{Event, JobState};
+use snipe_ai_core::payload::base64_encode;
+use snipe_ai_core::{
     AiError, CapabilityId, ErrorKind, InputRole, ModelId, Payload, Provider, Request, SecretString,
 };
-use craft_ai_openai::{OpenAiConfig, OpenAiProvider};
+use snipe_ai_openai::{OpenAiConfig, OpenAiProvider};
 use serde_json::json;
 use support::{Reply, Server, Step, sse};
 
@@ -29,7 +29,7 @@ fn lifecycle(
     p: &dyn Provider,
     m: &ModelId,
     r: &Request,
-) -> Result<craft_ai_core::conformance::Completed, String> {
+) -> Result<snipe_ai_core::conformance::Completed, String> {
     run_lifecycle_paced(p, m, r, &pause)
 }
 
@@ -51,14 +51,14 @@ fn model(s: &str) -> ModelId {
 /// A provider whose workers never retry, so a scripted 429 is answered at once.
 fn provider(url: &str) -> OpenAiProvider {
     let mut config = OpenAiConfig::new(url).with_key(SecretString::new(KEY));
-    config.send_retry = craft_ai_core::Backoff::NEVER;
+    config.send_retry = snipe_ai_core::Backoff::NEVER;
     OpenAiProvider::new(config).unwrap()
 }
 
 /// A provider whose workers retry a refused send with no pause.
 fn retrying(url: &str) -> OpenAiProvider {
     let mut config = OpenAiConfig::new(url).with_key(SecretString::new(KEY));
-    config.send_retry = craft_ai_core::Backoff {
+    config.send_retry = snipe_ai_core::Backoff {
         max_attempts: 3,
         first_delay: std::time::Duration::ZERO,
         budget: std::time::Duration::from_secs(5),
@@ -541,7 +541,7 @@ fn only_so_many_jobs_run_at_once() {
 }
 
 /// Submits one text job and polls it to the end, returning the usage the final snapshot carried.
-fn usage_of(server_url: &str) -> Option<craft_ai_core::Usage> {
+fn usage_of(server_url: &str) -> Option<snipe_ai_core::Usage> {
     let p = provider(server_url);
     let id = p.submit(&model("gpt-4o"), &text_req()).unwrap();
     for _ in 0..400 {

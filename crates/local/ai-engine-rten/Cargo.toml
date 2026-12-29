@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-engine-rten"
+name = "snipe-ai-engine-rten"
 description = "Built-in rten runners for Craft AI, reading the published ONNX files as they are: SAM 2.1 for image.segment and BEN2 + ViTMatte for image.matte. Also enlarges a small picture 4 times. Native only."
 version.workspace = true
 edition.workspace = true
@@ -9,8 +9,8 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-engine = { path = "../ai-engine", package = "craft-ai-engine" }
+snipe-ai-core.workspace = true
+snipe-ai-engine = { path = "../ai-engine", package = "snipe-ai-engine" }
 serde_json.workspace = true
 # Pure Rust, no C or C++. ONNX only: the contrib operators these models do not use stay out.
 rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }

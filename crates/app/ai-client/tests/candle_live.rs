@@ -10,12 +10,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{
     AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request, StoreFile,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn picture() -> Vec<u8> {
     let (w, h) = (192u32, 128u32);
@@ -53,7 +53,7 @@ fn an_app_gets_a_mask_from_the_real_model_by_asking_for_select_subject() {
             Arc::new(MemoryStore::new()),
         )
     };
-    let feature = craft_ai_features::builtin()
+    let feature = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();

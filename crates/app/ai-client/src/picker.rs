@@ -8,8 +8,8 @@
 //! This holds data only. The widget lives in `craft-ai-egui`; the app acts on what the person
 //! picks (`ToolDesk::choose` for the whole suite, `AiClient::bind` for one app).
 
-use craft_ai_core::{AiError, ConnectionId, Locality, ModelId, Pick, Role, RoleId};
-use craft_ai_features::SetupOption;
+use snipe_ai_core::{AiError, ConnectionId, Locality, ModelId, Pick, Role, RoleId};
+use snipe_ai_features::SetupOption;
 
 use crate::client::{AiClient, RoleStatus};
 use crate::picker_groups::{binding_for, connection_groups, model_label, unset_groups};
@@ -101,7 +101,7 @@ pub struct PickerView {
 }
 
 impl AiClient {
-    /// The picker for `role`. `options` is `craft_ai_features::setup_options` for the catalogue;
+    /// The picker for `role`. `options` is `snipe_ai_features::setup_options` for the catalogue;
     /// the ones that unlock this tool become greyed providers. Reads the store and the key
     /// holder; sends nothing and never reads a key's value.
     pub fn picker(&self, role: &Role, options: &[SetupOption]) -> Result<PickerView, AiError> {

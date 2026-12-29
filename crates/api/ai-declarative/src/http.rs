@@ -4,15 +4,15 @@
 use std::io::Read;
 use std::time::Duration;
 
-use craft_ai_core::spec::{Method, SpecAuth};
-use craft_ai_core::{AiError, ErrorKind, SecretString};
-use craft_ai_http::json::ReplyError;
+use snipe_ai_core::spec::{Method, SpecAuth};
+use snipe_ai_core::{AiError, ErrorKind, SecretString};
+use snipe_ai_http::json::ReplyError;
 use serde_json::Value;
 use ureq::{Body, http::Response};
 
 /// Largest reply read, in bytes.
 pub(crate) const MAX_REPLY: usize = 32 * 1024 * 1024;
-/// The estimated memory a reply may cost once parsed ([`craft_ai_http::json::parse`]). A base64
+/// The estimated memory a reply may cost once parsed ([`snipe_ai_http::json::parse`]). A base64
 /// picture costs about its length, so this leaves room above [`MAX_REPLY`] for the reply's
 /// structure; a reply of many tiny objects, which would cost about a hundred times its size, is
 /// refused instead.
@@ -36,8 +36,8 @@ impl Http {
         request: Duration,
     ) -> Self {
         let config = ureq::Agent::config_builder()
-            .tls_config(craft_ai_http::tls_config())
-            .proxy(craft_ai_http::proxy_for(&base))
+            .tls_config(snipe_ai_http::tls_config())
+            .proxy(snipe_ai_http::proxy_for(&base))
             .http_status_as_error(false)
             .max_redirects(0)
             .max_redirects_will_error(false)
@@ -152,7 +152,7 @@ impl Http {
         if bytes.iter().all(u8::is_ascii_whitespace) {
             return Ok(Value::Null);
         }
-        craft_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
+        snipe_ai_http::json::parse(&bytes, MAX_REPLY_PARSED).map_err(|e| match e {
             ReplyError::TooLarge => {
                 AiError::new(ErrorKind::Provider, format!("{label} reply is too large"))
             }

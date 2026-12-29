@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use craft_ai_comfy_env::{Phase, Progress, verify_file};
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_features::{ModelFile, NativeRoute};
+use snipe_ai_comfy_env::{Phase, Progress, verify_file};
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_features::{ModelFile, NativeRoute};
 use sha2::{Digest, Sha256};
 
 use super::native::{common_folder, install_into, plain_names, verify_directory};

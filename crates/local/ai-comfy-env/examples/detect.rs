@@ -1,7 +1,7 @@
 //! Prints what detection finds on this computer and the engine advice for Select subject, as if an
 //! app had every adapter. Read-only: it starts `nvidia-smi` and, on Windows, PowerShell.
-use craft_ai_comfy_env::{ComfyInstall, system};
-use craft_ai_features::{EngineOffer, advise};
+use snipe_ai_comfy_env::{ComfyInstall, system};
+use snipe_ai_features::{EngineOffer, advise};
 
 /// Prints what this computer has and which local engine would be suggested for it.
 fn main() {

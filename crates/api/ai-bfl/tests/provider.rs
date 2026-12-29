@@ -2,8 +2,8 @@
 #[path = "../../ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_bfl::{BflConfig, BflProvider};
-use craft_ai_core::{
+use snipe_ai_bfl::{BflConfig, BflProvider};
+use snipe_ai_core::{
     ErrorKind, InputRole, JobState, ModelId, Payload, Provider, Request, SecretString,
     capability::CapabilityId,
 };

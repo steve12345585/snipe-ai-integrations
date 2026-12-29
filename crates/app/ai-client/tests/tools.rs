@@ -4,15 +4,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, SampleReport, TestStart, ToolDesk};
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, SampleReport, TestStart, ToolDesk};
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::{
     AiError, Connection, ConnectionId, Disclosure, ErrorKind, JobId, JobSnapshot, JobState,
     ModelId, ModelInfo, Payload, Provider, Request, Role, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::ConsentFile;
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::ConsentFile;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// Answers every job at once with whatever its connection's id says.
@@ -65,7 +65,7 @@ impl Provider for Fake {
 fn connection(id: &str, remote: bool, enabled: bool, models: &[&str]) -> Connection {
     let models: Vec<_> = models
         .iter()
-        .filter_map(|m| craft_ai_openai::catalog::classify(m))
+        .filter_map(|m| snipe_ai_openai::catalog::classify(m))
         .collect();
     serde_json::from_value(json!({
         "id": id, "label": format!("Connection {id}"), "provider": "fake-image",
@@ -140,7 +140,7 @@ fn world(connections: Vec<Connection>) -> World {
 
 /// The built-in tool `id` as a role.
 fn tool(id: &str) -> Role {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == id)
         .unwrap()
@@ -150,11 +150,11 @@ fn tool(id: &str) -> Role {
 
 /// The built-in sample request for tool `id`.
 fn sample(id: &str) -> Request {
-    let f = craft_ai_features::builtin()
+    let f = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == id)
         .unwrap();
-    craft_ai_features::sample_request(&f).unwrap()
+    snipe_ai_features::sample_request(&f).unwrap()
 }
 
 /// A connection id from text.
@@ -329,7 +329,7 @@ fn a_remote_sample_waits_for_agreement_and_builds_nothing_until_then() {
         } => {
             assert_eq!(disclosure.destination, "https://api.example.com");
             assert_eq!(connection_label, "Connection good-remote");
-            assert_eq!(billing, craft_ai_core::Billing::Metered);
+            assert_eq!(billing, snipe_ai_core::Billing::Metered);
             disclosure
         }
         TestStart::Started(_) => panic!("sent before the person agreed"),
@@ -414,7 +414,7 @@ fn roles(ids: &[&str]) -> Vec<Role> {
 }
 
 /// Applies what the person agreed to: the offer for `ids`, through `accept_recommended`.
-fn say_yes(w: &World, ids: &[&str]) -> craft_ai_client::Accepted {
+fn say_yes(w: &World, ids: &[&str]) -> snipe_ai_client::Accepted {
     let all = roles(ids);
     let offer = w.desk.auto_bind_offer(&all).unwrap();
     w.desk.accept_recommended(&all, &offer).unwrap()

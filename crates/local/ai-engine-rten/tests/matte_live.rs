@@ -6,10 +6,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
-use craft_ai_engine::testing::check_runner_paced;
-use craft_ai_engine::{ModelRunner, RunContext};
-use craft_ai_engine_rten::matte::{BEN2_FILE, MatteRunner};
+use snipe_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_engine::testing::check_runner_paced;
+use snipe_ai_engine::{ModelRunner, RunContext};
+use snipe_ai_engine_rten::matte::{BEN2_FILE, MatteRunner};
 
 fn weights() -> Option<PathBuf> {
     Some(PathBuf::from(std::env::var_os("CRAFT_TEST_MATTE_ONNX_DIR")?).join(BEN2_FILE))

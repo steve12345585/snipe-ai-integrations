@@ -10,7 +10,7 @@
 //! The address is read with the same parser and host rule the uploaders use, so the size shown
 //! is the size of the file that would be read.
 
-use craft_ai_core::{Disclosure, Payload, Request};
+use snipe_ai_core::{Disclosure, Payload, Request};
 
 /// Replaces the claimed size of every `file:` input in `disclosure` with the measured one.
 pub(crate) fn measure_local_files(disclosure: &mut Disclosure, request: &Request) {

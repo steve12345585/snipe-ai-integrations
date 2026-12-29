@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-media"
+name = "snipe-ai-media"
 description = "Durable local copies of hosted provider media for Craft AI. Native only."
 version.workspace = true
 edition.workspace = true
@@ -11,8 +11,8 @@ publish = false
 [dependencies]
 # Link expiry dates go through time (no hand-rolled calendar code; CONTRIBUTING.md).
 time = { workspace = true }
-craft-ai-core.workspace = true
-craft-ai-http.workspace = true
+snipe-ai-core.workspace = true
+snipe-ai-http.workspace = true
 png = "0.18"
 # Already in the workspace for the local engines; here it decodes JPEG and WebP results in full.
 image = { version = "0.25", default-features = false, features = ["jpeg", "webp"] }

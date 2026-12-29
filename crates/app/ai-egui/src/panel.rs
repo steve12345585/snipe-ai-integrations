@@ -29,8 +29,8 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use craft_ai_client::{ConnectionManager, SaveError, TestRunner, TestTarget};
-use craft_ai_core::{ConnectionDraft, ConnectionId, DraftError, ErrorKind, Field};
+use snipe_ai_client::{ConnectionManager, SaveError, TestRunner, TestTarget};
+use snipe_ai_core::{ConnectionDraft, ConnectionId, DraftError, ErrorKind, Field};
 use egui::{Context, Ui};
 
 use crate::form::{ConnectionFormState, FormEvent, TestLine, connection_form};
@@ -270,7 +270,7 @@ impl ConnectionPanel {
     /// Takes the answer only if it still describes the form and the test generation that is
     /// current. This is the guard that keeps a late answer for an old endpoint from replacing the
     /// models the form now shows.
-    fn finish_test(&mut self, answer: Result<craft_ai_client::TestReport, craft_ai_core::AiError>) {
+    fn finish_test(&mut self, answer: Result<snipe_ai_client::TestReport, snipe_ai_core::AiError>) {
         let Some(capture) = self.testing.take() else {
             return;
         };
@@ -302,7 +302,7 @@ impl ConnectionPanel {
     /// becomes `Unverified`, other errors `Failed`, and elapsed time saturates at `u64::MAX`.
     fn apply_answer(
         &mut self,
-        answer: Result<craft_ai_client::TestReport, craft_ai_core::AiError>,
+        answer: Result<snipe_ai_client::TestReport, snipe_ai_core::AiError>,
         tested: &str,
     ) {
         match answer {
@@ -342,10 +342,10 @@ mod probe_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use craft_ai_client::TestReport;
-    use craft_ai_core::{ModelId, ModelInfo};
-    use craft_ai_native::secrets::MemoryStore;
-    use craft_ai_native::shared::SharedStore;
+    use snipe_ai_client::TestReport;
+    use snipe_ai_core::{ModelId, ModelInfo};
+    use snipe_ai_native::secrets::MemoryStore;
+    use snipe_ai_native::shared::SharedStore;
     use std::sync::Arc;
 
     /// A panel over a temporary shared store and in-memory secrets. Keep the returned `TempDir`
@@ -358,7 +358,7 @@ mod tests {
     }
 
     /// A successful test report for one model named after `model`, with zero elapsed time and no probe.
-    fn answer(model: &str) -> Result<TestReport, craft_ai_core::AiError> {
+    fn answer(model: &str) -> Result<TestReport, snipe_ai_core::AiError> {
         Ok(TestReport {
             models: vec![ModelInfo::new(
                 ModelId::new(model).unwrap(),
@@ -422,8 +422,8 @@ mod tests {
     #[test]
     fn a_save_consumed_by_poll_is_still_deduplicated_within_the_same_frame() {
         let (_dir, mut panel) = panel();
-        panel.form.draft = craft_ai_core::ConnectionDraft::from_preset(
-            craft_ai_core::PRESETS
+        panel.form.draft = snipe_ai_core::ConnectionDraft::from_preset(
+            snipe_ai_core::PRESETS
                 .iter()
                 .find(|preset| preset.key == "openai")
                 .expect("OpenAI preset"),

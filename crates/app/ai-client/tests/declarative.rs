@@ -7,15 +7,15 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::job::Event;
-use craft_ai_core::spec::Spec;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::job::Event;
+use snipe_ai_core::spec::Spec;
+use snipe_ai_core::{
     AppId, CapabilityId, Connection, ConsentLedger, ErrorKind, InputRole, JobState, Payload,
     Request, Role, RoleId, SecretRef, SecretString,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -86,8 +86,8 @@ impl World {
         desk.register_tool(tool()).unwrap();
         desk.choose(
             &tool(),
-            &craft_ai_core::ConnectionId::new("notes-service").unwrap(),
-            &craft_ai_core::ModelId::new("sum-1").unwrap(),
+            &snipe_ai_core::ConnectionId::new("notes-service").unwrap(),
+            &snipe_ai_core::ModelId::new("sum-1").unwrap(),
         )
         .unwrap();
         world
@@ -107,7 +107,7 @@ impl World {
 
 /// The person's agreement to this plan. The key goes over plain http to this computer, so
 /// every job here is asked about first.
-fn agreed(plan: &craft_ai_client::Plan) -> ConsentLedger {
+fn agreed(plan: &snipe_ai_client::Plan) -> ConsentLedger {
     let mut ledger = ConsentLedger::default();
     assert!(plan.needs_consent(&ledger));
     ledger.grant(plan.disclosure());

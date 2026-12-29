@@ -5,8 +5,8 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::{ErrorKind, Provider};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::{ErrorKind, Provider};
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -39,7 +39,7 @@ fn provider(s: &Server) -> ComfyProvider {
         .unwrap()
 }
 
-fn models_error(stats: String, nodes: String) -> craft_ai_core::AiError {
+fn models_error(stats: String, nodes: String) -> snipe_ai_core::AiError {
     let s = Server::start(move |r| match r.path.as_str() {
         "/system_stats" => Reply::Json(200, stats.clone()),
         "/object_info" => Reply::Json(200, nodes.clone()),

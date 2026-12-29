@@ -1,6 +1,6 @@
 //! SAM 2.1 on rten as a [`ModelRunner`]: the whole of what an app gets.
 //!
-//! The request and answer are the shared `image.segment` contract (`craft_ai_core::segment`): a
+//! The request and answer are the shared `image.segment` contract (`snipe_ai_core::segment`): a
 //! PNG or JPEG `source` (told apart by its first bytes), and clicks (at least one on the object)
 //! or a box in params. The answer is a grayscale PNG mask the size of the picture as a person
 //! sees it, white where selected, then the [`Found`] result saying whether anything matched. A
@@ -14,12 +14,12 @@ use std::hash::{Hash, Hasher};
 use std::path::Path;
 use std::sync::Arc;
 
-use craft_ai_core::segment::{self, Found};
-use craft_ai_core::{
+use snipe_ai_core::segment::{self, Found};
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, ErrorKind, InputRole, ModelId, ModelInfo, Output,
     Payload, Request,
 };
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
 
 use crate::picture::{decode_picture, encode_mask, quantize};
 use crate::resample::{coverage, preprocess};

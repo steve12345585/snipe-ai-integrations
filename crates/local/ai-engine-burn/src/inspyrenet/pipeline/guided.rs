@@ -5,8 +5,8 @@
 //! by tile on tiles near the edge only and gives the same result as filtering the whole picture:
 //! memory follows the edge length, not the area.
 
-use craft_ai_core::AiError;
-use craft_ai_engine::RunContext;
+use snipe_ai_core::AiError;
+use snipe_ai_engine::RunContext;
 
 use super::Picture;
 

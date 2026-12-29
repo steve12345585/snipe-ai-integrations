@@ -8,7 +8,7 @@
 //! that streams past either is refused rather than allowed to grow the reply until the
 //! request timeout.
 
-use craft_ai_core::{AiError, ErrorKind, Usage};
+use snipe_ai_core::{AiError, ErrorKind, Usage};
 use serde_json::Value;
 
 use crate::chat::{Completion, MAX_TOOL_CALLS, error_text, usage_from};

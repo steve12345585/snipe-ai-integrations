@@ -1,12 +1,12 @@
 //! The widgets driven headlessly: real egui layout, real clicks, no window and no GPU.
 
-use craft_ai_client::{Choice, RoleReady, RoleStatus};
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::{
+use snipe_ai_client::{Choice, RoleReady, RoleStatus};
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::{
     AiError, AppId, Billing, CapabilityId, ConnectionId, CostEstimate, Disclosure, ErrorKind,
     InputRole, JobState, Locality, ModelId, PayloadKind,
 };
-use craft_ai_egui::{
+use snipe_ai_egui::{
     ADD_CONNECTION, ALLOW, CANCEL, ConsentChoice, ConsentPromptState, DENY, OPEN_LAUNCHER,
     ProgressAction, StatusAction, StatusView, TimedConsentChoice, USE_DEFAULT, ai_status,
     consent_prompt, consent_prompt_with_terms, consent_term_label, job_progress,
@@ -431,13 +431,13 @@ fn timed_consent_radios_expose_their_selected_state_and_duration() {
         },
     );
     h.run();
-    let this_time = h.get_by_label(consent_term_label(craft_ai_core::ConsentTerm::ThisTime));
+    let this_time = h.get_by_label(consent_term_label(snipe_ai_core::ConsentTerm::ThisTime));
     assert_eq!(this_time.accesskit_node().role(), Role::RadioButton);
     assert_eq!(
         this_time.accesskit_node().toggled(),
         Some(egui::accesskit::Toggled::True)
     );
-    let one_hour = h.get_by_label(consent_term_label(craft_ai_core::ConsentTerm::OneHour));
+    let one_hour = h.get_by_label(consent_term_label(snipe_ai_core::ConsentTerm::OneHour));
     assert_eq!(
         one_hour.accesskit_node().toggled(),
         Some(egui::accesskit::Toggled::False)
@@ -445,7 +445,7 @@ fn timed_consent_radios_expose_their_selected_state_and_duration() {
     one_hour.click();
     h.run();
     assert_eq!(
-        h.get_by_label(consent_term_label(craft_ai_core::ConsentTerm::OneHour))
+        h.get_by_label(consent_term_label(snipe_ai_core::ConsentTerm::OneHour))
             .accesskit_node()
             .toggled(),
         Some(egui::accesskit::Toggled::True)
@@ -455,7 +455,7 @@ fn timed_consent_radios_expose_their_selected_state_and_duration() {
     assert_eq!(
         h.state().choice,
         Some(TimedConsentChoice::Allow(
-            craft_ai_core::ConsentTerm::OneHour
+            snipe_ai_core::ConsentTerm::OneHour
         ))
     );
 }

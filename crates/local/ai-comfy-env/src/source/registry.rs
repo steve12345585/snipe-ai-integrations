@@ -12,8 +12,8 @@ mod licences;
 
 use std::path::PathBuf;
 
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_features::Licence;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_features::Licence;
 use serde::{Deserialize, Serialize};
 
 use super::candidate::Candidate;

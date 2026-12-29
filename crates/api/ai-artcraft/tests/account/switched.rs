@@ -1,8 +1,8 @@
 //! The app's sign-in changes while a call runs.
 use super::*;
-use craft_ai_artcraft::account::generate::Privacy;
-use craft_ai_artcraft::account::{AccountSession, ErrorKind, SessionHeader};
-use craft_ai_core::SecretString;
+use snipe_ai_artcraft::account::generate::Privacy;
+use snipe_ai_artcraft::account::{AccountSession, ErrorKind, SessionHeader};
+use snipe_ai_core::SecretString;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// A renewed session of the same account.

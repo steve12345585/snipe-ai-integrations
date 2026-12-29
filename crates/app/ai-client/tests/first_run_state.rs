@@ -3,11 +3,11 @@
 //! quick on the main chip is suggested and never called slow. Scripted only.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, GroupState, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::{AiError, AppId, Role};
-use craft_ai_features::{Feature, Gpu, GpuVendor, Os, Pace, SystemProfile, builtin, setup_options};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, GroupState, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::{AiError, AppId, Role};
+use snipe_ai_features::{Feature, Gpu, GpuVendor, Os, Pace, SystemProfile, builtin, setup_options};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 /// The title every SAM 2.1 built-in row starts with.
 const RTEN_ROW: &str = "SAM 2.1, built in (the processor";
@@ -49,7 +49,7 @@ fn world(dir: &tempfile::TempDir) -> (AiClient, ToolDesk) {
 }
 
 /// The picker rows whose title starts with `RTEN_ROW`.
-fn rten_rows(client: &AiClient, role: &Role) -> Vec<craft_ai_client::PickerGroup> {
+fn rten_rows(client: &AiClient, role: &Role) -> Vec<snipe_ai_client::PickerGroup> {
     let options = setup_options(&builtin());
     client
         .picker(role, &options)

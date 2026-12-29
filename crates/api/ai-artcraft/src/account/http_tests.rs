@@ -1,7 +1,7 @@
 //! The client's own rules: the log, the limits and the last look.
 use super::*;
 use crate::account::session::SessionHeader;
-use craft_ai_core::SecretString;
+use snipe_ai_core::SecretString;
 use log::{LevelFilter, Log, Metadata, Record};
 use std::cell::Cell;
 use std::net::{TcpListener, TcpStream};
@@ -155,7 +155,7 @@ fn a_failed_target_tls_handshake_is_not_sent() {
         let config = AccountConfig::new(format!("https://{address}"));
         let mut http = Http::new(&config);
         http.settings = Config::builder()
-            .tls_config(craft_ai_http::tls_config())
+            .tls_config(snipe_ai_http::tls_config())
             .proxy(via_proxy.then(|| ureq::Proxy::new(&format!("http://{address}")).unwrap()))
             .timeout_global(Some(Duration::from_secs(5)))
             .build();

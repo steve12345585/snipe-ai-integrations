@@ -7,9 +7,9 @@ mod nodepack_rig;
 
 use std::path::Path;
 
-use craft_ai_comfy_env::ComfyInstall;
-use craft_ai_comfy_env::source::{PackReport, PackStatus, pack_status};
-use craft_ai_features::NodePack;
+use snipe_ai_comfy_env::ComfyInstall;
+use snipe_ai_comfy_env::source::{PackReport, PackStatus, pack_status};
+use snipe_ai_features::NodePack;
 use nodepack_rig::*;
 
 fn wanted(label: &str, folders: &[&str]) -> NodePack {

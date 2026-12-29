@@ -1,7 +1,7 @@
 //! Private files and folders.
 use super::{MAX_RECORD, cannot_flush};
 use crate::account::generate::record::Record;
-use craft_ai_native::owner_only;
+use snipe_ai_native::owner_only;
 use craft_atomic::{AtomicFs, NewFilePermissions, WriteOptions};
 use std::{
     fs::{self, File},

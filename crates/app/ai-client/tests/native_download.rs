@@ -4,11 +4,11 @@ mod native_setup_support;
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_client::{AiClient, NativeInstall, ProviderFactory};
-use craft_ai_comfy_env::{DownloadConfig, Downloader, Progress};
-use craft_ai_core::{AiError, AppId, ErrorKind};
-use craft_ai_features::{Feature, Source, State, plan_native};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, NativeInstall, ProviderFactory};
+use snipe_ai_comfy_env::{DownloadConfig, Downloader, Progress};
+use snipe_ai_core::{AiError, AppId, ErrorKind};
+use snipe_ai_features::{Feature, Source, State, plan_native};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use download_lock::hold_download_lock;
 use native_setup_support::{candle, candle_mut, feature, world};
 use std::sync::Arc;
@@ -189,7 +189,7 @@ fn all_declared_files_download_verify_and_can_be_reused_without_another_request(
         assert!(
             progress_seen
                 .iter()
-                .any(|(i, p)| *i == index && p.phase == craft_ai_comfy_env::Phase::Verifying)
+                .any(|(i, p)| *i == index && p.phase == snipe_ai_comfy_env::Phase::Verifying)
         );
     }
     let weights = desk
@@ -238,7 +238,7 @@ fn a_failed_file_never_turns_a_partial_install_into_a_ready_model() {
             },
         )
         .unwrap_err();
-    assert_eq!(error.kind, craft_ai_core::ErrorKind::Provider);
+    assert_eq!(error.kind, snipe_ai_core::ErrorKind::Provider);
     assert_eq!(server.count(), 2);
     assert!(destination.join("model.safetensors").is_file());
     assert!(!destination.join("vocab.json").exists());
@@ -256,11 +256,11 @@ fn a_failed_file_never_turns_a_partial_install_into_a_ready_model() {
 /// One downloaded and checked choice is used by two apps through the shared store, with no second setup.
 #[test]
 fn a_downloaded_and_checked_choice_runs_in_two_apps_without_repeating_setup() {
-    use craft_ai_client::{AiClient, EngineRegistry, ProviderFactory, RoleStatus, ToolDesk};
-    use craft_ai_core::{AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request};
-    use craft_ai_engine::testing::FakeRunner;
-    use craft_ai_native::secrets::MemoryStore;
-    use craft_ai_native::shared::SharedStore;
+    use snipe_ai_client::{AiClient, EngineRegistry, ProviderFactory, RoleStatus, ToolDesk};
+    use snipe_ai_core::{AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request};
+    use snipe_ai_engine::testing::FakeRunner;
+    use snipe_ai_native::secrets::MemoryStore;
+    use snipe_ai_native::shared::SharedStore;
     use std::sync::Arc;
     use std::time::Duration;
 

@@ -11,11 +11,11 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, ErrorKind, InputRole, Limits, ModelId, ModelInfo,
     Output, Payload, Request,
 };
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
 use rten::Model;
 use rten_tensor::NdTensor;
 use rten_tensor::prelude::*;

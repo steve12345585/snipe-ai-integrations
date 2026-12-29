@@ -2,12 +2,12 @@
 //! downloading.
 //! Scripted localhost only; tiny files, no real model or service.
 mod native_setup_support;
-use craft_ai_client::{
+use snipe_ai_client::{
     AiClient, FolderDesk, NativeSetupPlan, ProviderFactory, SetupBlock, SetupSession, SetupTask,
 };
-use craft_ai_core::{AiError, AppId, ErrorKind};
-use craft_ai_features::Feature;
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_core::{AiError, AppId, ErrorKind};
+use snipe_ai_features::Feature;
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{candle_mut, feature, world};
 use std::path::Path;
 use std::sync::Arc;

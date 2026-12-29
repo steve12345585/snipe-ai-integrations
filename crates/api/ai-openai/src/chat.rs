@@ -11,8 +11,8 @@
 //! and `response_format`. Giving `response_format` makes the request *structured*: the reply is
 //! checked to be JSON and arrives as one `application/json` output instead of text deltas.
 
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::{AiError, ErrorKind, InputRole, Payload, Request, Usage};
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::{AiError, ErrorKind, InputRole, Payload, Request, Usage};
 use serde_json::{Map, Value, json};
 
 /// Most parallel tool calls tracked in one reply, whole or streamed.
@@ -206,7 +206,7 @@ pub(crate) fn events_for(c: &Completion, structured: bool) -> Result<Vec<Event>,
 #[cfg(test)]
 mod tests {
     use super::*;
-    use craft_ai_core::CapabilityId;
+    use snipe_ai_core::CapabilityId;
 
     fn req() -> Request {
         Request::new(CapabilityId::parse("text.complete").unwrap())

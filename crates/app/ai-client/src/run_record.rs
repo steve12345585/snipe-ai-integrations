@@ -20,8 +20,8 @@
 
 use std::time::Duration;
 
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::{AiError, ErrorKind, Event, JobState, Locality, Payload, Usage};
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::{AiError, ErrorKind, Event, JobState, Locality, Payload, Usage};
 use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};

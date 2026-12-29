@@ -1,6 +1,6 @@
 //! Regression tests for complete, bounded SAM 3 instance-mask retrieval.
 mod sam3_support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use sam3_support::{mask, pixels, server, two_masks};
 
 #[test]

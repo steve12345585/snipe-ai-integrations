@@ -5,7 +5,7 @@
 #[test]
 fn the_graph_and_the_catalogue_name_the_same_detector_folder() {
     assert_eq!(
-        craft_ai_comfyui::FLORENCE2_DETECTOR,
-        craft_ai_features::FLORENCE2_LARGE_DIR
+        snipe_ai_comfyui::FLORENCE2_DETECTOR,
+        snipe_ai_features::FLORENCE2_LARGE_DIR
     );
 }

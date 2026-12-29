@@ -1,4 +1,4 @@
-use craft_ai_core::{CapabilityId, InputRole, Role, RoleId, StoreFile};
+use snipe_ai_core::{CapabilityId, InputRole, Role, RoleId, StoreFile};
 
 fn tool(id: &str) -> Role {
     Role {
@@ -51,8 +51,8 @@ fn hostile_tool_declarations_are_refused_on_load() {
 
 #[test]
 fn an_app_cannot_reinterpret_the_inputs_of_a_shared_custom_tool() {
-    use craft_ai_core::role::ResolveError;
-    use craft_ai_core::{
+    use snipe_ai_core::role::ResolveError;
+    use snipe_ai_core::{
         AppId, Binding, CapabilitySpec, Connection, ConnectionId, ModelId, ModelInfo,
     };
     let shared = tool("describe-photo");

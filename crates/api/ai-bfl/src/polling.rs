@@ -10,7 +10,7 @@
 //! an expired or unknown task. The job fails once it has been not found on
 //! [`NOT_FOUND_POLLS`] polls in a row *and* for at least the configured grace (60 seconds by
 //! default), so fast polling cannot end it early and slow polling cannot keep it alive forever.
-use craft_ai_core::endpoint::Endpoint;
+use snipe_ai_core::endpoint::Endpoint;
 
 /// Consecutive "Task not found" polls needed, with the grace, before the job fails.
 pub(crate) const NOT_FOUND_POLLS: u32 = 10;

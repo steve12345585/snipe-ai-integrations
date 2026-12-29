@@ -3,7 +3,7 @@
 use crate::recipe::{Licence, ModelFile, Source};
 
 /// The folder name ComfyUI's Florence 2 add-on shows for the detector, and the graph asks for.
-/// `craft_ai_comfyui::FLORENCE2_DETECTOR` must stay equal to it; a test there checks.
+/// `snipe_ai_comfyui::FLORENCE2_DETECTOR` must stay equal to it; a test there checks.
 pub const FLORENCE2_LARGE_DIR: &str = "Florence-2-large";
 
 /// Every file of Florence-2-large, MIT licensed, pinned to one revision and checked by SHA-256.

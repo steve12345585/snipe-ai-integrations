@@ -11,18 +11,18 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{
     AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request, StoreFile, segment,
 };
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// The built-in `select-subject` feature.
 fn feature() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()

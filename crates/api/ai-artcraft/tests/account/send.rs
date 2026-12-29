@@ -3,8 +3,8 @@ mod windows;
 
 use super::*;
 use crate::fake::{START, busy, cut_off, status};
-use craft_ai_artcraft::account::generate::Failure;
-use craft_ai_artcraft::account::{Clock, ErrorKind};
+use snipe_ai_artcraft::account::generate::Failure;
+use snipe_ai_artcraft::account::{Clock, ErrorKind};
 use std::fs::File;
 use std::time::{Duration, UNIX_EPOCH};
 

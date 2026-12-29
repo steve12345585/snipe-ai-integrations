@@ -7,15 +7,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AiError, AppId, Backoff, Binding, CapabilityId, Connection, ConnectionId, ConsentLedger,
     ErrorKind, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Payload, Provider,
     Request, Role, RoleId, StoreFile,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// Retries with no real pause, so the tests run at once.
@@ -89,7 +89,7 @@ fn role() -> Role {
 /// A client whose one local connection runs the flaky provider, with quick retries.
 fn client(faults: Arc<Faults>) -> (tempfile::TempDir, AiClient) {
     let dir = tempfile::tempdir().unwrap();
-    let models: Vec<_> = craft_ai_openai::catalog::classify("llama3")
+    let models: Vec<_> = snipe_ai_openai::catalog::classify("llama3")
         .into_iter()
         .collect();
     let connection: Connection = serde_json::from_value(json!({
@@ -293,7 +293,7 @@ fn retries_can_be_turned_off() {
 }
 
 /// A client and a started job whose polls retry by `poll`.
-fn started(faults: Arc<Faults>, poll: Backoff) -> (tempfile::TempDir, craft_ai_client::Job) {
+fn started(faults: Arc<Faults>, poll: Backoff) -> (tempfile::TempDir, snipe_ai_client::Job) {
     let (dir, client) = client(faults);
     let client = client.with_retries(QUICK, poll);
     let plan = client.plan(&role(), request()).unwrap();

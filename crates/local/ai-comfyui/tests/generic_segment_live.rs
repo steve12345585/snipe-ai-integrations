@@ -6,20 +6,20 @@
 use std::io::Cursor;
 use std::time::Duration;
 
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::job::{Event, JobState, Output};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::segment;
-use craft_ai_core::{JobId, Provider, Request};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::job::{Event, JobState, Output};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::segment;
+use snipe_ai_core::{JobId, Provider, Request};
 use serde_json::json;
 
 /// Florence-2 finds the subject named in the prompt and SAM 2.1 cuts it out.
 fn graph() -> serde_json::Value {
     json!({
         "1":{"class_type":"LoadImage","inputs":{"image":"placeholder.png"}},
-        "2":{"class_type":"Florence2ModelLoader","inputs":{"model":craft_ai_comfyui::FLORENCE2_DETECTOR,"precision":"fp16","convert_to_safetensors":false}},
+        "2":{"class_type":"Florence2ModelLoader","inputs":{"model":snipe_ai_comfyui::FLORENCE2_DETECTOR,"precision":"fp16","convert_to_safetensors":false}},
         "3":{"class_type":"Florence2Run","inputs":{"image":["1",0],"florence2_model":["2",0],"text_input":"placeholder","task":"caption_to_phrase_grounding","fill_mask":true,"keep_model_loaded":true}},
         "4":{"class_type":"Florence2toCoordinates","inputs":{"data":["3",3],"index":"","batch":false}},
         "5":{"class_type":"DownloadAndLoadSAM2Model","inputs":{"model":"sam2.1_hiera_large.safetensors","segmentor":"single_image","device":"cuda","precision":"fp16"}},

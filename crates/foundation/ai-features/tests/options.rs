@@ -1,5 +1,5 @@
-use craft_ai_core::PRESETS;
-use craft_ai_features::{Route, builtin, setup_options};
+use snipe_ai_core::PRESETS;
+use snipe_ai_features::{Route, builtin, setup_options};
 
 /// The options start with the local models in catalogue order, SAM 2.1 first and usable, and
 /// every option id is unique.

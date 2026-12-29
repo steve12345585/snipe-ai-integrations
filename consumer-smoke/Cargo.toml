@@ -2,7 +2,7 @@
 resolver = "3"
 
 [package]
-name = "craft-ai-consumer-smoke"
+name = "snipe-ai-consumer-smoke"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
@@ -10,8 +10,8 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [dependencies]
-craft-ai-egui = { path = "../crates/app/ai-egui", package = "craft-ai-egui" }
-craft-ai-core = { path = "../crates/foundation/ai-core", package = "craft-ai-core" }
+snipe-ai-egui = { path = "../crates/app/ai-egui", package = "snipe-ai-egui" }
+snipe-ai-core = { path = "../crates/foundation/ai-core", package = "snipe-ai-core" }
 # A host draws the widgets in its own Ui. Tests/examples use bundled fonts; the library does not.
 egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
 

@@ -1,7 +1,7 @@
 //! Checks a model file against the size and SHA-256 its recipe promises.
 
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_features::ModelFile;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_features::ModelFile;
 use sha2::{Digest, Sha256};
 use std::io::Read;
 use std::path::Path;

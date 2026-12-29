@@ -2,14 +2,14 @@
 //! changes a choice.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory, ToolDesk};
-use craft_ai_core::{AiError, AppId, StoreFile};
-use craft_ai_features::{Feature, Gpu, GpuVendor, Os, Pace, SystemProfile};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ProviderFactory, ToolDesk};
+use snipe_ai_core::{AiError, AppId, StoreFile};
+use snipe_ai_features::{Feature, Gpu, GpuVendor, Os, Pace, SystemProfile};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn select_subject() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()
@@ -99,7 +99,7 @@ fn an_app_with_a_candle_adapter_is_advised_candle_on_nvidia() {
 #[test]
 fn a_tool_with_no_local_recipe_has_no_engine_advice() {
     let w = World::new();
-    let generative = craft_ai_features::builtin()
+    let generative = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.locals.is_empty())
         .unwrap();
@@ -159,7 +159,7 @@ fn a_build_declared_cpu_only_is_advised_as_the_processor_and_loses_to_a_gpu_engi
     assert!(advice[0].recommended);
 }
 
-fn enabled_world() -> (World, craft_ai_core::Role) {
+fn enabled_world() -> (World, snipe_ai_core::Role) {
     let w = World::new();
     let file = w.dir.path().join("sam3.safetensors");
     std::fs::write(&file, b"x").unwrap();

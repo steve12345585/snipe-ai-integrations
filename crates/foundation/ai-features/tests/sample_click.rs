@@ -1,6 +1,6 @@
 //! The sample for a built-in selection model is a click, not a description.
-use craft_ai_core::segment;
-use craft_ai_features::{builtin, sample_request, sample_request_for};
+use snipe_ai_core::segment;
+use snipe_ai_features::{builtin, sample_request, sample_request_for};
 
 /// The sample for a built-in selection model is one click on the disc and no description, so the
 /// model that reads clicks only can pass it; the plain case is still the description.

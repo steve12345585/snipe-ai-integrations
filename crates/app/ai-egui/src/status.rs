@@ -7,8 +7,8 @@
 //! normally entered once, in the launcher; the panel writes to the same store, so nothing differs
 //! afterwards.
 
-use craft_ai_client::{Choice, RoleStatus};
-use craft_ai_core::{ConnectionId, ModelId};
+use snipe_ai_client::{Choice, RoleStatus};
+use snipe_ai_core::{ConnectionId, ModelId};
 use egui::{ComboBox, Ui};
 
 use crate::text;
@@ -41,7 +41,7 @@ pub struct StatusView<'a> {
     /// The feature's name, such as "Generative Fill".
     pub label: &'a str,
     pub status: &'a RoleStatus,
-    /// The models that could fill the role ([`AiClient::choices`](craft_ai_client::AiClient)).
+    /// The models that could fill the role ([`AiClient::choices`](snipe_ai_client::AiClient)).
     pub choices: &'a [Choice],
     /// Whether this app has its own choice overriding the launcher default.
     pub has_override: bool,

@@ -1,7 +1,7 @@
 use std::cell::RefCell;
 
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_engine::RunContext;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_engine::RunContext;
 
 use super::guided::{filter, refine};
 use super::resize::{Input, expand_matte, lanczos_taps, reduce_input, reflect};

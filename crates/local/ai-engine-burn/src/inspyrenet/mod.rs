@@ -20,13 +20,13 @@ use std::path::Path;
 
 use burn::prelude::*;
 use burn::tensor::TensorData;
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, ErrorKind, InputRole, ModelId, ModelInfo, Output,
     Payload, Request,
 };
-use craft_ai_engine::{LoadedModel, ModelRunner, RunContext};
-use craft_ai_engine_rten::picture::{decode_picture, encode_mask};
-use craft_ai_features::GpuVendor;
+use snipe_ai_engine::{LoadedModel, ModelRunner, RunContext};
+use snipe_ai_engine_rten::picture::{decode_picture, encode_mask};
+use snipe_ai_features::GpuVendor;
 
 use crate::backend::{pick_device, processor};
 use fallback::{WithFallback, load_or_processor};

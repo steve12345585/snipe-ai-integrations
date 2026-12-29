@@ -1,5 +1,5 @@
 //! Same-origin Omni API calls. No cookies, redirects or key-bearing error text.
-use craft_ai_core::{AiError, ErrorKind, SecretString};
+use snipe_ai_core::{AiError, ErrorKind, SecretString};
 use serde_json::Value;
 use std::{io::Read, time::Duration};
 use ureq::{Body, http::Response};
@@ -12,8 +12,8 @@ pub(crate) struct Http {
 impl Http {
     pub fn new(base: String, key: SecretString, connect: Duration, request: Duration) -> Self {
         let config = ureq::Agent::config_builder()
-            .tls_config(craft_ai_http::tls_config())
-            .proxy(craft_ai_http::proxy_for(&base))
+            .tls_config(snipe_ai_http::tls_config())
+            .proxy(snipe_ai_http::proxy_for(&base))
             .http_status_as_error(false)
             .max_redirects(0)
             .max_redirects_will_error(false)
@@ -105,7 +105,7 @@ impl Http {
     }
 
     /// Bounded CDN image download, without auth, cookies or redirects. Loopback is test-only by base.
-    pub fn image(&self, uri: &str) -> Result<craft_ai_core::Payload, AiError> {
+    pub fn image(&self, uri: &str) -> Result<snipe_ai_core::Payload, AiError> {
         let bad = || {
             AiError::new(
                 ErrorKind::Provider,
@@ -113,9 +113,9 @@ impl Http {
             )
         };
         let url = url::Url::parse(uri).map_err(|_| bad())?;
-        let local = craft_ai_core::endpoint::Endpoint::parse(&self.base)
+        let local = snipe_ai_core::endpoint::Endpoint::parse(&self.base)
             .is_ok_and(|e| e.is_loopback())
-            && craft_ai_core::endpoint::Endpoint::parse(uri).is_ok_and(|e| e.is_loopback());
+            && snipe_ai_core::endpoint::Endpoint::parse(uri).is_ok_and(|e| e.is_loopback());
         if !url.username().is_empty()
             || url.password().is_some()
             || url.fragment().is_some()
@@ -151,7 +151,7 @@ impl Http {
             };
             return Err(AiError::new(kind, message));
         }
-        let limits = craft_ai_core::Limits::default();
+        let limits = snipe_ai_core::Limits::default();
         let limit = limits.max_inline_bytes;
         if response
             .headers()
@@ -185,13 +185,13 @@ impl Http {
                 "ArtCraft result image is too large",
             ));
         }
-        let media = craft_ai_media::decoded_result(&bytes).ok_or_else(|| {
+        let media = snipe_ai_media::decoded_result(&bytes).ok_or_else(|| {
             AiError::new(
                 ErrorKind::Provider,
                 "ArtCraft did not return a readable result image",
             )
         })?;
-        let payload = craft_ai_core::Payload::inline(media, bytes)?;
+        let payload = snipe_ai_core::Payload::inline(media, bytes)?;
         payload.check(&limits)?;
         Ok(payload)
     }

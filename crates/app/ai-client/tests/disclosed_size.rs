@@ -1,9 +1,9 @@
 //! The consent prompt shows the size of a file on this machine as measured, not as claimed.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::*;
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::*;
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use serde_json::json;
 
 /// An image role whose one input is the picture to send.

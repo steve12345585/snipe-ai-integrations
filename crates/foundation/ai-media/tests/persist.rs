@@ -2,11 +2,11 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, ErrorKind, Event, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output, Payload,
     Provider, Request,
 };
-use craft_ai_media::{MediaStore, MediaStoreConfig, PersistingProvider};
+use snipe_ai_media::{MediaStore, MediaStoreConfig, PersistingProvider};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 use support::{Reply, Server, http_bytes};
@@ -69,7 +69,7 @@ fn origin(server: &Server) -> String {
 fn config(dir: &Path) -> MediaStoreConfig {
     let mut cfg = MediaStoreConfig::new(dir);
     cfg.allow_loopback = true;
-    cfg.retry = craft_ai_core::Backoff::NEVER;
+    cfg.retry = snipe_ai_core::Backoff::NEVER;
     cfg
 }
 
@@ -447,13 +447,13 @@ fn one_link_returned_many_times_is_fetched_once_and_a_flood_is_capped() {
             .all(|o| matches!(&o.payload, Payload::Handle(h) if h.uri.starts_with("file:")))
     );
 
-    let many = (0..craft_ai_media::MAX_SAVES_PER_POLL + 4)
+    let many = (0..snipe_ai_media::MAX_SAVES_PER_POLL + 4)
         .map(|i| handle(&format!("{}/{i}.png", origin(&server)), "image/png"))
         .collect();
     let dir = tempfile::tempdir().unwrap();
     let before = server.count();
     let snap = run(config(dir.path()), many);
-    assert_eq!(server.count() - before, craft_ai_media::MAX_SAVES_PER_POLL);
-    assert_eq!(files(dir.path()).len(), craft_ai_media::MAX_SAVES_PER_POLL);
+    assert_eq!(server.count() - before, snipe_ai_media::MAX_SAVES_PER_POLL);
+    assert_eq!(files(dir.path()).len(), snipe_ai_media::MAX_SAVES_PER_POLL);
     assert!(notices(&snap).iter().any(|n| n.contains("past the first")));
 }

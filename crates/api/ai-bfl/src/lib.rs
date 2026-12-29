@@ -14,8 +14,8 @@
 mod fill;
 mod http;
 mod polling;
-use craft_ai_core::payload::DEFAULT_MAX_INLINE_BYTES;
-use craft_ai_core::{
+use snipe_ai_core::payload::DEFAULT_MAX_INLINE_BYTES;
+use snipe_ai_core::{
     AiError, ErrorKind, Event, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output,
     Payload, Pricing, Provider, Request, SecretString, capability::CapabilityId,
     endpoint::Endpoint, model::CapabilitySpec, payload::Limits,
@@ -208,7 +208,7 @@ impl BflProvider {
             Err(e) if e.is_retryable() => return Err(e),
             Err(e) => return Ok(JobSnapshot::new(JobState::Failed { error: e })),
         };
-        let Some(media) = craft_ai_media::decoded_result(&bytes) else {
+        let Some(media) = snipe_ai_media::decoded_result(&bytes) else {
             return Ok(failed(
                 "the BFL result is not a PNG, JPEG or WebP image that can be read",
             ));

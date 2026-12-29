@@ -9,9 +9,9 @@
 use std::io::Read;
 use std::time::Duration;
 
-use craft_ai_core::secret::redact;
-use craft_ai_core::{AiError, ErrorKind, SecretString, Usage};
-use craft_ai_http::json::ReplyError;
+use snipe_ai_core::secret::redact;
+use snipe_ai_core::{AiError, ErrorKind, SecretString, Usage};
+use snipe_ai_http::json::ReplyError;
 use serde_json::Value;
 use ureq::Body;
 use ureq::http::Response;
@@ -20,7 +20,7 @@ use ureq::http::Response;
 const MAX_ERROR_BODY: usize = 64 * 1024;
 
 /// What one kind of reply may cost: its bytes on the wire, and the estimated memory of the
-/// parsed tree ([`craft_ai_http::json::parse`]). A byte cap alone does not bound memory: a reply
+/// parsed tree ([`snipe_ai_http::json::parse`]). A byte cap alone does not bound memory: a reply
 /// of many tiny objects costs about a hundred times its size once parsed.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct ReplyLimit {
@@ -65,8 +65,8 @@ impl Http {
         request_timeout: Duration,
     ) -> Self {
         let config = ureq::Agent::config_builder()
-            .tls_config(craft_ai_http::tls_config())
-            .proxy(craft_ai_http::proxy_for(&base))
+            .tls_config(snipe_ai_http::tls_config())
+            .proxy(snipe_ai_http::proxy_for(&base))
             .http_status_as_error(false)
             .max_redirects(0)
             .max_redirects_will_error(false)
@@ -224,7 +224,7 @@ pub(crate) fn scrub(mut e: AiError, key: Option<&SecretString>) -> AiError {
 
 /// Parses a reply within `budget`; `not_json` is the message for a reply that is not JSON.
 pub(crate) fn parse_json(bytes: &[u8], budget: usize, not_json: &str) -> Result<Value, AiError> {
-    craft_ai_http::json::parse(bytes, budget).map_err(|e| match e {
+    snipe_ai_http::json::parse(bytes, budget).map_err(|e| match e {
         ReplyError::TooLarge => AiError::new(ErrorKind::Provider, TOO_LARGE),
         ReplyError::NotJson => AiError::new(ErrorKind::Provider, not_json),
     })

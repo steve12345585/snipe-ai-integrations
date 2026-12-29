@@ -4,7 +4,7 @@
 //! it) when the choice is [`ConsentChoice::Allow`], and does nothing when it is `Deny`.
 //! `AiClient::start` re-checks the ledger regardless, so a prompt that is skipped sends nothing.
 
-use craft_ai_core::{Disclosure, Locality};
+use snipe_ai_core::{Disclosure, Locality};
 use egui::{RichText, Ui};
 
 use crate::text;
@@ -19,13 +19,13 @@ pub enum ConsentChoice {
 /// The duration attached to a permission. The host applies it with `ConsentLedger::agree`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TimedConsentChoice {
-    Allow(craft_ai_core::ConsentTerm),
+    Allow(snipe_ai_core::ConsentTerm),
     Deny,
 }
 
 /// State belonging to one consent prompt.
 pub struct ConsentPromptState {
-    term: craft_ai_core::ConsentTerm,
+    term: snipe_ai_core::ConsentTerm,
     disclosure: Option<Disclosure>,
 }
 
@@ -33,7 +33,7 @@ impl Default for ConsentPromptState {
     /// A fresh prompt: the shortest duration chosen and no disclosure seen yet.
     fn default() -> Self {
         Self {
-            term: craft_ai_core::ConsentTerm::ThisTime,
+            term: snipe_ai_core::ConsentTerm::ThisTime,
             disclosure: None,
         }
     }
@@ -47,7 +47,7 @@ pub fn consent_prompt_with_terms(
     state: &mut ConsentPromptState,
 ) -> Option<TimedConsentChoice> {
     if state.disclosure.as_ref() != Some(disclosure) {
-        state.term = craft_ai_core::ConsentTerm::ThisTime;
+        state.term = snipe_ai_core::ConsentTerm::ThisTime;
         state.disclosure = Some(disclosure.clone());
     }
     let result =
@@ -62,8 +62,8 @@ pub fn consent_prompt_with_terms(
 }
 
 /// Plain labels for the shared durations; hosts may translate their stable ids instead.
-pub fn consent_term_label(term: craft_ai_core::ConsentTerm) -> &'static str {
-    use craft_ai_core::ConsentTerm;
+pub fn consent_term_label(term: snipe_ai_core::ConsentTerm) -> &'static str {
+    use snipe_ai_core::ConsentTerm;
     match term {
         ConsentTerm::ThisTime => "This time only",
         ConsentTerm::OneHour => "For one hour",
@@ -92,7 +92,7 @@ fn draw_consent(
     ui: &mut Ui,
     disclosure: &Disclosure,
     app_label: &str,
-    term: Option<&mut craft_ai_core::ConsentTerm>,
+    term: Option<&mut snipe_ai_core::ConsentTerm>,
 ) -> Option<ConsentChoice> {
     let mut choice = None;
     ui.vertical(|ui| {
@@ -109,7 +109,7 @@ fn draw_consent(
         ui.add_space(4.0);
         if let Some(selected) = term {
             ui.label("Allow this for:");
-            for duration in craft_ai_core::ConsentTerm::ALL {
+            for duration in snipe_ai_core::ConsentTerm::ALL {
                 ui.radio_value(selected, duration, consent_term_label(duration));
             }
         }

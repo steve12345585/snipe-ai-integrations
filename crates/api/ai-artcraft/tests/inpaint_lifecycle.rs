@@ -3,8 +3,8 @@
 #[path = "../../ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_artcraft::{ArtCraftConfig, ArtCraftProvider};
-use craft_ai_core::{
+use snipe_ai_artcraft::{ArtCraftConfig, ArtCraftProvider};
+use snipe_ai_core::{
     CapabilityId, ErrorKind, InputRole, JobState, ModelId, Payload, Provider, Request, SecretString,
 };
 use std::sync::{
@@ -136,7 +136,7 @@ fn a_fill_needs_no_prompt() {
     let model = ModelId::new("nano_banana").unwrap();
     p.submit(&model, &fill(png(8, 8), None)).unwrap();
     let sent = prompts.lock().unwrap().clone();
-    assert_eq!(sent, vec![craft_ai_media::mask::fill_instruction("")]);
+    assert_eq!(sent, vec![snipe_ai_media::mask::fill_instruction("")]);
     let generate = Request::new(CapabilityId::parse("image.generate").unwrap())
         .with_input(InputRole::Prompt, Payload::text("  "));
     assert_eq!(

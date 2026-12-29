@@ -2,9 +2,9 @@
 mod native_setup_support;
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_client::{AiClient, ProviderFactory, SetupBlock, SetupSession, SetupTask};
-use craft_ai_core::{AiError, AppId};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory, SetupBlock, SetupSession, SetupTask};
+use snipe_ai_core::{AiError, AppId};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{candle_mut, feature, world};
 use std::{path::Path, sync::Arc};
 
@@ -47,7 +47,7 @@ fn a_bad_same_size_file_requires_a_new_folder_and_is_never_overwritten() {
     assert_eq!(check.task(), SetupTask::CheckExisting);
     let error = check
         .run(
-            &craft_ai_comfy_env::Downloader::new(Default::default()),
+            &snipe_ai_comfy_env::Downloader::new(Default::default()),
             None,
             &mut |_, _| {},
         )
@@ -89,8 +89,8 @@ fn a_bad_same_size_file_requires_a_new_folder_and_is_never_overwritten() {
 /// The checked result points into the new folder, not into the damaged copy.
 #[test]
 fn a_fresh_download_leaves_the_rejected_copy_and_checks_the_new_one() {
-    use craft_ai_comfy_env::{DownloadConfig, Downloader};
-    use craft_ai_features::Source;
+    use snipe_ai_comfy_env::{DownloadConfig, Downloader};
+    use snipe_ai_features::Source;
     let server = support::Server::start(|request| {
         let index: usize = request.path.rsplit('/').next().unwrap().parse().unwrap();
         support::http_bytes(200, &[], &vec![b'x'; index + 1])
@@ -197,12 +197,12 @@ fn an_intervening_file_in_the_approved_folder_is_left_alone() {
     std::fs::write(&other, b"other person's file").unwrap();
     let error = download
         .run(
-            &craft_ai_comfy_env::Downloader::new(Default::default()),
+            &snipe_ai_comfy_env::Downloader::new(Default::default()),
             None,
             &mut |_, _| {},
         )
         .unwrap_err();
-    assert_eq!(error.kind, craft_ai_core::ErrorKind::InvalidRequest);
+    assert_eq!(error.kind, snipe_ai_core::ErrorKind::InvalidRequest);
     assert_eq!(std::fs::read(other).unwrap(), b"other person's file");
 }
 
@@ -284,7 +284,7 @@ fn a_failed_fresh_download_keeps_the_old_copy_rejected() {
     assert!(session.complete(
         download.ticket(),
         Err(AiError::new(
-            craft_ai_core::ErrorKind::Network,
+            snipe_ai_core::ErrorKind::Network,
             "transfer stopped"
         ))
     ));

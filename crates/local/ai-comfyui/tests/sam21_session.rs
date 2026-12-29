@@ -1,6 +1,6 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_comfyui::Sam21Session;
+use snipe_ai_comfyui::Sam21Session;
 use serde_json::{Value, json};
 use support::{Reply, Server};
 
@@ -191,7 +191,7 @@ fn device_server(device: Option<&'static str>, view_type: &'static str) -> Serve
 }
 
 /// A session that has verified the server and prepared a test image.
-fn prepared(server: &Server) -> Result<Sam21Session, craft_ai_core::AiError> {
+fn prepared(server: &Server) -> Result<Sam21Session, snipe_ai_core::AiError> {
     let mut session = Sam21Session::new(server.url.trim_end_matches("/v1")).unwrap();
     session.verify_server().unwrap();
     session.prepare(&png())?;
@@ -223,7 +223,7 @@ fn an_unreported_or_unsupported_device_is_refused_before_the_image_is_uploaded()
     for device in [None, Some("xpu"), Some("")] {
         let server = device_server(device, "output");
         let error = prepared(&server).err().expect("must be refused");
-        assert_eq!(error.kind, craft_ai_core::ErrorKind::Unsupported);
+        assert_eq!(error.kind, snipe_ai_core::ErrorKind::Unsupported);
         assert!(error.message.contains("CUDA, Apple (MPS) or CPU"));
         assert!(!server.recorded().iter().any(|r| r.path == "/upload/image"));
         assert!(!server.recorded().iter().any(|r| r.path == "/prompt"));

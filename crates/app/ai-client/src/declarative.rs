@@ -1,4 +1,4 @@
-//! Services described by a data file (`craft_ai_core::spec`): the factory entry that reads the
+//! Services described by a data file (`snipe_ai_core::spec`): the factory entry that reads the
 //! file for a connection and builds the runner.
 //!
 //! The file is `<specs folder>/<connection id>.json`. Two rules protect the person:
@@ -11,10 +11,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::spec::Spec;
-use craft_ai_core::{AiError, Connection, Provider, SecretString};
-use craft_ai_declarative::{DeclarativeConfig, DeclarativeProvider};
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::spec::Spec;
+use snipe_ai_core::{AiError, Connection, Provider, SecretString};
+use snipe_ai_declarative::{DeclarativeConfig, DeclarativeProvider};
 
 /// Largest settings file read, a little over what the checker accepts.
 const READ_LIMIT: u64 = 64 * 1024;
@@ -43,7 +43,7 @@ pub(crate) fn build(
     timeouts: Option<(Duration, Duration)>,
 ) -> Result<Arc<dyn Provider>, AiError> {
     let dir = dir
-        .or_else(craft_ai_native::paths::specs_dir)
+        .or_else(snipe_ai_native::paths::specs_dir)
         .ok_or_else(|| unreadable(connection))?;
     let spec = load(connection, &dir)?;
     let same_address = connection

@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-burn-setup"
+name = "snipe-ai-burn-setup"
 description = "Prepare and cache supported Burn model weights on this computer, without a compiler or hosted converted files."
 version.workspace = true
 edition.workspace = true
@@ -12,7 +12,7 @@ publish = false
 conversion = ["dep:burn-onnx"]
 
 [dependencies]
-craft-ai-core.workspace = true
+snipe-ai-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.11"
@@ -24,7 +24,7 @@ burn-onnx = { version = "=0.22.0", optional = true }
 libc = "0.2"
 
 [dev-dependencies]
-craft-ai-features = { path = "../../foundation/ai-features", package = "craft-ai-features" }
+snipe-ai-features = { path = "../../foundation/ai-features", package = "snipe-ai-features" }
 
 [lints]
 workspace = true

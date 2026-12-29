@@ -28,11 +28,11 @@
 // stays free of a hard dependency on it.
 #[cfg(not(target_arch = "wasm32"))]
 mod native_paths {
-    pub use craft_ai_native::paths;
+    pub use snipe_ai_native::paths;
 }
 
 use crate::workflow::{Binding, MAX_GRAPH_NODES, Workflow};
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashSet;
@@ -366,7 +366,7 @@ impl WorkflowLibrary {
             .and_then(|s| s.to_str())
             .unwrap_or("workflow");
         let spec = WorkflowSpec::parse(&bytes, Some(stem))?;
-        let id = craft_ai_core::ModelId::new(&spec.id)
+        let id = snipe_ai_core::ModelId::new(&spec.id)
             .map_err(|_| AiError::new(ErrorKind::InvalidRequest, "workflow id is not usable"))?
             .as_str()
             .to_owned();
@@ -379,7 +379,7 @@ impl WorkflowLibrary {
     /// Writes one workflow file. The id becomes the file name. A file from before ids stopped
     /// being file names is replaced, not left as a second copy of the same workflow.
     pub fn save(&self, spec: &WorkflowSpec) -> Result<(), AiError> {
-        let id = craft_ai_core::ModelId::new(spec.id.trim())
+        let id = snipe_ai_core::ModelId::new(spec.id.trim())
             .map_err(|_| AiError::new(ErrorKind::InvalidRequest, "workflow id is not usable"))?
             .as_str()
             .to_owned();
@@ -424,7 +424,7 @@ impl WorkflowLibrary {
     /// Deletes one workflow file, whatever name it was stored under. Missing is fine — an
     /// unreadable library is left untouched, not reported, like a missing file.
     pub fn remove(&self, id: &str) -> Result<(), AiError> {
-        let id = craft_ai_core::ModelId::new(id)
+        let id = snipe_ai_core::ModelId::new(id)
             .map_err(|_| AiError::new(ErrorKind::InvalidRequest, "workflow id is not usable"))?
             .as_str()
             .to_owned();

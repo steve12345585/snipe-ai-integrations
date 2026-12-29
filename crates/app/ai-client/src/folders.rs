@@ -7,10 +7,10 @@
 
 use std::path::Path;
 
-use craft_ai_comfy_env::{FolderScan, KnownFile, render_extra_paths, scan_model_folder};
-use craft_ai_core::model_folders::{FolderOrigin, ModelFolder};
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_comfy_env::{FolderScan, KnownFile, render_extra_paths, scan_model_folder};
+use snipe_ai_core::model_folders::{FolderOrigin, ModelFolder};
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_native::shared::SharedStore;
 
 /// What adding a folder found.
 #[derive(Debug)]
@@ -113,11 +113,11 @@ impl FolderDesk {
     }
 
     /// The folder new downloads go to, made if there is none yet: the folder the suite suggests
-    /// ([`suggested_models_dir`](craft_ai_native::paths::suggested_models_dir)). This is the
+    /// ([`suggested_models_dir`](snipe_ai_native::paths::suggested_models_dir)). This is the
     /// whole of "pick a place" for a person who accepts the suggestion, and it never moves or
     /// changes a folder they already chose.
     pub fn ensure_default(&self) -> Result<ModelFolder, AiError> {
-        self.ensure_default_suggesting(craft_ai_native::paths::suggested_models_dir())
+        self.ensure_default_suggesting(snipe_ai_native::paths::suggested_models_dir())
     }
 
     /// [`ensure_default`](Self::ensure_default) with the computer's suggestion given, or `None`
@@ -239,7 +239,7 @@ impl FolderDesk {
         };
         // A new private file renamed into place: a link planted at a temporary name is replaced,
         // never written through, and a missing folder is created private.
-        craft_ai_native::owner_only::write_atomic(file, text.as_bytes()).map_err(io)
+        snipe_ai_native::owner_only::write_atomic(file, text.as_bytes()).map_err(io)
     }
 
     fn find(&self, id: &str) -> Result<ModelFolder, AiError> {
@@ -253,7 +253,7 @@ impl FolderDesk {
 /// Reads a folder, knowing the models the built-in tools name by file name and size, so a
 /// folder holding one is recognised whatever it is called around it.
 fn scan(path: &Path) -> Result<FolderScan, AiError> {
-    let owned: Vec<(String, String, u64)> = craft_ai_features::builtin()
+    let owned: Vec<(String, String, u64)> = snipe_ai_features::builtin()
         .into_iter()
         .flat_map(|f| f.locals)
         .flat_map(|recipe| {

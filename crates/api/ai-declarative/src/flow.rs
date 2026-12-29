@@ -1,11 +1,11 @@
 //! The pure parts of running a spec: filling in a call and reading a reply. No network here.
 
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::payload::base64_decode;
-use craft_ai_core::spec::template::{TOO_LARGE, Values, render_text, render_value};
-use craft_ai_core::spec::{Call, Extract, ExtractAs, Method};
-use craft_ai_core::{AiError, ErrorKind, Payload};
-use craft_ai_media::sniff;
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::payload::base64_decode;
+use snipe_ai_core::spec::template::{TOO_LARGE, Values, render_text, render_value};
+use snipe_ai_core::spec::{Call, Extract, ExtractAs, Method};
+use snipe_ai_core::{AiError, ErrorKind, Payload};
+use snipe_ai_media::sniff;
 use serde_json::Value;
 
 /// A call with its substitutions made, ready to send.

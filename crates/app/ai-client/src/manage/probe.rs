@@ -16,10 +16,10 @@
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{AiError, Billing, Connection, ErrorKind, ModelInfo, SecretString};
-use craft_ai_openai::OpenAiConfig;
-use craft_ai_openai::catalog::{self, Kind};
-use craft_ai_openai::probe::{MAX_LISTED, list_models};
+use snipe_ai_core::{AiError, Billing, Connection, ErrorKind, ModelInfo, SecretString};
+use snipe_ai_openai::OpenAiConfig;
+use snipe_ai_openai::catalog::{self, Kind};
+use snipe_ai_openai::probe::{MAX_LISTED, list_models};
 
 /// The provider name of a connection to a server that is not on the list.
 pub(super) const CUSTOM_PROVIDER: &str = "openai-compatible";

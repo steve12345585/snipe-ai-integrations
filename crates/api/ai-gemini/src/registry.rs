@@ -8,7 +8,7 @@
 //!
 //! Before these, only the count was bounded: 256 uncollected 4K answers could hold about 12 GB.
 
-use craft_ai_core::{AiError, ErrorKind, Event, JobId, JobState};
+use snipe_ai_core::{AiError, ErrorKind, Event, JobId, JobState};
 use std::{
     collections::HashMap,
     sync::{Arc, Mutex, MutexGuard},

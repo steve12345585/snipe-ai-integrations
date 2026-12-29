@@ -1,10 +1,10 @@
 //! The model picker widget driven like a person would: real layout, real clicks, no window.
 
-use craft_ai_client::{
+use snipe_ai_client::{
     CurrentChoice, GroupState, PickerGroup, PickerModel, PickerPreset, PickerView, SetupLink,
 };
-use craft_ai_core::{ConnectionId, Locality, ModelId, Pick, RoleId};
-use craft_ai_egui::{
+use snipe_ai_core::{ConnectionId, Locality, ModelId, Pick, RoleId};
+use snipe_ai_egui::{
     ADD_KEY, ALL_MODELS, HEADING, IN_USE, NOTHING, PickerAction, SET_UP, SUGGESTED, SWITCH_ON,
     model_picker,
 };

@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-agents"
+name = "snipe-ai-agents"
 description = "Whether a person lets AI agents use the Snipe apps, and which apps they can reach: Snipe Hub's app list, read and written in one place."
 version.workspace = true
 edition.workspace = true

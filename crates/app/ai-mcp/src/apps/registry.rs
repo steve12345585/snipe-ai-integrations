@@ -3,7 +3,7 @@
 //! also the person's consent: without it the gateway offers no app, and it asks again before every
 //! tool call ([`switched_on`]), so turning the switch off stops a gateway a client already runs.
 
-pub use craft_ai_agents::{
+pub use snipe_ai_agents::{
     APPS_FILE, AppEntry, DIR_ENV, Found, KNOWN_APPS, MAX_APPS, agents_dir as mcp_dir, known_name,
     load, parse, switched_on, valid_id,
 };

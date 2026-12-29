@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-engine"
+name = "snipe-ai-engine"
 description = "Built-in model engines for Craft AI: the runner contract, a registry, and the one provider that runs any registered model on this computer. Native only."
 version.workspace = true
 edition.workspace = true
@@ -9,8 +9,8 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-features = { path = "../../foundation/ai-features", package = "craft-ai-features" }
+snipe-ai-core.workspace = true
+snipe-ai-features = { path = "../../foundation/ai-features", package = "snipe-ai-features" }
 
 [dev-dependencies]
 serde_json.workspace = true

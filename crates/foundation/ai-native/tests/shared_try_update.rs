@@ -1,8 +1,8 @@
 //! Fallible locked updates commit only after a successful callback and validation.
 use std::cell::Cell;
 
-use craft_ai_core::{Connection, StoreFile, store::StoreError};
-use craft_ai_native::shared::{SharedError, SharedStore};
+use snipe_ai_core::{Connection, StoreFile, store::StoreError};
+use snipe_ai_native::shared::{SharedError, SharedStore};
 
 /// A valid fixture connection without credentials or a live service.
 fn connection(id: &str) -> Connection {

@@ -5,16 +5,16 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory};
-use craft_ai_core::history::MAX_PROMPT_CHARS;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory};
+use snipe_ai_core::history::MAX_PROMPT_CHARS;
+use snipe_ai_core::{
     AiError, AppId, Binding, CapabilityId, Connection, ConnectionId, ConsentLedger, CostEstimate,
     ErrorKind, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Outcome, Payload,
     Provider, Request, Role, RoleId, SecretRef, SecretString, StoreFile, Usage,
 };
-use craft_ai_native::HistoryFile;
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::HistoryFile;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 const KEY: &str = "sk-history-test-key-777";
@@ -100,7 +100,7 @@ struct World {
 
 fn world(how: Behaviour, configure: impl FnOnce(AiClient) -> AiClient) -> World {
     let dir = tempfile::tempdir().unwrap();
-    let model = craft_ai_openai::catalog::classify("gpt-4o-mini").unwrap();
+    let model = snipe_ai_openai::catalog::classify("gpt-4o-mini").unwrap();
     let connection: Connection = serde_json::from_value(json!({
         "id": "hosted", "label": "Hosted", "provider": "history-fake",
         "endpoint": "https://api.example.com", "locality": "remote",
@@ -155,7 +155,7 @@ fn agreed() -> ConsentLedger {
     ledger
 }
 
-fn run(w: &World) -> Result<craft_ai_client::Finished, AiError> {
+fn run(w: &World) -> Result<snipe_ai_client::Finished, AiError> {
     let plan = w.client.plan(&role(), request())?;
     let job = w.client.start(&plan, &agreed())?;
     job.wait(Duration::from_millis(1), Duration::from_secs(5))
@@ -176,7 +176,7 @@ fn a_finished_job_leaves_a_start_and_an_end_with_the_reported_cost() {
         estimate: Some(CostEstimate {
             micros: 30_000,
             currency: "USD".into(),
-            billing: craft_ai_core::Billing::Metered,
+            billing: snipe_ai_core::Billing::Metered,
         }),
         running_polls: 2,
         ..Behaviour::default()

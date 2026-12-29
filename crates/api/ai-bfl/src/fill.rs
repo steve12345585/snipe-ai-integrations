@@ -8,9 +8,9 @@
 //!
 //! BFL documents no size limit for this endpoint. The bounds here are ours: 8,192 pixels a side and
 //! 32 megapixels, checked on the mask, and on the source when it is a PNG.
-use craft_ai_core::payload::base64_encode;
-use craft_ai_core::{AiError, InputRole, Payload, Request, endpoint::Endpoint};
-use craft_ai_media::mask::{self, Bounds};
+use snipe_ai_core::payload::base64_encode;
+use snipe_ai_core::{AiError, InputRole, Payload, Request, endpoint::Endpoint};
+use snipe_ai_media::mask::{self, Bounds};
 use serde_json::{Map, Value, json};
 
 pub(crate) const MODEL: &str = "flux-pro-1.0-fill";
@@ -37,7 +37,7 @@ fn sniff(data: &[u8]) -> Option<&'static str> {
 }
 
 /// Reads the craft mask and returns BFL's: an opaque 8-bit grayscale PNG, white where to paint,
-/// black where to keep (see [`craft_ai_media::mask::binary`]).
+/// black where to keep (see [`snipe_ai_media::mask::binary`]).
 pub(crate) fn bfl_mask(data: &[u8]) -> Result<(Vec<u8>, u32, u32), AiError> {
     mask::binary(data, BOUNDS)
 }
@@ -95,7 +95,7 @@ pub(crate) fn body(request: &Request) -> Result<Value, AiError> {
     let (mask, width, height) = bfl_mask(mask::inline(request, BOUNDS, InputRole::Mask, "mask")?)?;
     // Every accepted format is measured, so a JPEG or WebP source meets the same limits and
     // mask-size rule as a PNG before anything is sent.
-    let (w, h) = craft_ai_media::image_size(source)
+    let (w, h) = snipe_ai_media::image_size(source)
         .ok_or_else(|| AiError::invalid("the source image's size could not be read"))?;
     BOUNDS.check(w, h)?;
     if (w, h) != (width, height) {

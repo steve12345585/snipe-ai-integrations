@@ -1,6 +1,6 @@
 //! Opt-in check that the catalogue's real files install through the launcher's own downloader.
 
-use craft_ai_comfy_env::{ComfyInstall, DownloadConfig, Downloader, verify_file};
+use snipe_ai_comfy_env::{ComfyInstall, DownloadConfig, Downloader, verify_file};
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 
@@ -11,7 +11,7 @@ use std::sync::atomic::AtomicBool;
 fn live_florence_detector_installs_from_the_catalogue_with_every_hash_checked() {
     let base = PathBuf::from(std::env::var("CRAFT_TEST_COMFY_BASE").expect("ComfyUI folder"));
     let install = ComfyInstall::at(&base).expect("a ComfyUI folder");
-    let features = craft_ai_features::builtin();
+    let features = snipe_ai_features::builtin();
     let recipe = features
         .iter()
         .flat_map(|f| &f.locals)

@@ -7,7 +7,7 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 
 /// Whether a completed request prepared weights or reused a checked saved copy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

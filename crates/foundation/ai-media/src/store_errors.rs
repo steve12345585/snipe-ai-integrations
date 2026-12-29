@@ -1,7 +1,7 @@
 //! The store's error answers, and the one way a try can end that is not a failure: the kept
 //! copy no longer fits the host's answer, so the store asks again at once for the whole file.
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 
 /// Why one request ended without a saved file.
 pub(super) enum Stop {

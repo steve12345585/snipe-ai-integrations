@@ -9,17 +9,17 @@
 
 use std::time::{Duration, Instant};
 
-use craft_ai_core::job::{Event, Output};
-use craft_ai_core::role::resolve;
-use craft_ai_core::segment;
-use craft_ai_core::{
+use snipe_ai_core::job::{Event, Output};
+use snipe_ai_core::role::resolve;
+use snipe_ai_core::segment;
+use snipe_ai_core::{
     AiError, AppId, Billing, Binding, ConnectionId, Disclosure, JobState, Locality, ModelId,
     Payload, Role, RoleId, StoreFile,
 };
-use craft_ai_native::ConsentFile;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::ConsentFile;
+use snipe_ai_native::shared::SharedStore;
 
-use craft_ai_features::{Feature, setup_options};
+use snipe_ai_features::{Feature, setup_options};
 
 #[path = "tools_sample.rs"]
 mod sample;
@@ -94,7 +94,7 @@ impl ToolDesk {
     }
 
     /// What the app's popup shows when `role` cannot run, or `None` when it can. `features` is the
-    /// tool catalogue (`craft_ai_features::builtin`), so the real ways to set the tool up are the
+    /// tool catalogue (`snipe_ai_features::builtin`), so the real ways to set the tool up are the
     /// ones the launcher offers.
     pub fn missing_model(
         &self,
@@ -276,7 +276,7 @@ impl ToolDesk {
     /// Register a user-defined tool across the suite, without changing the built-in catalogue.
     /// A name collision is refused rather than replacing a tool or its existing binding.
     pub fn register_tool(&self, role: Role) -> Result<(), AiError> {
-        if craft_ai_features::builtin()
+        if snipe_ai_features::builtin()
             .iter()
             .any(|f| f.id == role.id.as_str())
         {

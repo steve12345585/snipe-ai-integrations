@@ -1,6 +1,6 @@
 //! Safety regressions for complete SAM 3 batches. A bad later result must fail the operation.
 mod sam3_support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use sam3_support::{mask, server, two_masks};
 use serde_json::json;
 

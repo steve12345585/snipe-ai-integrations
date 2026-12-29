@@ -1,7 +1,7 @@
 //! Typed per-instance grounding results: mask, detector box, score and mask-measured bounds
 //! stay aligned, and anything inconsistent fails the whole result.
 mod sam3_support;
-use craft_ai_comfyui::Sam3Session;
+use snipe_ai_comfyui::Sam3Session;
 use sam3_support::{Server, mask, pixels, server_with, two_masks};
 use serde_json::{Value, json};
 

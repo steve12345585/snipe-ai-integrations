@@ -8,7 +8,7 @@
 //! - Each sink keeps a unique `filename_prefix`. A `PreviewImage` ignores it, but it changes the
 //!   node's cache key. Without it, asking for the same selection twice runs from cache and the
 //!   second history record has no outputs at all.
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 use serde_json::Value;
 use std::sync::atomic::{AtomicU64, Ordering};
 

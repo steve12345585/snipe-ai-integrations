@@ -2,7 +2,7 @@
 //! whole picture, or on the row count, so the streaming read cannot change them.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use craft_ai_media::mask::{Bounds, binary};
+use snipe_ai_media::mask::{Bounds, binary};
 use png::{BitDepth, ColorType};
 
 const BOUNDS: Bounds = Bounds {

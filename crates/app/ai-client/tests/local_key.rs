@@ -9,14 +9,14 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ConnectionManager};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ConnectionManager};
+use snipe_ai_core::{
     AppId, Binding, CapabilityId, ConnectionDraft, ConsentLedger, ErrorKind, InputRole, JobState,
     Locality, ModelId, Payload, Request, Role, RoleId,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
-use craft_ai_openai::catalog::Kind;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
+use snipe_ai_openai::catalog::Kind;
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -58,7 +58,7 @@ fn client(dir: &tempfile::TempDir, endpoint: &str, keyed: bool) -> AiClient {
     if keyed {
         d.key = KEY.into();
     }
-    d.models = craft_ai_client::declare_models(&[craft_ai_client::ModelChoice {
+    d.models = snipe_ai_client::declare_models(&[snipe_ai_client::ModelChoice {
         id: "chat-1".into(),
         kinds: vec![Kind::Chat],
     }])

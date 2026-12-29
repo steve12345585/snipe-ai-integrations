@@ -3,8 +3,8 @@ mod missing;
 
 use super::*;
 use crate::fake::{busy, cut_off, status};
-use craft_ai_artcraft::account::generate::{Failure, Privacy, SaveProblem};
-use craft_ai_artcraft::account::{Clock, ErrorKind};
+use snipe_ai_artcraft::account::generate::{Failure, Privacy, SaveProblem};
+use snipe_ai_artcraft::account::{Clock, ErrorKind};
 use std::fs::File;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;

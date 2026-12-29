@@ -1,10 +1,10 @@
 #![allow(dead_code)]
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_core::{
+use snipe_ai_core::{
     ErrorKind, InputRole, JobState, ModelId, Payload, Provider, Request, capability::CapabilityId,
 };
-use craft_ai_sam3::{Sam3Config, Sam3Provider};
+use snipe_ai_sam3::{Sam3Config, Sam3Provider};
 use serde_json::json;
 use support::{Reply, Server};
 

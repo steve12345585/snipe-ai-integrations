@@ -13,16 +13,16 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::conformance::{run_cancel, run_lifecycle, run_rejects, run_unknown_job};
-use craft_ai_core::mock::{MockProvider, Outcome, Script};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::conformance::{run_cancel, run_lifecycle, run_rejects, run_unknown_job};
+use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+use snipe_ai_core::{
     AppId, CapabilityId, CapabilitySpec, ConnectionId, ConsentLedger, ErrorKind, InputRole,
     JobState, ModelId, ModelInfo, Output, Payload, Provider, Request, Role, RoleId, SecretRef,
     SecretString,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// The vendor's new tool: describe a photograph. The id is theirs to choose with the other
@@ -132,7 +132,7 @@ fn launcher_sets_it_up(dir: &tempfile::TempDir) -> (SharedStore, Arc<MemoryStore
     (shared, keychain)
 }
 
-fn finished_text(job: craft_ai_client::Job) -> (JobState, String) {
+fn finished_text(job: snipe_ai_client::Job) -> (JobState, String) {
     let done = job
         .wait(Duration::from_millis(2), Duration::from_secs(10))
         .unwrap();
@@ -140,7 +140,7 @@ fn finished_text(job: craft_ai_client::Job) -> (JobState, String) {
         .events
         .iter()
         .filter_map(|e| match e {
-            craft_ai_core::Event::Output(o) => match &o.payload {
+            snipe_ai_core::Event::Output(o) => match &o.payload {
                 Payload::Text { text } => Some(text.as_str()),
                 _ => None,
             },

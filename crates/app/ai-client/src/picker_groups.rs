@@ -3,13 +3,13 @@
 
 use std::path::Path;
 
-use craft_ai_core::role::fits;
-use craft_ai_core::{
+use snipe_ai_core::role::fits;
+use snipe_ai_core::{
     AppId, Auth, Billing, Binding, Connection, InputRole, Locality, ModelInfo, PRESETS, Role,
     RoleId, StoreFile,
 };
-use craft_ai_features::{Route, SetupOption};
-use craft_ai_native::secrets::secret_for;
+use snipe_ai_features::{Route, SetupOption};
+use snipe_ai_native::secrets::secret_for;
 
 use crate::client::AiClient;
 use crate::local::{is_recipe_connection, native_connection_id};
@@ -284,7 +284,7 @@ fn describe(connection: &Connection, model: &ModelInfo, role: &Role) -> String {
 
 /// The catalogue's note for the built-in route that `connection` runs `model` on, if it has one.
 fn built_in_note(connection: &Connection, model: &ModelInfo) -> Option<String> {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .flat_map(|f| f.locals)
         .flat_map(|r| r.native)

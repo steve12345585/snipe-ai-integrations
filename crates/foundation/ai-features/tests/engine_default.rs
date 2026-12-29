@@ -1,6 +1,6 @@
 //! A built-in engine measured quick on the main chip: it is suggested by the recipe's order,
 //! with or without a graphics card, and its sentence is plain language. Pure data, no machine probed.
-use craft_ai_features::{
+use snipe_ai_features::{
     EngineAdvice, EngineOffer, Gpu, GpuVendor, Os, Pace, SystemProfile, advise,
 };
 

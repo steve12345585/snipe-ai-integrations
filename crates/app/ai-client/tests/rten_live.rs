@@ -11,12 +11,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{
     AppId, ConsentLedger, Event, InputRole, JobState, Payload, Request, StoreFile, segment,
 };
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 /// The encoder path and the sample picture named in the environment, or `None` when they are not
@@ -45,7 +45,7 @@ fn two_apps_get_a_mask_from_the_real_model_by_asking_for_select_subject() {
             Arc::new(MemoryStore::new()),
         )
     };
-    let feature = craft_ai_features::builtin()
+    let feature = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();

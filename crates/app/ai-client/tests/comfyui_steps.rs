@@ -10,8 +10,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use comfyui_steps_rig::{World, request, role};
-use craft_ai_core::*;
-use craft_ai_native::secrets::SecretStore;
+use snipe_ai_core::*;
+use snipe_ai_native::secrets::SecretStore;
 
 #[test]
 fn a_workflow_of_known_local_steps_stays_on_this_computer_and_needs_no_agreement() {

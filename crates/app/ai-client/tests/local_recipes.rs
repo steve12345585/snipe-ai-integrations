@@ -2,17 +2,17 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, SetupLink, ToolDesk};
-use craft_ai_core::{AppId, StoreFile};
-use craft_ai_features::{Feature, Gpu, GpuVendor, NativeRoute, Os, SystemProfile, setup_options};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, SetupLink, ToolDesk};
+use snipe_ai_core::{AppId, StoreFile};
+use snipe_ai_features::{Feature, Gpu, GpuVendor, NativeRoute, Os, SystemProfile, setup_options};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 const URL: &str = "http://127.0.0.1:8000";
 
 /// Select subject with a second, runnable recipe after SAM 3.
 fn two_models() -> Feature {
-    let mut f = craft_ai_features::builtin()
+    let mut f = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();

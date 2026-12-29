@@ -1,7 +1,7 @@
 //! SAM 2.1 on Burn as a [`ModelRunner`]: the whole of what an app gets from this engine.
 //!
 //! The request and answer are the shared `image.segment` contract, handled once for every SAM 2.1
-//! engine by [`Loaded`](craft_ai_engine_rten::Loaded): a PNG or JPEG `source`, clicks or a box in
+//! engine by [`Loaded`](snipe_ai_engine_rten::Loaded): a PNG or JPEG `source`, clicks or a box in
 //! params, a grayscale PNG mask at the picture's size, then the `Found` result. This file only
 //! says which engine and model this is and how to load its weights.
 //!
@@ -13,10 +13,10 @@ use std::ffi::OsStr;
 use std::path::Path;
 use std::sync::Arc;
 
-use craft_ai_core::{AiError, CapabilityId, CapabilitySpec, InputRole, ModelId, ModelInfo};
-use craft_ai_engine::{LoadedModel, ModelRunner};
-use craft_ai_engine_rten::Loaded;
-use craft_ai_features::GpuVendor;
+use snipe_ai_core::{AiError, CapabilityId, CapabilitySpec, InputRole, ModelId, ModelInfo};
+use snipe_ai_engine::{LoadedModel, ModelRunner};
+use snipe_ai_engine_rten::Loaded;
+use snipe_ai_features::GpuVendor;
 
 use crate::backend::{Burn, DECODER_FILE, ENCODER_FILE};
 

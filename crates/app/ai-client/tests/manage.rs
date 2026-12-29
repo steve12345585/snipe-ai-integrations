@@ -6,14 +6,14 @@ mod support;
 
 use std::sync::Arc;
 
-use craft_ai_client::{ConnectionManager, KeyState, SaveError, TestRunner, TestTarget};
-use craft_ai_core::store::AppSettings;
-use craft_ai_core::{
+use snipe_ai_client::{ConnectionManager, KeyState, SaveError, TestRunner, TestTarget};
+use snipe_ai_core::store::AppSettings;
+use snipe_ai_core::{
     AiError, AppId, Binding, Connection, ConnectionDraft, ConnectionId, ErrorKind, Field, ModelId,
     PRESETS, RoleId, SecretRef,
 };
-use craft_ai_native::secrets::{EnvStore, MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{EnvStore, MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use support::{Reply, Server};
 
 const KEY: &str = "sk-live-key-12345";
@@ -102,7 +102,7 @@ fn a_local_connection_needs_no_key_and_shows_as_such() {
     let views = r.manager.views().unwrap();
     assert_eq!(views.len(), 1);
     assert_eq!(views[0].key, KeyState::NotNeeded);
-    assert_eq!(views[0].connection.locality, craft_ai_core::Locality::Local);
+    assert_eq!(views[0].connection.locality, snipe_ai_core::Locality::Local);
 }
 
 #[test]
@@ -363,7 +363,7 @@ fn testing_a_saved_connection_asks_the_server_even_with_a_saved_model_list() {
     r.manager.save(&local_draft(&server.url)).unwrap();
     r.shared
         .update(|f| {
-            f.connections[0].models = vec![craft_ai_core::ModelInfo::new(
+            f.connections[0].models = vec![snipe_ai_core::ModelInfo::new(
                 ModelId::new("stale-model").unwrap(),
                 "Stale",
             )];
@@ -421,7 +421,7 @@ fn a_damaged_or_newer_file_is_an_error_not_a_crash_and_is_left_alone() {
     );
 }
 
-fn wait_for(runner: &mut TestRunner) -> Option<Result<craft_ai_client::TestReport, AiError>> {
+fn wait_for(runner: &mut TestRunner) -> Option<Result<snipe_ai_client::TestReport, AiError>> {
     let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
     while std::time::Instant::now() < end {
         if let Some(a) = runner.poll() {

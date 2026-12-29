@@ -4,10 +4,10 @@
 
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_client::enlarge::{Enlarger, Picture, SCALE, Samples};
-use craft_ai_client::{FolderDesk, ModelDownloadConfig, ModelDownloader, NativeInstall};
-use craft_ai_features::enlarge_picture;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::enlarge::{Enlarger, Picture, SCALE, Samples};
+use snipe_ai_client::{FolderDesk, ModelDownloadConfig, ModelDownloader, NativeInstall};
+use snipe_ai_features::enlarge_picture;
+use snipe_ai_native::shared::SharedStore;
 
 /// The address serves the exact file, and the engine runs it.
 #[test]

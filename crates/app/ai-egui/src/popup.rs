@@ -5,9 +5,9 @@
 //! choice with `ToolDesk::choose`, which makes it the choice for every app, and acts on a set-up
 //! link by opening the launcher or its own connection panel.
 
-use craft_ai_client::{MissingModel, SetupLink};
-use craft_ai_core::{ConnectionId, ModelId};
-use craft_ai_features::{PortableBuild, SetupOffer, SetupRoute, gigabytes};
+use snipe_ai_client::{MissingModel, SetupLink};
+use snipe_ai_core::{ConnectionId, ModelId};
+use snipe_ai_features::{PortableBuild, SetupOffer, SetupRoute, gigabytes};
 use egui::Ui;
 
 use crate::picker::{PickerAction, provider_list};

@@ -9,7 +9,7 @@
 //! Nothing secret is stored here. A damaged file is an error, never read as "accepted" or as
 //! "nothing accepted".
 
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use serde::{Deserialize, Serialize};
 
 use super::{Candidate, Entry, MAX_ENTRIES, Registry, SourceKind};

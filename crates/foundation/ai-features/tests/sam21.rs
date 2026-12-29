@@ -1,7 +1,7 @@
 //! The SAM 2.1 recipe for Select subject: its checkpoint, the Florence-2-large detector it needs to
 //! understand words, and the disclosure of every part its workflow runs.
 
-use craft_ai_features::{
+use snipe_ai_features::{
     FLORENCE2_LARGE_DIR, Feature, InstalledFile, Inventory, LocalRecipe, Source, State, builtin,
     plan, plans,
 };

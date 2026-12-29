@@ -14,7 +14,7 @@ use adopting_scene::{Scene, TestResult};
 #[test]
 fn well_known() -> TestResult {
     // snippet: well_known
-    use craft_ai_core::capability::well_known;
+    use snipe_ai_core::capability::well_known;
 
     let known: Vec<String> = well_known().iter().map(|c| c.to_string()).collect();
     assert!(known.contains(&"image.inpaint".to_string()));
@@ -34,10 +34,10 @@ fn declare_and_choose() -> TestResult {
         launcher,
     } = Scene::new(false)?;
     // snippet: declare_and_choose
-    use craft_ai_core::{
+    use snipe_ai_core::{
         CapabilityId, CapabilitySpec, ConnectionId, InputRole, ModelId, ModelInfo,
     };
-    use craft_ai_core::{Role, RoleId};
+    use snipe_ai_core::{Role, RoleId};
 
     // `launcher` is a `ToolDesk`, and `shared` is the connections file. See the tests for the scene.
     // 1. The declaration.
@@ -80,8 +80,8 @@ fn id_is_a_contract() -> TestResult {
         launcher,
     } = Scene::new(false)?;
     // snippet: id_is_a_contract
-    use craft_ai_client::{AiClient, RoleStatus};
-    use craft_ai_core::{AppId, CapabilityId, InputRole, Role, RoleId};
+    use snipe_ai_client::{AiClient, RoleStatus};
+    use snipe_ai_core::{AppId, CapabilityId, InputRole, Role, RoleId};
 
     let honest = Role {
         id: RoleId::new("shorten")?,
@@ -108,7 +108,7 @@ fn id_is_a_contract() -> TestResult {
 #[test]
 fn describe_request() -> TestResult {
     // snippet: describe_request
-    use craft_ai_core::{CapabilityId, InputRole, Payload, Request};
+    use snipe_ai_core::{CapabilityId, InputRole, Payload, Request};
 
     let request = Request::new(CapabilityId::parse("image.describe")?).with_input(
         InputRole::Source,
@@ -126,8 +126,8 @@ fn shouter_provider() -> TestResult {
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicU32, Ordering};
 
-    use craft_ai_core::payload::Limits;
-    use craft_ai_core::{
+    use snipe_ai_core::payload::Limits;
+    use snipe_ai_core::{
         AiError, CapabilityId, CapabilitySpec, ErrorKind, Event, InputRole, JobId, JobSnapshot,
         JobState, ModelId, ModelInfo, Output, Payload, Provider, Request,
     };
@@ -242,7 +242,7 @@ fn shouter_provider() -> TestResult {
     }
 
     // Prove it with the checks every provider must pass.
-    use craft_ai_core::conformance::{run_cancel, run_lifecycle, run_rejects, run_unknown_job};
+    use snipe_ai_core::conformance::{run_cancel, run_lifecycle, run_rejects, run_unknown_job};
 
     let provider = Shouter::new()?;
     let model = provider.model.id.clone();
@@ -271,9 +271,9 @@ fn register_adapter() -> TestResult {
     // snippet: register_adapter
     use std::sync::Arc;
 
-    use craft_ai_client::{AiClient, ProviderFactory};
-    use craft_ai_core::mock::{MockProvider, Outcome, Script};
-    use craft_ai_core::{AppId, Provider};
+    use snipe_ai_client::{AiClient, ProviderFactory};
+    use snipe_ai_core::mock::{MockProvider, Outcome, Script};
+    use snipe_ai_core::{AppId, Provider};
 
     let mut factory = ProviderFactory::standard();
     factory.register("acme", |connection, key| {

@@ -6,13 +6,13 @@
 //! instruction that says what it means. Nothing stops the model from changing pixels outside the
 //! mask, so the caller should keep only the masked part of the result (PhotoCraft does).
 //!
-//! The instruction comes from [`craft_ai_media::mask::fill_instruction`]. With no prompt the area
+//! The instruction comes from [`snipe_ai_media::mask::fill_instruction`]. With no prompt the area
 //! under the mask may have been blurred or dimmed out (PhotoCraft does that for a removal) and is
 //! treated as a placeholder. With a prompt it shows the real picture, and only what the prompt
 //! names changes.
-use craft_ai_core::payload::{base64_decode, base64_encode};
-use craft_ai_core::{AiError, ErrorKind, InputRole, Payload, Request};
-use craft_ai_media::mask::{self, Bounds, ReferenceRule};
+use snipe_ai_core::payload::{base64_decode, base64_encode};
+use snipe_ai_core::{AiError, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_media::mask::{self, Bounds, ReferenceRule};
 use serde_json::{Value, json};
 
 /// Image models offered, best default first: (id, label).
@@ -176,7 +176,7 @@ fn size_token(model: &str, asked: Option<&str>, w: u32, h: u32) -> &'static str 
 }
 
 /// Reads the craft mask and returns the one Gemini is shown: an opaque 8-bit grayscale PNG, white where to paint,
-/// black where to keep (see [`craft_ai_media::mask::binary`]).
+/// black where to keep (see [`snipe_ai_media::mask::binary`]).
 pub(crate) fn shown_mask(data: &[u8]) -> Result<(Vec<u8>, u32, u32), AiError> {
     mask::binary(data, BOUNDS)
 }
@@ -225,7 +225,7 @@ pub(crate) fn body(model: &str, request: &Request) -> Result<Value, AiError> {
         shown_mask(mask::inline(request, BOUNDS, InputRole::Mask, "mask")?)?;
     // Every accepted format is measured, so a JPEG or WebP source meets the same limits and
     // mask-size rule as a PNG before anything is sent.
-    let (w, h) = craft_ai_media::image_size(source)
+    let (w, h) = snipe_ai_media::image_size(source)
         .ok_or_else(|| AiError::invalid("the source image's size could not be read"))?;
     BOUNDS.check(w, h)?;
     if (w, h) != (width, height) {
@@ -295,7 +295,7 @@ pub(crate) fn read_answer(v: &Value) -> Result<Answer, AiError> {
         };
         let bytes = base64_decode(data)
             .ok_or_else(|| AiError::new(ErrorKind::Provider, "Gemini image data is invalid"))?;
-        let media = craft_ai_media::decoded_result(&bytes).ok_or_else(|| {
+        let media = snipe_ai_media::decoded_result(&bytes).ok_or_else(|| {
             AiError::new(
                 ErrorKind::Provider,
                 "Gemini returned a picture that is not a readable PNG, JPEG or WebP",

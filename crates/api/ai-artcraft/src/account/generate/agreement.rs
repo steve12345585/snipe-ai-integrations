@@ -1,12 +1,12 @@
 //! The person's agreement to send descriptions, in the app's shared consent file.
 use super::records::unix;
 use crate::account::error::{Error, ErrorKind};
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::{
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::{
     AiError, AppId, CapabilityId, ConnectionId, ConsentTerm, Disclosure, InputRole, Locality,
     PayloadKind,
 };
-use craft_ai_native::ConsentFile;
+use snipe_ai_native::ConsentFile;
 use std::time::SystemTime;
 
 /// What a request does, in the words of the shared consent.
@@ -75,7 +75,7 @@ impl Agreement {
         self.change(|ledger| ledger.revoke(&self.app, &self.connection))
     }
 
-    fn change(&self, change: impl FnOnce(&mut craft_ai_core::ConsentLedger)) -> Result<(), Error> {
+    fn change(&self, change: impl FnOnce(&mut snipe_ai_core::ConsentLedger)) -> Result<(), Error> {
         let stored = |error: AiError| Error::new(ErrorKind::Storage, error.message);
         self.file.change(change).map(drop).map_err(stored)
     }

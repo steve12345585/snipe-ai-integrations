@@ -1,9 +1,9 @@
 //! Gemini's route check: Generative fill only, with the model rule `submit` uses, at the official
 //! address or a local test server. Nothing here builds a provider or reads a key.
 
-use craft_ai_client::{ProviderFactory, RouteQuery, RouteSupport};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{CapabilityId, Connection, ModelId};
+use snipe_ai_client::{ProviderFactory, RouteQuery, RouteSupport};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{CapabilityId, Connection, ModelId};
 use serde_json::json;
 
 /// A saved Gemini connection at `endpoint`.

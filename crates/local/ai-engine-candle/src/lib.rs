@@ -2,7 +2,7 @@
 //! behind the `image.segment` capability, for every app that asks for it.
 //!
 //! An app does not use this crate directly. It puts [`runners`] in an
-//! [`EngineRegistry`](craft_ai_engine::EngineRegistry) and asks the client for a capability; see
+//! [`EngineRegistry`](snipe_ai_engine::EngineRegistry) and asks the client for a capability; see
 //! `craft-ai-engine` for the one-call adoption and `docs/ADD-AN-ENGINE.md` for the contract.
 //!
 //! - **Point prompts**: positive and negative clicks select one object (SAM 2 style prompt

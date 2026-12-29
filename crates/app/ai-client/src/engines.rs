@@ -13,8 +13,8 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use craft_ai_core::{AiError, Connection, ConnectionId, ModelId, Provider};
-use craft_ai_engine::{
+use snipe_ai_core::{AiError, Connection, ConnectionId, ModelId, Provider};
+use snipe_ai_engine::{
     EngineProvider, EngineRegistry, FreeMemory, LoadAdmission, LoadedModelInfo, Unloaded,
 };
 
@@ -270,11 +270,11 @@ pub(crate) fn built_in() -> EngineRegistry {
     #[allow(unused_mut)]
     let mut registry = EngineRegistry::new();
     #[cfg(feature = "candle")]
-    registry.extend(craft_ai_engine_candle::runners());
+    registry.extend(snipe_ai_engine_candle::runners());
     #[cfg(feature = "rten")]
-    registry.extend(craft_ai_engine_rten::runners());
+    registry.extend(snipe_ai_engine_rten::runners());
     #[cfg(feature = "burn")]
-    registry.extend(craft_ai_engine_burn::runners());
+    registry.extend(snipe_ai_engine_burn::runners());
     registry
 }
 

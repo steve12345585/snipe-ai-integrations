@@ -9,10 +9,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
-use craft_ai_engine::testing::check_runner_paced;
-use craft_ai_engine::{ModelRunner, RunContext};
-use craft_ai_engine_rten::{ENCODER_FILE, Sam21Runner};
+use snipe_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_engine::testing::check_runner_paced;
+use snipe_ai_engine::{ModelRunner, RunContext};
+use snipe_ai_engine_rten::{ENCODER_FILE, Sam21Runner};
 use serde_json::json;
 
 /// The encoder path and the sample picture named in the environment, or `None` when they are not
@@ -97,8 +97,8 @@ fn the_real_runner_passes_the_shared_runner_checks() {
 }
 
 /// The 512 square mask in `out`, one byte per pixel.
-fn mask_bytes(out: &[craft_ai_core::Output]) -> Vec<u8> {
-    let Some(Payload::Inline { data, .. }) = craft_ai_core::segment::mask(out) else {
+fn mask_bytes(out: &[snipe_ai_core::Output]) -> Vec<u8> {
+    let Some(Payload::Inline { data, .. }) = snipe_ai_core::segment::mask(out) else {
         panic!("an inline mask is expected");
     };
     let mut reader = png::Decoder::new(std::io::Cursor::new(data))
@@ -137,13 +137,13 @@ fn a_box_round_the_suit_selects_what_a_click_on_it_does() {
         let v = if max { it.max() } else { it.min() };
         v.unwrap() as f32 / side as f32
     };
-    let area = craft_ai_core::segment::Area {
+    let area = snipe_ai_core::segment::Area {
         x0: edge(|p| p.0, false),
         y0: edge(|p| p.1, false),
         x1: edge(|p| p.0 + 1, true),
         y1: edge(|p| p.1 + 1, true),
     };
-    let boxed_request = craft_ai_core::segment::with_area(
+    let boxed_request = snipe_ai_core::segment::with_area(
         Request::new(CapabilityId::parse("image.segment").unwrap()).with_input(
             InputRole::Source,
             Payload::inline("image/png", image.clone()).unwrap(),
@@ -151,7 +151,7 @@ fn a_box_round_the_suit_selects_what_a_click_on_it_does() {
         area,
     );
     let out = model.run(&boxed_request, &RunContext::detached()).unwrap();
-    assert!(craft_ai_core::segment::read_found(&out).unwrap().matched);
+    assert!(snipe_ai_core::segment::read_found(&out).unwrap().matched);
     let boxed = mask_bytes(&out);
     let both = (0..side * side)
         .filter(|i| clicked[*i] > 127 && boxed[*i] > 127)

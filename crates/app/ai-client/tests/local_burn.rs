@@ -5,17 +5,17 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, GroupState, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::{AppId, Role, StoreFile};
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, GroupState, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::{AppId, Role, StoreFile};
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 const SAM3_URL: &str = "http://127.0.0.1:8000";
 
 /// The built-in `select-subject` feature.
 fn feature() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()

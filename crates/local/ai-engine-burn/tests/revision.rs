@@ -9,7 +9,7 @@ fn the_architecture_and_the_saved_weights_share_one_revision() {
     let setup = include_str!("../../ai-burn-setup/src/sam21.rs");
     let line = format!(
         "const REVISION: &str = \"{}\";",
-        craft_ai_engine_burn::ARCHITECTURE_REVISION
+        snipe_ai_engine_burn::ARCHITECTURE_REVISION
     );
     assert!(
         setup.contains(&line),
@@ -23,7 +23,7 @@ fn the_generator_script_states_the_same_revision() {
     let script = include_str!("../../../../tools/burn/generate_sam21.py");
     let line = format!(
         "REVISION = '{}'",
-        craft_ai_engine_burn::ARCHITECTURE_REVISION
+        snipe_ai_engine_burn::ARCHITECTURE_REVISION
     );
     assert!(script.contains(&line));
 }

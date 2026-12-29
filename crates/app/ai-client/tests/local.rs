@@ -2,21 +2,21 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, GroupState, RoleStatus, SetupLink, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, GroupState, RoleStatus, SetupLink, ToolDesk};
+use snipe_ai_core::{
     AppId, Binding, CapabilityId, CapabilitySpec, Connection, ConnectionId, InputRole, Locality,
     ModelId, ModelInfo, Role, StoreFile,
 };
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 const SAM3_URL: &str = "http://127.0.0.1:8000";
 
 /// The built-in feature called `id`.
 fn feature(id: &str) -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == id)
         .unwrap()
@@ -74,7 +74,7 @@ fn enabling_the_local_model_writes_a_local_connection_offering_it_for_the_tool()
     assert_eq!(c.endpoint.as_deref(), Some(SAM3_URL));
     assert!(c.auth.secret_ref().is_none(), "a local model needs no key");
     assert_eq!(c.provider, "comfyui");
-    assert_eq!(c.billing, craft_ai_core::Billing::Free);
+    assert_eq!(c.billing, snipe_ai_core::Billing::Free);
     assert!(c.enabled);
     // The first recipe, SAM 2.1, is the one a plain call registers.
     let model = c.model(&done.model).unwrap();
@@ -221,7 +221,7 @@ fn the_picker_then_lists_sam_2_1_as_ready_not_as_something_to_install() {
     w.desk("launcher")
         .enable_local(&feature("select-subject"), SAM3_URL)
         .unwrap();
-    let options = craft_ai_features::setup_options(&craft_ai_features::builtin());
+    let options = snipe_ai_features::setup_options(&snipe_ai_features::builtin());
     let view = w.client("photocraft").picker(&role(), &options).unwrap();
     // SAM 2.1 is ready; SAM 3 is not installed, so it keeps its way in; the three built-in engines
     // (rten and Burn for SAM 2.1, Candle for SAM 3) are separate options.

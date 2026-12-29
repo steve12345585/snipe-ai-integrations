@@ -1,6 +1,6 @@
 //! Opt-in real headless SAM 3 test. Use the audit runner to isolate the interactive node ID.
 //! The runner forwards to the person's existing server and does not install, repair or start it.
-use craft_ai_comfyui::{Sam3Session, sam3};
+use snipe_ai_comfyui::{Sam3Session, sam3};
 
 /// A mask PNG as (width, height, grey pixels).
 fn decoded(bytes: &[u8]) -> (u32, u32, Vec<u8>) {
@@ -139,7 +139,7 @@ fn installed_candidates_offer_alternatives_for_a_click_and_repeat_identically() 
         3,
         "multimask offers three alternatives"
     );
-    let summary = |c: &craft_ai_comfyui::Sam3Candidates| {
+    let summary = |c: &snipe_ai_comfyui::Sam3Candidates| {
         c.candidates()
             .iter()
             .map(|x| (x.score(), x.mask_bounds()))
@@ -216,7 +216,7 @@ fn installed_box_prompt_follows_its_box_and_refinement_passes_run() {
         ..Default::default()
     };
     let other = session.candidates(&elsewhere);
-    let summary = |c: &craft_ai_comfyui::Sam3Candidates| {
+    let summary = |c: &snipe_ai_comfyui::Sam3Candidates| {
         c.candidates()
             .iter()
             .map(|x| (x.score(), x.mask_bounds()))

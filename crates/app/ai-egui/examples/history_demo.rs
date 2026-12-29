@@ -11,11 +11,11 @@
 use std::collections::VecDeque;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use craft_ai_core::history::{EndRecord, HISTORY_SCHEMA, StartRecord, merge};
-use craft_ai_core::job::Usage;
-use craft_ai_core::{ErrorKind, HistoryLog, HistoryRecord, Locality, Outcome};
-use craft_ai_egui::{HistoryAction, HistoryViewState, history_view};
-use craft_ai_native::HistoryFile;
+use snipe_ai_core::history::{EndRecord, HISTORY_SCHEMA, StartRecord, merge};
+use snipe_ai_core::job::Usage;
+use snipe_ai_core::{ErrorKind, HistoryLog, HistoryRecord, Locality, Outcome};
+use snipe_ai_egui::{HistoryAction, HistoryViewState, history_view};
+use snipe_ai_native::HistoryFile;
 
 const HOUR: u64 = 3_600_000;
 /// UK summer time, for the demo. A real app supplies its own offset.

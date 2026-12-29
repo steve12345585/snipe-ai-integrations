@@ -4,13 +4,13 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     Ability, ChoiceScope, ConnectionManager, ProviderFactory, ToolDesk, Withdraw,
 };
-use craft_ai_core::model::{CapabilitySpec, InputRole};
-use craft_ai_core::{ConnectionDraft, ConnectionId, ErrorKind, ModelId, ModelInfo, Role};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_core::model::{CapabilitySpec, InputRole};
+use snipe_ai_core::{ConnectionDraft, ConnectionId, ErrorKind, ModelId, ModelInfo, Role};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 #[path = "support/route_fixture.rs"]

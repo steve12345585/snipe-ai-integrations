@@ -1,6 +1,6 @@
 //! API-key generation and polling, not subscription entitlement.
 use crate::http::Http;
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, ErrorKind, Event, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output,
     Payload, Provider, Request, SecretString, endpoint::Endpoint, payload::Limits,
 };
@@ -221,7 +221,7 @@ impl Provider for ArtCraftProvider {
             }
             body["image_media_tokens"] = json!(tokens);
             body["image_batch_count"] = json!(1);
-            body["prompt"] = json!(craft_ai_media::mask::fill_instruction_with_references(
+            body["prompt"] = json!(snipe_ai_media::mask::fill_instruction_with_references(
                 prompt,
                 fill.references.len()
             ));

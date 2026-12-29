@@ -1,13 +1,13 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use craft_ai_core::segment::{self, Area, Click};
-use craft_ai_core::{ErrorKind, Payload, Request};
-use craft_ai_engine::RunContext;
-use craft_ai_engine::testing::check_runner;
-use craft_ai_engine_rten::picture::decode_picture;
-use craft_ai_engine_rten::resample::{MASK_SIDE, SIDE};
-use craft_ai_engine_rten::{Backend, Prediction};
+use snipe_ai_core::segment::{self, Area, Click};
+use snipe_ai_core::{ErrorKind, Payload, Request};
+use snipe_ai_engine::RunContext;
+use snipe_ai_engine::testing::check_runner;
+use snipe_ai_engine_rten::picture::decode_picture;
+use snipe_ai_engine_rten::resample::{MASK_SIDE, SIDE};
+use snipe_ai_engine_rten::{Backend, Prediction};
 use png::{BitDepth, ColorType};
 use serde_json::json;
 
@@ -106,12 +106,12 @@ impl Backend for Fake {
 }
 
 /// Runs one request on a loaded stand-in with no cancellation.
-fn run(model: &mut Loaded<Fake>, req: &Request) -> Result<Vec<craft_ai_core::Output>, AiError> {
+fn run(model: &mut Loaded<Fake>, req: &Request) -> Result<Vec<snipe_ai_core::Output>, AiError> {
     model.run(req, &RunContext::detached())
 }
 
 /// The first output decoded as a PNG picture.
-fn mask_of(out: &[craft_ai_core::Output]) -> craft_ai_engine_rten::picture::Rgb {
+fn mask_of(out: &[snipe_ai_core::Output]) -> snipe_ai_engine_rten::picture::Rgb {
     let Payload::Inline { data, .. } = &out[0].payload else {
         panic!("an inline mask is expected");
     };
@@ -186,8 +186,8 @@ fn an_onnx_file_that_is_not_the_supported_export_is_refused_plainly() {
 #[cfg(feature = "prepare")]
 #[test]
 fn a_damaged_saved_copy_is_explained_with_where_it_lives() {
-    let damaged = prepare::explain(craft_ai_core::AiError::unsupported(
-        craft_ai_burn_setup::DAMAGED_COPY,
+    let damaged = prepare::explain(snipe_ai_core::AiError::unsupported(
+        snipe_ai_burn_setup::DAMAGED_COPY,
     ));
     assert_eq!(damaged.kind, ErrorKind::Unsupported);
     assert!(
@@ -201,7 +201,7 @@ fn a_damaged_saved_copy_is_explained_with_where_it_lives() {
         "{}",
         damaged.message
     );
-    let other = craft_ai_core::AiError::unsupported("Another app is preparing this model.");
+    let other = snipe_ai_core::AiError::unsupported("Another app is preparing this model.");
     assert_eq!(prepare::explain(other.clone()).message, other.message);
 }
 

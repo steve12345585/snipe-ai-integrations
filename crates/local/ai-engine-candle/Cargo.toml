@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-engine-candle"
+name = "snipe-ai-engine-candle"
 description = "SAM 3 on the Candle engine for Craft AI: the built-in runner for image.segment, from Meta's checkpoint on this computer. Native only."
 version.workspace = true
 edition.workspace = true
@@ -11,9 +11,9 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-engine = { path = "../ai-engine", package = "craft-ai-engine" }
-craft-ai-features = { path = "../../foundation/ai-features", package = "craft-ai-features" }
+snipe-ai-core.workspace = true
+snipe-ai-engine = { path = "../ai-engine", package = "snipe-ai-engine" }
+snipe-ai-features = { path = "../../foundation/ai-features", package = "snipe-ai-features" }
 serde_json.workspace = true
 thiserror = "2"
 png = "0.18"

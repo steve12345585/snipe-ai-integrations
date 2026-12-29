@@ -20,14 +20,14 @@
 //! - A suite choice never touches an app's own override, and an app choice never touches the suite
 //!   default. The other layer is reported so a host can show it.
 
-use craft_ai_core::model::InputRole;
-use craft_ai_core::model::{CapabilitySpec, ModelInfo};
-use craft_ai_core::role::resolve;
-use craft_ai_core::{
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::model::{CapabilitySpec, ModelInfo};
+use snipe_ai_core::role::resolve;
+use snipe_ai_core::{
     AiError, AppId, Binding, CapabilityId, Connection, ConnectionId, ModelId, Role, RoleId,
     StoreFile,
 };
-use craft_ai_features::{Feature, builtin};
+use snipe_ai_features::{Feature, builtin};
 
 use crate::route_support::RouteSupport;
 use crate::tools::ToolDesk;

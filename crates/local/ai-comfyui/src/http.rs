@@ -1,6 +1,6 @@
 //! Local-only HTTP. Redirects are refused and replies are bounded before parsing.
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_http::json::ReplyError;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_http::json::ReplyError;
 use serde_json::Value;
 use std::io::Read;
 use std::time::Duration;
@@ -8,7 +8,7 @@ use ureq::{Body, http::Response};
 
 /// The largest ordinary reply read (system stats, history, a queued prompt), in bytes.
 const SMALL_REPLY: usize = 1024 * 1024;
-/// The estimated memory an ordinary reply may cost once parsed ([`craft_ai_http::json::parse`]).
+/// The estimated memory an ordinary reply may cost once parsed ([`snipe_ai_http::json::parse`]).
 /// A byte cap alone does not bound memory: a reply of many tiny objects costs about a hundred
 /// times its size once parsed.
 const SMALL_REPLY_PARSED: usize = 16 * 1024 * 1024;
@@ -21,7 +21,7 @@ const NODE_LIST_PARSED: usize = 256 * 1024 * 1024;
 
 /// Parses a reply within `budget`; `not_json` is the message for a reply that is not JSON.
 fn parse(bytes: &[u8], budget: usize, not_json: &str) -> Result<Value, AiError> {
-    craft_ai_http::json::parse(bytes, budget).map_err(|e| match e {
+    snipe_ai_http::json::parse(bytes, budget).map_err(|e| match e {
         ReplyError::TooLarge => AiError::new(ErrorKind::Provider, "ComfyUI reply is too large"),
         ReplyError::NotJson => AiError::new(ErrorKind::Provider, not_json),
     })
@@ -34,8 +34,8 @@ pub(crate) struct Http {
 impl Http {
     pub fn new(base: String, connect_timeout: Duration, request_timeout: Duration) -> Self {
         let config = ureq::Agent::config_builder()
-            .tls_config(craft_ai_http::tls_config())
-            .proxy(craft_ai_http::proxy_for(&base))
+            .tls_config(snipe_ai_http::tls_config())
+            .proxy(snipe_ai_http::proxy_for(&base))
             .http_status_as_error(false)
             .max_redirects(0)
             .max_redirects_will_error(false)

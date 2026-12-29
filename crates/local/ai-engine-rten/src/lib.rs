@@ -4,7 +4,7 @@
 //! capability: it makes a small picture 4 times larger.
 //!
 //! An app does not use this crate directly. It puts [`runners`] in an
-//! [`EngineRegistry`](craft_ai_engine::EngineRegistry), or turns on the `rten` feature of
+//! [`EngineRegistry`](snipe_ai_engine::EngineRegistry), or turns on the `rten` feature of
 //! `craft-ai-client`, and asks the client for a capability. See `docs/ADD-AN-ENGINE.md`.
 //!
 //! - **Clicks**: positive and negative clicks select one object.

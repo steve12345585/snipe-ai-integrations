@@ -3,11 +3,11 @@
 //! jargon and developer words stay in the data, never in a sentence.
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, ToolDesk};
-use craft_ai_core::{AppId, ConnectionId, Role, StoreFile};
-use craft_ai_features::{Feature, Gpu, GpuVendor, Os, SystemProfile};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ToolDesk};
+use snipe_ai_core::{AppId, ConnectionId, Role, StoreFile};
+use snipe_ai_features::{Feature, Gpu, GpuVendor, Os, SystemProfile};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 mod comfyui_steps_rig;
 
@@ -53,7 +53,7 @@ fn jargon_in(text: &str) -> Vec<String> {
 }
 
 fn feature() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()
@@ -128,7 +128,7 @@ fn picker_text(client: &AiClient) -> Vec<String> {
     let view = client
         .picker_with_advice(
             &role(),
-            &craft_ai_features::setup_options(&craft_ai_features::builtin()),
+            &snipe_ai_features::setup_options(&snipe_ai_features::builtin()),
             &advice,
         )
         .unwrap();
@@ -162,7 +162,7 @@ fn the_picker_and_the_reason_a_tool_cannot_run_are_plain_whatever_is_chosen() {
         for app in ["photocraft", "lightcraft"] {
             let client = w.client(app);
             texts.extend(picker_text(&client));
-            if let craft_ai_client::RoleStatus::Unavailable { reason } = client.status(&role()) {
+            if let snipe_ai_client::RoleStatus::Unavailable { reason } = client.status(&role()) {
                 texts.push(reason);
             }
         }
@@ -242,7 +242,7 @@ fn the_errors_an_app_may_show_are_plain() {
         .update(|store| {
             for c in &mut store.connections {
                 if c.provider == "comfyui" {
-                    c.locality = craft_ai_core::Locality::Remote;
+                    c.locality = snipe_ai_core::Locality::Remote;
                     c.endpoint = Some("https://example.com".to_owned());
                 }
             }
@@ -275,7 +275,7 @@ fn the_plain_text_check_itself_catches_jargon() {
 
 #[test]
 fn what_a_workflow_with_add_on_steps_says_is_plain() {
-    use craft_ai_core::ConsentLedger;
+    use snipe_ai_core::ConsentLedger;
     let w = comfyui_steps_rig::World::new();
     w.write(&["HttpPost"]);
     let plan = w

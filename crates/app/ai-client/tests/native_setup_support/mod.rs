@@ -1,7 +1,7 @@
 //! Tiny local-model fixtures. No real host or model weights are used.
-use craft_ai_client::FolderDesk;
-use craft_ai_features::{Feature, LocalRecipe, NativeRoute, Source, builtin};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::FolderDesk;
+use snipe_ai_features::{Feature, LocalRecipe, NativeRoute, Source, builtin};
+use snipe_ai_native::shared::SharedStore;
 use std::path::PathBuf;
 
 /// The built-in `select-subject` feature with Candle's three files given small sizes, known hashes and a loopback source the default downloader refuses.

@@ -4,8 +4,8 @@
 
 use std::time::Duration;
 
-use craft_ai_core::{ConnectionId, ModelId};
-use craft_ai_engine::{FreeMemory, Unloaded};
+use snipe_ai_core::{ConnectionId, ModelId};
+use snipe_ai_engine::{FreeMemory, Unloaded};
 
 use crate::client::AiClient;
 use crate::engines::LoadedEngineModel;

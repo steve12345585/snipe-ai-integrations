@@ -8,7 +8,7 @@ use std::path::Path;
 use burn_store::{
     ApplyResult, BurnpackStore, ModuleSnapshot, PyTorchToBurnAdapter, SafetensorsStore,
 };
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 
 use super::net::InSPyReNet;
 

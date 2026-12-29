@@ -1,5 +1,5 @@
 //! The sentences of [`account_pictures`](crate::account_pictures()), for an app with a UI of its own.
-use craft_ai_artcraft::account::generate::{
+use snipe_ai_artcraft::account::generate::{
     Candidate, Failure, Job, JobState, Privacy, SaveProblem, Shape, Size,
 };
 

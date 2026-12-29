@@ -15,7 +15,7 @@
 
 use std::path::PathBuf;
 
-use craft_ai_core::{AiError, ErrorKind, SecretRef, SecretString};
+use snipe_ai_core::{AiError, ErrorKind, SecretRef, SecretString};
 
 use super::{EncryptedFileStore, EnvStore, KdfParams, KeychainStore, LayeredStore, SecretStore};
 

@@ -7,7 +7,7 @@
 
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use craft_ai_core::{AiError, ConnectionDraft, ConnectionId};
+use snipe_ai_core::{AiError, ConnectionDraft, ConnectionId};
 
 use crate::manage::{ConnectionManager, TestReport};
 

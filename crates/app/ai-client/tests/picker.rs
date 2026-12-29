@@ -2,20 +2,20 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, GroupState, PickerView, SetupLink};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, GroupState, PickerView, SetupLink};
+use snipe_ai_core::{
     AppId, Binding, CapabilityId, CapabilitySpec, Connection, ConnectionId, InputRole, Locality,
     ModelId, ModelInfo, Role, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_features::{Route, SetupOption};
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_features::{Route, SetupOption};
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 const KEY: &str = "sekrit-value-1234";
 
 fn builtin_role(id: &str) -> Role {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == id)
         .unwrap()
@@ -116,7 +116,7 @@ impl World {
     }
 
     fn picker(&self, role: &Role) -> PickerView {
-        let options = craft_ai_features::setup_options(&craft_ai_features::builtin());
+        let options = snipe_ai_features::setup_options(&snipe_ai_features::builtin());
         self.client("photocraft").picker(role, &options).unwrap()
     }
 }
@@ -423,7 +423,7 @@ fn the_model_in_use_is_marked_and_a_choice_that_stopped_working_says_why() {
     let view = w.picker(&role);
     let current = view.current.clone().unwrap();
     assert_eq!((current.label.as_str(), current.problem), ("SAM 3", None));
-    let selected = |view: &craft_ai_client::PickerView, title: &str| {
+    let selected = |view: &snipe_ai_client::PickerView, title: &str| {
         view.groups
             .iter()
             .find(|g| g.title == title)

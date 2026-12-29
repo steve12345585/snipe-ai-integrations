@@ -3,7 +3,7 @@
 
 use std::path::PathBuf;
 
-use craft_ai_features::{Licence, ModelFile, Source};
+use snipe_ai_features::{Licence, ModelFile, Source};
 
 use super::format::Format;
 use super::hosts::SourceKind;

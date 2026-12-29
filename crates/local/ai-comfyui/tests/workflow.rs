@@ -1,7 +1,7 @@
-use craft_ai_comfyui::{Binding, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::{Payload, Request};
+use snipe_ai_comfyui::{Binding, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::{Payload, Request};
 use serde_json::{Value, json};
 
 fn request(capability: &str) -> Request {

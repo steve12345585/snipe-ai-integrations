@@ -1,8 +1,8 @@
 //! Substitution rules for declarative specs: what a template may name, and that the structure of
 //! a request can never come from the user's text.
 
-use craft_ai_core::spec::MAX_TEMPLATE_BYTES;
-use craft_ai_core::spec::template::{Slot, Values, render_text, render_value, slots, value_slots};
+use snipe_ai_core::spec::MAX_TEMPLATE_BYTES;
+use snipe_ai_core::spec::template::{Slot, Values, render_text, render_value, slots, value_slots};
 use serde_json::json;
 
 fn values() -> Values<'static> {

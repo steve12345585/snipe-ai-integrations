@@ -1,7 +1,7 @@
 //! SAM 2.1 subject selection: Florence-2 detects boxes, SAM 2.1 segments them.
 use crate::http::Http;
-use craft_ai_core::endpoint::Endpoint;
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::endpoint::Endpoint;
+use snipe_ai_core::{AiError, ErrorKind};
 use serde_json::{Value, json};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};

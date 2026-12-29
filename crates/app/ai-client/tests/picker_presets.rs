@@ -4,18 +4,18 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, GroupState, PickerView};
-use craft_ai_core::picks::CatalogEntry;
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, GroupState, PickerView};
+use snipe_ai_core::picks::CatalogEntry;
+use snipe_ai_core::{
     AppId, CapabilityId, CapabilitySpec, Catalog, Connection, InputRole, ModelId, ModelInfo, Pick,
     Pricing, Role, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 fn fill() -> Role {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "generative-fill")
         .unwrap()
@@ -81,7 +81,7 @@ fn view(connections: Vec<Connection>, catalog: Catalog) -> PickerView {
             ..StoreFile::default()
         })
         .unwrap();
-    let options = craft_ai_features::setup_options(&craft_ai_features::builtin());
+    let options = snipe_ai_features::setup_options(&snipe_ai_features::builtin());
     AiClient::new(AppId::new("photocraft").unwrap(), shared, secrets)
         .with_catalog(catalog)
         .picker(&fill(), &options)

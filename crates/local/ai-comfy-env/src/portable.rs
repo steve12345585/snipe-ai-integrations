@@ -1,6 +1,6 @@
 //! The official portable ComfyUI: fetch it, check it, unpack it safely, and how to start it quietly.
 //!
-//! The pinned release (name, size, SHA-256) comes from `craft_ai_features::portable_for`. The
+//! The pinned release (name, size, SHA-256) comes from `snipe_ai_features::portable_for`. The
 //! archive is downloaded with the usual checked, resumable [`Downloader`]; a download that does not
 //! match is never unpacked. Unpacking treats the archive as hostile: nothing may land outside the
 //! folder (no absolute paths, `..`, drive letters or links), names Windows treats specially are
@@ -16,8 +16,8 @@ use std::io::Write;
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_features::{Licence, ModelFile, PortableBuild, Source, is_official_build};
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_features::{Licence, ModelFile, PortableBuild, Source, is_official_build};
 use sevenz_rust2::{ArchiveReader, Password};
 
 use crate::detect::ComfyInstall;

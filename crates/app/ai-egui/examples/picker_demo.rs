@@ -12,14 +12,14 @@
 use std::collections::VecDeque;
 use std::sync::Arc;
 
-use craft_ai_client::{AiClient, PickerView, SetupLink, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, PickerView, SetupLink, ToolDesk};
+use snipe_ai_core::{
     AppId, Binding, CapabilityId, CapabilitySpec, Connection, ConnectionId, InputRole, ModelId,
     ModelInfo, Role, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_egui::{PickerAction, PopupAction, missing_model_popup, model_picker};
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_egui::{PickerAction, PopupAction, missing_model_popup, model_picker};
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 const TOOLS: [&str; 2] = ["select-subject", "generative-fill"];
@@ -114,7 +114,7 @@ fn build(sam3_installed: bool) -> Sample {
     let dir = tempfile::tempdir().expect("a temporary folder");
     let shared = SharedStore::new(dir.path().join("connections.json"));
     let choose = |role: &str, conn: &str, model: &str| Binding {
-        role: craft_ai_core::RoleId::new(role).expect("a literal role id"),
+        role: snipe_ai_core::RoleId::new(role).expect("a literal role id"),
         connection: ConnectionId::new(conn).expect("a literal id"),
         model: ModelId::new(model).expect("a literal id"),
     };
@@ -159,7 +159,7 @@ struct Demo {
 
 impl Demo {
     fn role(&self) -> Role {
-        craft_ai_features::builtin()
+        snipe_ai_features::builtin()
             .into_iter()
             .find(|f| f.id == TOOLS[self.tool])
             .and_then(|f| f.role())
@@ -176,7 +176,7 @@ impl Demo {
 
     /// Recomputes the picker for the current tool and keeps the previous view if the client errors.
     fn refresh(&mut self) {
-        let options = craft_ai_features::setup_options(&craft_ai_features::builtin());
+        let options = snipe_ai_features::setup_options(&snipe_ai_features::builtin());
         if let Ok(view) = self.client("demo").picker(&self.role(), &options) {
             self.view = view;
         }
@@ -246,7 +246,7 @@ impl Demo {
     /// something to show, put the popup content in a window.
     fn popup_ui(&mut self, ui: &mut egui::Ui) {
         let desk = ToolDesk::new(self.client("photocraft"), self.sample.shared.clone(), None);
-        let missing = desk.missing_model(&self.role(), &craft_ai_features::builtin());
+        let missing = desk.missing_model(&self.role(), &snipe_ai_features::builtin());
         let Ok(Some(popup)) = missing else {
             ui.label(format!(
                 "{} is ready, so the app shows no popup.",
@@ -345,7 +345,7 @@ fn main() -> eframe::Result {
                 as_popup: false,
                 dismissed: false,
                 view: PickerView {
-                    tool: craft_ai_core::RoleId::new("select-subject").expect("a literal role id"),
+                    tool: snipe_ai_core::RoleId::new("select-subject").expect("a literal role id"),
                     title: String::new(),
                     current: None,
                     presets: Vec::new(),

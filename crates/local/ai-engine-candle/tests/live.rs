@@ -7,12 +7,12 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use craft_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
 use std::time::Duration;
 
-use craft_ai_engine::testing::check_runner_paced;
-use craft_ai_engine::{ModelRunner, RunContext};
-use craft_ai_engine_candle::Sam3Runner;
+use snipe_ai_engine::testing::check_runner_paced;
+use snipe_ai_engine::{ModelRunner, RunContext};
+use snipe_ai_engine_candle::Sam3Runner;
 
 /// A small picture with a bright disc on a dark ground.
 fn picture() -> Vec<u8> {

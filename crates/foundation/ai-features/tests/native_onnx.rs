@@ -1,7 +1,7 @@
 //! A built-in engine that reads ONNX files (rten) is described by the catalogue the same way one
 //! that reads safetensors files is: the first weights file is the one the connection records.
 
-use craft_ai_features::{Licence, ModelFile, NativeRoute, Source};
+use snipe_ai_features::{Licence, ModelFile, NativeRoute, Source};
 
 /// A one-byte catalogue file called `name` from a made-up source.
 fn file(name: &str) -> ModelFile {
@@ -62,7 +62,7 @@ fn files_that_are_not_weights_give_none() {
 /// long dash. It is not in the launcher's list, whose checks do not see it.
 #[test]
 fn the_enlarging_model_is_one_pinned_file() {
-    let route = craft_ai_features::enlarge_picture();
+    let route = snipe_ai_features::enlarge_picture();
     assert_eq!((route.provider.as_str(), route.models.len()), ("rten", 1));
     let m = route.weights().unwrap();
     assert!(matches!(&m.source, Source::HuggingFace { revision: Some(r), .. } if r.len() == 40));
@@ -77,7 +77,7 @@ fn the_enlarging_model_is_one_pinned_file() {
 /// SHA-256, with no licence gate.
 #[test]
 fn the_sam21_recipe_offers_the_publishers_onnx_files_to_the_rten_engine() {
-    let feature = craft_ai_features::builtin()
+    let feature = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();

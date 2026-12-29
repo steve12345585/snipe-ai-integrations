@@ -1,8 +1,8 @@
 //! A build must not lose what a newer build saved: fields it has no type for survive a rewrite at
 //! every depth of the shared file, while anything the writer changed or removed stays that way.
 
-use craft_ai_core::{ModelInfo, StoreFile};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_core::{ModelInfo, StoreFile};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::{Value, json};
 
 /// A store as a newer build would save it, with a `from_newer` field at every depth.

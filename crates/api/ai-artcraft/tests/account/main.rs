@@ -13,13 +13,13 @@ mod switched;
 
 use crate::fake::{CHECK, CREDITS, SESSION, TestClock, Website, file, json, png, signed_in};
 use crate::server::{Recorded, Reply, Server};
-use craft_ai_artcraft::account::generate::{
+use snipe_ai_artcraft::account::generate::{
     Actor, Advanced, Approval, Folders, Generator, Job, JobId, JobState, ModelId, NotSent, Quote,
     Records, Settings, Shape, Size, Submitted,
 };
-use craft_ai_artcraft::account::{Account, AccountConfig, ArtCraftAccount, CancelToken, Error};
-use craft_ai_core::{AppId, ConsentTerm};
-use craft_ai_native::ConsentFile;
+use snipe_ai_artcraft::account::{Account, AccountConfig, ArtCraftAccount, CancelToken, Error};
+use snipe_ai_core::{AppId, ConsentTerm};
+use snipe_ai_native::ConsentFile;
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};

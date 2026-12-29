@@ -1,6 +1,6 @@
 //! What this module needs of a sign-in: the header for one request.
 use crate::account::error::{Error, ErrorKind};
-use craft_ai_core::SecretString;
+use snipe_ai_core::SecretString;
 use std::sync::Arc;
 
 /// Longer than any session or access token.
@@ -10,8 +10,8 @@ const MAX_SECRET: usize = 16 * 1024;
 /// out, and saves nothing of a sign-in.
 ///
 /// ```
-/// use craft_ai_artcraft::account::{AccountSession, Error, SessionHeader};
-/// use craft_ai_core::SecretString;
+/// use snipe_ai_artcraft::account::{AccountSession, Error, SessionHeader};
+/// use snipe_ai_core::SecretString;
 ///
 /// struct Website(SecretString);
 ///

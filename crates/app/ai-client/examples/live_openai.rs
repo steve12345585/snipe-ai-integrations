@@ -33,14 +33,14 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, RunRecord, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, RunRecord, ToolDesk};
+use snipe_ai_core::{
     Auth, CapabilityId, ConsentLedger, Event, InputRole, JobState, Payload, Request, Role, RoleId,
     SecretString,
 };
-use craft_ai_native::HistoryFile;
-use craft_ai_native::secrets::{KeychainStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::HistoryFile;
+use snipe_ai_native::secrets::{KeychainStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 
 /// Prints, after making sure the key is not in the text.
 struct Say {
@@ -157,7 +157,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let history_file = HistoryFile::new(dir.path().join("jobs.jsonl"));
     let client = AiClient::new(
-        craft_ai_core::AppId::new("smoke")?,
+        snipe_ai_core::AppId::new("smoke")?,
         shared.clone(),
         Arc::new(KeychainStore::new()),
     )
@@ -167,7 +167,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     desk.choose(&role, &connection.id, &model.id)?;
 
     let client = AiClient::new(
-        craft_ai_core::AppId::new("smoke")?,
+        snipe_ai_core::AppId::new("smoke")?,
         shared.clone(),
         Arc::new(KeychainStore::new()),
     )

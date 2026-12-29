@@ -1,6 +1,6 @@
 //! Naming the steps of an imported workflow that are not known to keep data on this computer.
 //! Pure checks on graphs; no server is involved.
-use craft_ai_comfyui::local_steps::{KNOWN_LOCAL_STEPS, unknown_steps};
+use snipe_ai_comfyui::local_steps::{KNOWN_LOCAL_STEPS, unknown_steps};
 use serde_json::json;
 
 #[test]

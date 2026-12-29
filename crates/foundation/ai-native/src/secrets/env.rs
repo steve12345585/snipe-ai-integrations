@@ -8,7 +8,7 @@
 //! The launcher never starts an app with secrets in its environment. This store exists
 //! for runs where no launcher or keychain is present.
 
-use craft_ai_core::{AiError, SecretRef, SecretString};
+use snipe_ai_core::{AiError, SecretRef, SecretString};
 
 use super::{SecretStore, read_only};
 
@@ -87,7 +87,7 @@ impl SecretStore for EnvStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use craft_ai_core::ErrorKind;
+    use snipe_ai_core::ErrorKind;
 
     fn key(s: &str) -> SecretRef {
         SecretRef::new(s).unwrap()

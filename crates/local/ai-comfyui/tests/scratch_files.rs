@@ -3,7 +3,7 @@
 //! sink has its own cache key so a repeat of the same request still produces an output.
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
-use craft_ai_comfyui::Sam21Session;
+use snipe_ai_comfyui::Sam21Session;
 use serde_json::{Value, json};
 use support::{Reply, Server};
 

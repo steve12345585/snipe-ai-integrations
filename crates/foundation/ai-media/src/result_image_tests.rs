@@ -71,7 +71,7 @@ fn a_scan_is_read_past_stuffed_bytes_and_restart_markers() {
 /// plausible count still decodes.
 #[test]
 fn a_jpeg_made_of_tiny_xmp_fragments_is_refused_before_decoding() {
-    use craft_ai_core::jpeg::{EXTENDED_XMP_PREFIX, MAX_XMP_FRAGMENTS};
+    use snipe_ai_core::jpeg::{EXTENDED_XMP_PREFIX, MAX_XMP_FRAGMENTS};
     let picture = image::RgbImage::from_pixel(16, 16, image::Rgb([200, 40, 40]));
     let mut plain = std::io::Cursor::new(Vec::new());
     picture

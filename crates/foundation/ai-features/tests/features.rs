@@ -1,5 +1,5 @@
-use craft_ai_core::PRESETS;
-use craft_ai_features::*;
+use snipe_ai_core::PRESETS;
+use snipe_ai_features::*;
 use std::collections::HashSet;
 
 /// The built-in feature with id `id`.

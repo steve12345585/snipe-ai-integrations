@@ -5,8 +5,8 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::{AiError, ErrorKind, Payload, PayloadHandle};
-use craft_ai_media::{MediaStore, MediaStoreConfig};
+use snipe_ai_core::{AiError, ErrorKind, Payload, PayloadHandle};
+use snipe_ai_media::{MediaStore, MediaStoreConfig};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};

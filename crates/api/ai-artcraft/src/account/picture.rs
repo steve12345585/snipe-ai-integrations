@@ -6,8 +6,8 @@ use crate::account::{
     http::too_large,
     service::Core,
 };
-use craft_ai_core::SecretString;
-use craft_ai_media::{image_size, sniff::media_type};
+use snipe_ai_core::SecretString;
+use snipe_ai_media::{image_size, sniff::media_type};
 
 /// The only remote host a picture is downloaded from.
 const PICTURE_HOST: &str = "https://cdn-2.fakeyou.com/";

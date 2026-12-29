@@ -1,12 +1,12 @@
 //! The missing-model popup driven like a person would: real layout, real clicks, no window.
 
-use craft_ai_client::{GroupState, MissingModel, PickerGroup, PickerModel, PickerView, SetupLink};
-use craft_ai_core::{ConnectionId, Locality, ModelId, RoleId};
-use craft_ai_egui::{
+use snipe_ai_client::{GroupState, MissingModel, PickerGroup, PickerModel, PickerView, SetupLink};
+use snipe_ai_core::{ConnectionId, Locality, ModelId, RoleId};
+use snipe_ai_egui::{
     ADD_KEY, HEADING_SUFFIX, NOT_NOW, PopupAction, PopupInstallState, SET_UP,
     missing_model_popup_with_install,
 };
-use craft_ai_features::{
+use snipe_ai_features::{
     Gpu, GpuVendor, Inventory, Os, SetupOffer, SetupRoute, SystemProfile, setup_offer,
 };
 use egui_kittest::Harness;
@@ -145,7 +145,7 @@ fn not_now_leaves_the_tool_off() {
 }
 
 fn install_offer() -> SetupOffer {
-    let feature = craft_ai_features::builtin()
+    let feature = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();
@@ -209,7 +209,7 @@ fn no_offer_means_no_install_button() {
 
 #[test]
 fn other_computers_get_plain_steps_instead_of_a_dead_install_button() {
-    let feature = craft_ai_features::builtin()
+    let feature = snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap();

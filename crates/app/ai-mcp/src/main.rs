@@ -1,4 +1,4 @@
-//! Entry point for the Craft AI MCP bridge; the command line itself is [`craft_ai_mcp::cli`].
+//! Entry point for the Craft AI MCP bridge; the command line itself is [`snipe_ai_mcp::cli`].
 
 #![deny(
     clippy::unwrap_used,
@@ -12,5 +12,5 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    craft_ai_mcp::cli::main(std::env::args().skip(1).collect())
+    snipe_ai_mcp::cli::main(std::env::args().skip(1).collect())
 }

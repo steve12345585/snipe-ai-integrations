@@ -5,7 +5,7 @@
 //! tool whose hosted routes name it, and a local model unlocks the tool whose recipe it is.
 
 use crate::feature::Feature;
-use craft_ai_core::PRESETS;
+use snipe_ai_core::PRESETS;
 use serde::{Deserialize, Serialize};
 
 /// How a thing is set up.
@@ -23,7 +23,7 @@ pub enum Route {
         /// of the same runtime is not mistaken for this one.
         model: String,
     },
-    /// Connect a hosted service. `preset` is a key of `craft_ai_core::PRESETS`.
+    /// Connect a hosted service. `preset` is a key of `snipe_ai_core::PRESETS`.
     Service { preset: String },
 }
 

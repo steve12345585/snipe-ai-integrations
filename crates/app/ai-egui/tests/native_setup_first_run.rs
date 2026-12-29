@@ -2,12 +2,12 @@
 //! the suggested folder when none is chosen. Real layout and clicks; tiny files, no network.
 #[path = "../../ai-client/tests/native_setup_support/mod.rs"]
 mod fixtures;
-use craft_ai_client::{AiClient, FolderDesk, ProviderFactory, SetupSession, SetupTask};
-use craft_ai_core::{AiError, AppId, model_folders::FolderOrigin};
-use craft_ai_egui::{
+use snipe_ai_client::{AiClient, FolderDesk, ProviderFactory, SetupSession, SetupTask};
+use snipe_ai_core::{AiError, AppId, model_folders::FolderOrigin};
+use snipe_ai_egui::{
     ACCEPT_LICENCES, DOWNLOAD_MODEL, NativeSetupAction, USE_SUGGESTED_FOLDER, native_model_setup,
 };
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use egui_kittest::{
     Harness,
     kittest::{NodeT, Queryable},
@@ -104,7 +104,7 @@ fn with_no_folder_the_suggested_one_is_offered() {
             .accesskit_node()
             .is_disabled()
     );
-    if craft_ai_native::paths::suggested_models_dir().is_none() {
+    if snipe_ai_native::paths::suggested_models_dir().is_none() {
         assert!(h.query_by_label(USE_SUGGESTED_FOLDER).is_none());
         return;
     }
@@ -127,7 +127,7 @@ fn with_a_folder_chosen_the_suggestion_is_not_offered() {
 /// The suggested folder is named before the person is asked to take it.
 #[test]
 fn the_suggested_folder_is_shown_before_it_can_be_taken() {
-    let Some(suggested) = craft_ai_native::paths::suggested_models_dir() else {
+    let Some(suggested) = snipe_ai_native::paths::suggested_models_dir() else {
         return;
     };
     let h = harness(false, false);
@@ -191,7 +191,7 @@ fn a_busy_session_cannot_take_the_suggested_folder() {
         },
     );
     h.run();
-    if craft_ai_native::paths::suggested_models_dir().is_none() {
+    if snipe_ai_native::paths::suggested_models_dir().is_none() {
         assert!(h.query_by_label(USE_SUGGESTED_FOLDER).is_none());
     } else {
         assert!(

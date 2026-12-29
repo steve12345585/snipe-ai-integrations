@@ -1,8 +1,8 @@
 //! A newly approved model folder can disappear or become occupied before a worker starts.
 mod native_setup_support;
-use craft_ai_client::{AiClient, NativeInstall, ProviderFactory};
-use craft_ai_core::{AiError, AppId, ErrorKind};
-use craft_ai_native::{secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, NativeInstall, ProviderFactory};
+use snipe_ai_core::{AiError, AppId, ErrorKind};
+use snipe_ai_native::{secrets::MemoryStore, shared::SharedStore};
 use native_setup_support::{feature, world};
 use std::{
     path::Path,
@@ -30,7 +30,7 @@ fn missing_parent_is_reported_as_missing_not_already_existing() {
         .unwrap();
     let parent = plan.destination().unwrap().parent().unwrap();
     std::fs::remove_dir_all(parent).unwrap();
-    let downloader = craft_ai_comfy_env::Downloader::new(Default::default());
+    let downloader = snipe_ai_comfy_env::Downloader::new(Default::default());
     let cancel = AtomicBool::new(false);
     let error = plan
         .download_fresh(NativeInstall {
@@ -58,7 +58,7 @@ fn occupied_destination_is_reported_as_existing_without_touching_it() {
     std::fs::create_dir(destination).unwrap();
     let other = destination.join("personal.txt");
     std::fs::write(&other, b"untouched").unwrap();
-    let downloader = craft_ai_comfy_env::Downloader::new(Default::default());
+    let downloader = snipe_ai_comfy_env::Downloader::new(Default::default());
     let cancel = AtomicBool::new(false);
     let error = plan
         .download_fresh(NativeInstall {

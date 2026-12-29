@@ -1,10 +1,10 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use craft_ai_core::segment::{self, Area, MAX_POINTS};
-use craft_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
-use craft_ai_engine::RunContext;
-use craft_ai_engine::testing::check_runner;
+use snipe_ai_core::segment::{self, Area, MAX_POINTS};
+use snipe_ai_core::{CapabilityId, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_engine::RunContext;
+use snipe_ai_engine::testing::check_runner;
 use png::{BitDepth, ColorType};
 use serde_json::json;
 
@@ -110,12 +110,12 @@ impl Backend for Fake {
 }
 
 /// Runs one request on a loaded stand-in with no cancellation.
-fn run(model: &mut Loaded<Fake>, req: &Request) -> Result<Vec<craft_ai_core::Output>, AiError> {
+fn run(model: &mut Loaded<Fake>, req: &Request) -> Result<Vec<snipe_ai_core::Output>, AiError> {
     model.run(req, &RunContext::detached())
 }
 
 /// The answer's first output decoded as a PNG picture.
-fn mask_of(out: &[craft_ai_core::Output]) -> crate::picture::Rgb {
+fn mask_of(out: &[snipe_ai_core::Output]) -> crate::picture::Rgb {
     let Payload::Inline { data, media_type } = &out[0].payload else {
         panic!("an inline mask is expected");
     };

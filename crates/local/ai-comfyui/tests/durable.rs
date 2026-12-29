@@ -1,11 +1,11 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
-use craft_ai_core::capability::CapabilityId;
-use craft_ai_core::model::InputRole;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{JobState, ModelId, Provider, Request};
+use snipe_ai_comfyui::{Binding, ComfyConfig, ComfyProvider, Workflow};
+use snipe_ai_core::capability::CapabilityId;
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{JobState, ModelId, Provider, Request};
 use serde_json::json;
 use support::{Reply, Server, http_bytes};
 
@@ -50,7 +50,7 @@ fn server(output: &'static [u8]) -> Server {
     })
 }
 
-fn run(config: ComfyConfig) -> craft_ai_core::job::JobSnapshot {
+fn run(config: ComfyConfig) -> snipe_ai_core::job::JobSnapshot {
     let provider = ComfyProvider::new(config.with_workflow(workflow())).unwrap();
     let request = Request::new(CapabilityId::parse("video.generate").unwrap())
         .with_input(InputRole::Prompt, Payload::text("a lighthouse"));

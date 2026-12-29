@@ -1,6 +1,6 @@
 //! A compatible model must not require inputs the app's tool cannot supply.
-use craft_ai_core::role::{eligible, fits};
-use craft_ai_core::{
+use snipe_ai_core::role::{eligible, fits};
+use snipe_ai_core::{
     Binding, CapabilityId, CapabilitySpec, Connection, ConnectionDraft, InputRole, ModelId,
     ModelInfo, Role, RoleId,
 };
@@ -48,7 +48,7 @@ fn picker_does_not_offer_a_model_needing_an_input_the_tool_cannot_supply() {
 /// Binding refuses a model requiring an input the tool cannot supply.
 fn binding_refuses_a_model_requiring_an_input_the_tool_cannot_supply() {
     let (role, connection, binding) = setup();
-    let error = craft_ai_core::role::resolve(&role, &[&[binding]], &[connection]).unwrap_err();
+    let error = snipe_ai_core::role::resolve(&role, &[&[binding]], &[connection]).unwrap_err();
     assert_eq!(
         error.to_string(),
         "model needs-mask requires a 'mask' input that this tool does not provide"
@@ -62,7 +62,7 @@ fn supplied_requirements_and_optional_inputs_remain_compatible() {
     role.inputs.push(InputRole::Mask);
     assert!(fits(&role, &connection.models[0]).is_some());
     assert!(
-        craft_ai_core::role::resolve(
+        snipe_ai_core::role::resolve(
             &role,
             &[std::slice::from_ref(&binding)],
             std::slice::from_ref(&connection)
@@ -72,5 +72,5 @@ fn supplied_requirements_and_optional_inputs_remain_compatible() {
     role.inputs = vec![InputRole::Source];
     connection.models[0].capabilities[0].requires = vec![InputRole::Source];
     assert!(fits(&role, &connection.models[0]).is_some());
-    assert!(craft_ai_core::role::resolve(&role, &[&[binding]], &[connection]).is_ok());
+    assert!(snipe_ai_core::role::resolve(&role, &[&[binding]], &[connection]).is_ok());
 }

@@ -8,12 +8,12 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use craft_ai_core::history::{HISTORY_SCHEMA, clip_prompt};
-use craft_ai_core::{
+use snipe_ai_core::history::{HISTORY_SCHEMA, clip_prompt};
+use snipe_ai_core::{
     AiError, CostEstimate, EndRecord, ErrorKind, HistoryRecord, InputRole, JobId, JobState,
     Outcome, Payload, StartRecord, Usage,
 };
-use craft_ai_native::HistoryFile;
+use snipe_ai_native::HistoryFile;
 
 use crate::client::Plan;
 

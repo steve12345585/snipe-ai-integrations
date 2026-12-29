@@ -8,15 +8,15 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::time::Duration;
 
-use craft_ai_core::conformance::{
+use snipe_ai_core::conformance::{
     run_cancel_paced, run_lifecycle_paced, run_rejects, run_unknown_job,
 };
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, CapabilityId, CapabilitySpec, ErrorKind, InputRole, JobState, ModelId, ModelInfo,
     Output, Payload, Provider, Request,
 };
 
-use craft_ai_features::GpuVendor;
+use snipe_ai_features::GpuVendor;
 
 use crate::provider::EngineProvider;
 use crate::runner::{LoadedModel, ModelRunner, RunContext};
@@ -210,7 +210,7 @@ pub fn check_runner_paced(
     if !done
         .events
         .iter()
-        .any(|e| matches!(e, craft_ai_core::Event::Output(_)))
+        .any(|e| matches!(e, snipe_ai_core::Event::Output(_)))
     {
         return Err("a succeeded job produced no output".into());
     }

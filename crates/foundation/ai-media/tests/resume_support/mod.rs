@@ -2,8 +2,8 @@
 //! store that saves from it.
 
 use crate::support::{Recorded, Reply, Server, http_bytes};
-use craft_ai_core::{AiError, Payload, PayloadHandle};
-use craft_ai_media::{MediaStore, MediaStoreConfig};
+use snipe_ai_core::{AiError, Payload, PayloadHandle};
+use snipe_ai_media::{MediaStore, MediaStoreConfig};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};

@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, Connection, ErrorKind, JobId, JobSnapshot, Limits, ModelId, ModelInfo, Output,
     Provider, Request,
 };
@@ -379,7 +379,7 @@ impl Provider for EngineProvider {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use craft_ai_core::JobState;
+    use snipe_ai_core::JobState;
 
     use super::*;
     use crate::testing::FakeRunner;

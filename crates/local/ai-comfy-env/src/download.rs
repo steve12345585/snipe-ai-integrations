@@ -19,8 +19,8 @@
 //! that is canceled or stalled is in `watch`; this file holds the resumable `.part` handling and the
 //! size and checksum checks.
 
-use craft_ai_core::{AiError, ErrorKind, SecretString};
-use craft_ai_features::ModelFile;
+use snipe_ai_core::{AiError, ErrorKind, SecretString};
+use snipe_ai_features::ModelFile;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -184,8 +184,8 @@ impl Downloader {
     fn agent(config: &DownloadConfig) -> ureq::Agent {
         ureq::Agent::with_parts(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::loopback_proxy())
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::loopback_proxy())
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)
@@ -194,7 +194,7 @@ impl Downloader {
                 .timeout_per_read(Some(config.stall_timeout))
                 .build(),
             ureq::unversioned::transport::DefaultConnector::new(),
-            craft_ai_media::links::GuardedResolver::new(config.allow_loopback),
+            snipe_ai_media::links::GuardedResolver::new(config.allow_loopback),
         )
     }
 

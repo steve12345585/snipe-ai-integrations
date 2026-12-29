@@ -13,7 +13,7 @@
 //! is refused here and not by the service after it has been paid for.
 
 use super::Bounds;
-use craft_ai_core::{AiError, InputRole, Payload, Request};
+use snipe_ai_core::{AiError, InputRole, Payload, Request};
 
 /// What one adapter accepts as references.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

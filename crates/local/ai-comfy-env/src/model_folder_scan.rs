@@ -18,7 +18,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use craft_ai_core::model_folders::{KINDS, MAX_DIRS_PER_KIND};
+use snipe_ai_core::model_folders::{KINDS, MAX_DIRS_PER_KIND};
 
 const MAX_DEPTH: usize = 6;
 const MAX_FILES: usize = 20_000;

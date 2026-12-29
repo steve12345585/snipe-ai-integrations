@@ -1,8 +1,8 @@
 //! The session that an app gives, whatever way the person signed in.
 use super::*;
 use crate::fake::status;
-use craft_ai_artcraft::account::{AccountSession, ErrorKind, SessionCheck, SessionHeader};
-use craft_ai_core::SecretString;
+use snipe_ai_artcraft::account::{AccountSession, ErrorKind, SessionCheck, SessionHeader};
+use snipe_ai_core::SecretString;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// A sign-in that gives a new token for every request, until it fails.

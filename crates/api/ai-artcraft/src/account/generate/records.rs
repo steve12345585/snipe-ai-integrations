@@ -8,8 +8,8 @@ use crate::account::{
     error::{Error, ErrorKind},
     person::Account,
 };
-use craft_ai_core::{AppId, ConsentTerm, Disclosure};
-use craft_ai_native::ConsentFile;
+use snipe_ai_core::{AppId, ConsentTerm, Disclosure};
+use snipe_ai_native::ConsentFile;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{

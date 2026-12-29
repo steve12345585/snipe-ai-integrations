@@ -1,12 +1,12 @@
 //! Planning and execution, with app scope and consent checked before side effects.
 use std::sync::Arc;
 
-use craft_ai_core::payload::Limits;
-use craft_ai_core::{
+use snipe_ai_core::payload::Limits;
+use snipe_ai_core::{
     AiError, Connection, ConsentLedger, CostEstimate, Disclosure, ErrorKind, Locality, ModelId,
     Provider, Request, Role,
 };
-use craft_ai_native::secrets::secret_for;
+use snipe_ai_native::secrets::secret_for;
 
 use super::{AiClient, Job, NO_ADAPTER, Plan};
 use crate::history;
@@ -41,7 +41,7 @@ impl AiClient {
             disclosure.locality = Locality::Remote;
             disclosure.unknown_steps = steps;
         }
-        let estimate = craft_ai_core::cost::estimate(
+        let estimate = snipe_ai_core::cost::estimate(
             resolved.model.pricing.as_ref(),
             &request,
             resolved.connection.billing,
@@ -64,7 +64,7 @@ impl AiClient {
     /// Blocks the calling thread while it pauses between sends the service refused with a rate
     /// limit (up to the send rule's budget, 30 seconds by default; see
     /// [`with_retries`](Self::with_retries)). Call it from a worker, or turn the send retry off
-    /// with [`Backoff::NEVER`](craft_ai_core::Backoff::NEVER) before calling it from the
+    /// with [`Backoff::NEVER`](snipe_ai_core::Backoff::NEVER) before calling it from the
     /// interface thread.
     pub fn start(&self, plan: &Plan, ledger: &ConsentLedger) -> Result<Job, AiError> {
         if plan.disclosure.app != self.app {

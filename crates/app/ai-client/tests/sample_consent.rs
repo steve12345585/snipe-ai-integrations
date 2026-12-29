@@ -4,9 +4,9 @@ use std::sync::{
     atomic::{AtomicUsize, Ordering},
 };
 
-use craft_ai_client::{AiClient, ProviderFactory, TestStart, ToolDesk};
-use craft_ai_core::*;
-use craft_ai_native::{ConsentFile, secrets::MemoryStore, shared::SharedStore};
+use snipe_ai_client::{AiClient, ProviderFactory, TestStart, ToolDesk};
+use snipe_ai_core::*;
+use snipe_ai_native::{ConsentFile, secrets::MemoryStore, shared::SharedStore};
 
 /// A text role whose request requires consent on a remote connection.
 fn role() -> Role {

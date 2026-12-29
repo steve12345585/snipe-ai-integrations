@@ -5,14 +5,14 @@
 
 mod support;
 
-use craft_ai_core::conformance::run_lifecycle_paced;
-use craft_ai_core::job::{Event, JobState};
-use craft_ai_core::payload::base64_encode;
-use craft_ai_core::{
+use snipe_ai_core::conformance::run_lifecycle_paced;
+use snipe_ai_core::job::{Event, JobState};
+use snipe_ai_core::payload::base64_encode;
+use snipe_ai_core::{
     CapabilityId, ErrorKind, InputRole, ModelId, Payload, Provider, Request, SecretString,
 };
-use craft_ai_openai::probe::list_models;
-use craft_ai_openai::{OpenAiConfig, OpenAiProvider};
+use snipe_ai_openai::probe::list_models;
+use snipe_ai_openai::{OpenAiConfig, OpenAiProvider};
 use serde_json::json;
 use support::{Reply, Server, sse};
 
@@ -26,7 +26,7 @@ const TINY: usize = 150_000;
 
 fn config(url: &str) -> OpenAiConfig {
     let mut config = OpenAiConfig::new(url).with_key(SecretString::new("sk-size-test"));
-    config.send_retry = craft_ai_core::Backoff::NEVER;
+    config.send_retry = snipe_ai_core::Backoff::NEVER;
     config
 }
 
@@ -34,7 +34,7 @@ fn provider(url: &str) -> OpenAiProvider {
     OpenAiProvider::new(config(url)).unwrap()
 }
 
-fn run(url: &str, model: &str, request: &Request) -> craft_ai_core::conformance::Completed {
+fn run(url: &str, model: &str, request: &Request) -> snipe_ai_core::conformance::Completed {
     let pause = || std::thread::sleep(std::time::Duration::from_millis(5));
     run_lifecycle_paced(
         &provider(url),

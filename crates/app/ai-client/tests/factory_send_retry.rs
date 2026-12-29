@@ -8,10 +8,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::ProviderFactory;
-use craft_ai_core::conformance::run_lifecycle_paced;
-use craft_ai_core::mock::{MockProvider, Script};
-use craft_ai_core::{
+use snipe_ai_client::ProviderFactory;
+use snipe_ai_core::conformance::run_lifecycle_paced;
+use snipe_ai_core::mock::{MockProvider, Script};
+use snipe_ai_core::{
     Backoff, CapabilityId, Connection, InputRole, JobState, ModelId, Payload, Provider, Request,
 };
 use serde_json::json;
@@ -26,7 +26,7 @@ const QUICK: Backoff = Backoff {
 
 /// A local OpenAI-compatible connection to `url`.
 fn connection(url: &str) -> Connection {
-    let models: Vec<_> = craft_ai_openai::catalog::classify("llama3")
+    let models: Vec<_> = snipe_ai_openai::catalog::classify("llama3")
         .into_iter()
         .collect();
     serde_json::from_value(json!({
@@ -112,12 +112,12 @@ fn an_apps_own_builder_is_kept() {
 fn client_for(
     url: &str,
     dir: &std::path::Path,
-    make: impl FnOnce(craft_ai_client::AiClient) -> craft_ai_client::AiClient,
+    make: impl FnOnce(snipe_ai_client::AiClient) -> snipe_ai_client::AiClient,
 ) -> u64 {
-    use craft_ai_client::AiClient;
-    use craft_ai_core::{AppId, Binding, ConnectionId, ConsentLedger, Role, RoleId, StoreFile};
-    use craft_ai_native::secrets::MemoryStore;
-    use craft_ai_native::shared::SharedStore;
+    use snipe_ai_client::AiClient;
+    use snipe_ai_core::{AppId, Binding, ConnectionId, ConsentLedger, Role, RoleId, StoreFile};
+    use snipe_ai_native::secrets::MemoryStore;
+    use snipe_ai_native::shared::SharedStore;
 
     let role = Role {
         id: RoleId::new("rewrite").unwrap(),

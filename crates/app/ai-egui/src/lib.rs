@@ -14,7 +14,7 @@
 //!
 //! `account_pictures` and the sentences in `account_text` are behind the feature `artcraft-account`.
 //!
-//! They draw and report; the app acts, through [`AiClient`](craft_ai_client::AiClient). The wording
+//! They draw and report; the app acts, through [`AiClient`](snipe_ai_client::AiClient). The wording
 //! is in [`text`] as plain functions, so an app with its own UI can reuse the same sentences. Colours
 //! come from the active egui theme, none are hard-coded.
 

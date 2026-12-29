@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-comfyui"
+name = "snipe-ai-comfyui"
 description = "ComfyUI workflow adapter and SAM 3 point, text and session clients for Craft AI. Local only."
 version.workspace = true
 edition.workspace = true
@@ -12,9 +12,9 @@ publish = false
 workspace = true
 
 [dependencies]
-craft-ai-core.workspace = true
-craft-ai-http.workspace = true
-craft-ai-media = { path = "../../foundation/ai-media", package = "craft-ai-media" }
+snipe-ai-core.workspace = true
+snipe-ai-http.workspace = true
+snipe-ai-media = { path = "../../foundation/ai-media", package = "snipe-ai-media" }
 serde.workspace = true
 serde_json.workspace = true
 png = "0.18"
@@ -25,7 +25,7 @@ url = "2"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # Native shared workflow-library location; the model crate remains wasm-safe.
-craft-ai-native = { path = "../../foundation/ai-native", package = "craft-ai-native" }
+snipe-ai-native = { path = "../../foundation/ai-native", package = "snipe-ai-native" }
 
 [target.'cfg(unix)'.dependencies]
 # O_NONBLOCK, so a pipe given as an image or workflow file is refused instead of waited on.
@@ -35,7 +35,7 @@ libc = "0.2"
 rustix = { version = "1.1.6", default-features = false, features = ["std", "process"] }
 
 [dev-dependencies]
-craft-ai-features = { path = "../../foundation/ai-features", package = "craft-ai-features" }
+snipe-ai-features = { path = "../../foundation/ai-features", package = "snipe-ai-features" }
 tempfile = "3"
 png = "0.18"
 base64 = "0.23"

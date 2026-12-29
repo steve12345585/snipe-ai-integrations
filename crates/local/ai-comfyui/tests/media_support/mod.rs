@@ -1,8 +1,8 @@
 //! Shared request helpers for scripted ComfyUI media tests.
 
-use craft_ai_comfyui::ComfyProvider;
-use craft_ai_core::payload::Payload;
-use craft_ai_core::{AiError, JobId, ModelId, Provider, Request};
+use snipe_ai_comfyui::ComfyProvider;
+use snipe_ai_core::payload::Payload;
+use snipe_ai_core::{AiError, JobId, ModelId, Provider, Request};
 
 pub fn submit(p: &ComfyProvider, model: &str, request: &Request) -> Result<JobId, AiError> {
     p.submit(&ModelId::new(model).unwrap(), request)

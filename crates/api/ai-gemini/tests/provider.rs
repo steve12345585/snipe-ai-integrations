@@ -3,15 +3,15 @@
 #[path = "../../ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::conformance::{
+use snipe_ai_core::conformance::{
     run_cancel_paced, run_lifecycle_paced, run_rejects, run_unknown_job,
 };
-use craft_ai_core::payload::{base64_decode, base64_encode};
-use craft_ai_core::{
+use snipe_ai_core::payload::{base64_decode, base64_encode};
+use snipe_ai_core::{
     CapabilityId, ErrorKind, Event, InputRole, JobState, ModelId, Payload, Provider, Request,
     SecretString,
 };
-use craft_ai_gemini::{DEFAULT_MODEL, GeminiConfig, GeminiProvider, OFFICIAL};
+use snipe_ai_gemini::{DEFAULT_MODEL, GeminiConfig, GeminiProvider, OFFICIAL};
 use serde_json::json;
 use support::{Reply, Server};
 
@@ -82,7 +82,7 @@ fn fill_request(prompt: &str) -> Request {
 /// A provider whose worker never retries, so a scripted 429 is answered at once.
 fn provider(url: &str) -> GeminiProvider {
     let mut config = GeminiConfig::new(url, SecretString::new(KEY));
-    config.send_retry = craft_ai_core::Backoff::NEVER;
+    config.send_retry = snipe_ai_core::Backoff::NEVER;
     GeminiProvider::new(config).unwrap()
 }
 
@@ -219,7 +219,7 @@ fn testing_the_connection_lists_models_for_free_and_offers_the_image_models() {
 }
 
 /// Runs one fill against a server that always gives `reply`, and returns the job's error.
-fn failure(reply: Reply) -> craft_ai_core::AiError {
+fn failure(reply: Reply) -> snipe_ai_core::AiError {
     let server = Server::start(move |_| match &reply {
         Reply::Json(s, b) => Reply::Json(*s, b.clone()),
         Reply::JsonWith(s, h, b) => Reply::JsonWith(*s, h.clone(), b.clone()),
@@ -419,7 +419,7 @@ fn a_rate_limited_send_is_sent_again_by_the_worker() {
         )
     });
     let mut config = GeminiConfig::new(&server.url, SecretString::new(KEY));
-    config.send_retry = craft_ai_core::Backoff {
+    config.send_retry = snipe_ai_core::Backoff {
         max_attempts: 3,
         first_delay: std::time::Duration::ZERO,
         budget: std::time::Duration::from_secs(5),
@@ -435,7 +435,7 @@ fn a_rate_limited_send_is_sent_again_by_the_worker() {
 fn a_server_error_is_not_sent_again_by_the_worker() {
     let server = Server::start(|_| Reply::Json(500, "{}".into()));
     let mut config = GeminiConfig::new(&server.url, SecretString::new(KEY));
-    config.send_retry = craft_ai_core::Backoff {
+    config.send_retry = snipe_ai_core::Backoff {
         max_attempts: 3,
         first_delay: std::time::Duration::ZERO,
         budget: std::time::Duration::from_secs(5),

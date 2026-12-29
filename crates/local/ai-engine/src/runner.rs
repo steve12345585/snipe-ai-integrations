@@ -6,8 +6,8 @@ use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use craft_ai_core::{AiError, Event, ModelInfo, Output, Request};
-use craft_ai_features::GpuVendor;
+use snipe_ai_core::{AiError, Event, ModelInfo, Output, Request};
+use snipe_ai_features::GpuVendor;
 
 /// One model on one engine, for example SAM 3 on Candle.
 ///

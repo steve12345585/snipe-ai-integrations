@@ -6,7 +6,7 @@ mod resume_support;
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::ErrorKind;
+use snipe_ai_core::ErrorKind;
 use resume_support::*;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};

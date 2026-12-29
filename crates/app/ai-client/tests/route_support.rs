@@ -4,12 +4,12 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use craft_ai_client::{AiClient, ProviderFactory, RoleStatus, RouteSupport};
-use craft_ai_core::model::InputRole;
-use craft_ai_core::picks::CatalogEntry;
-use craft_ai_core::{AppId, Catalog, ModelId};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{AiClient, ProviderFactory, RoleStatus, RouteSupport};
+use snipe_ai_core::model::InputRole;
+use snipe_ai_core::picks::CatalogEntry;
+use snipe_ai_core::{AppId, Catalog, ModelId};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 #[path = "support/route_fixture.rs"]
 mod route_fixture;
@@ -36,7 +36,7 @@ fn it_is_refused_at_plan_before_consent_and_stays_chosen() {
     let before = std::fs::read(shared.path()).unwrap();
     let c = client(shared.clone(), ProviderFactory::standard());
     let refused = c.plan(&role(), request()).unwrap_err();
-    assert_eq!(refused.kind, craft_ai_core::ErrorKind::Unsupported);
+    assert_eq!(refused.kind, snipe_ai_core::ErrorKind::Unsupported);
     assert_eq!(
         std::fs::read(shared.path()).unwrap(),
         before,

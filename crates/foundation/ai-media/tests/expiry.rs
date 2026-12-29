@@ -5,12 +5,12 @@
 #[path = "../../../api/ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, ErrorKind, Event, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output, Payload,
     PayloadHandle, Provider, Request,
 };
-use craft_ai_media::expiry::{CLOCK_GRACE_SECS, now_unix};
-use craft_ai_media::{MAX_SAVES_PER_POLL, MediaStore, MediaStoreConfig, PersistingProvider};
+use snipe_ai_media::expiry::{CLOCK_GRACE_SECS, now_unix};
+use snipe_ai_media::{MAX_SAVES_PER_POLL, MediaStore, MediaStoreConfig, PersistingProvider};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;

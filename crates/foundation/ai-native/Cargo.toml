@@ -1,5 +1,5 @@
 [package]
-name = "craft-ai-native"
+name = "snipe-ai-native"
 description = "Native-only pieces of the Craft AI layer: secret stores (keychain, encrypted file, environment) and the launcher's shared store on disk"
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-craft-ai-core.workspace = true
+snipe-ai-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 dirs = "7"

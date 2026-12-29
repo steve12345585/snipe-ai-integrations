@@ -4,7 +4,7 @@
 //! Only a model on a connection that is ready is offered: a preset must never lead to a model the
 //! person cannot use. Nothing here binds anything; choosing is the picker's job.
 
-use craft_ai_core::{Pick, PickedBy};
+use snipe_ai_core::{Pick, PickedBy};
 
 use crate::client::PickedChoice;
 
@@ -92,7 +92,7 @@ mod tests {
 
     #[test]
     fn a_price_names_only_the_unit_it_is_known_in() {
-        use craft_ai_core::{ConnectionId, Locality, ModelId, Pick, PickedBy};
+        use snipe_ai_core::{ConnectionId, Locality, ModelId, Pick, PickedBy};
 
         use crate::client::Choice;
         let picked = PickedChoice {

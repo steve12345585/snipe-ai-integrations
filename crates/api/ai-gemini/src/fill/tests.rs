@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used)]
 use super::*;
-use craft_ai_core::CapabilityId;
+use snipe_ai_core::CapabilityId;
 use png::{BitDepth, ColorType};
 use std::io::Cursor;
 

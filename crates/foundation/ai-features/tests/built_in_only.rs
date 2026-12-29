@@ -1,13 +1,13 @@
 //! Recipes only a built-in runtime runs: Remove background on InSPyReNet, read by the Burn engine,
 //! and on BEN2 + ViTMatte, read by the rten engine. Each is offered and planned as its runtime
 //! alone, never as a ComfyUI model, install or plan.
-use craft_ai_features::{
+use snipe_ai_features::{
     Feature, Inventory, Os, Route, SetupRoute, Source, State, SystemProfile, plan, plan_native,
     plans, setup_offer, setup_offer_native, setup_options,
 };
 
 fn remove_background() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "remove-background")
         .unwrap()
@@ -117,7 +117,7 @@ fn only_the_built_in_route_is_offered() {
     assert_eq!(options[1].id, "native:remove-background:rten");
     assert!(matches!(&options[1].route, Route::Native { model, .. } if model == "ben2-vitmatte"));
     assert_eq!(options[1].size_bytes, Some(714_189_538));
-    assert!(!setup_options(&craft_ai_features::builtin()).iter().any(
+    assert!(!setup_options(&snipe_ai_features::builtin()).iter().any(
         |o| matches!(&o.route, Route::Local { feature, .. } if feature == "remove-background")
     ));
 }

@@ -1,15 +1,15 @@
 //! Suggests which local engine suits this computer for a tool. Offers only; nothing is bound, so
 //! a person's own pick (`ToolDesk::choose`, `AiClient::bind`) is never touched.
 
-use craft_ai_core::{AiError, Role};
-use craft_ai_features::{EngineAdvice, EngineOffer, Feature, SetupOption, SystemProfile, advise};
+use snipe_ai_core::{AiError, Role};
+use snipe_ai_features::{EngineAdvice, EngineOffer, Feature, SetupOption, SystemProfile, advise};
 
 use crate::client::AiClient;
 use crate::picker::{GroupState, PickerView};
 
 impl AiClient {
     /// The local engines `feature` can run on, best first, judged for `profile` (see
-    /// `craft_ai_comfy_env::system::detect`). An engine this app has no adapter for is listed but
+    /// `snipe_ai_comfy_env::system::detect`). An engine this app has no adapter for is listed but
     /// never suggested. Every built-in engine some usable recipe lists is offered (each runs its own
     /// recipe, [`Feature::engine_recipe`]), then ComfyUI when a usable recipe runs on it; the
     /// memory limit is the first usable

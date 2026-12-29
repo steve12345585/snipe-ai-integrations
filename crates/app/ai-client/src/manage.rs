@@ -3,7 +3,7 @@
 //!
 //! It is the one writer of the shared store and of the keys that go with it, so the two cannot
 //! drift apart. The rules a person types against live in
-//! [`ConnectionDraft`](craft_ai_core::ConnectionDraft); this adds the parts that touch disk and the
+//! [`ConnectionDraft`](snipe_ai_core::ConnectionDraft); this adds the parts that touch disk and the
 //! keychain, in an order that cannot lose a key:
 //!
 //! - **Save** writes a new key into a slot of its own with no lock held, then points the
@@ -20,12 +20,12 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use craft_ai_core::{
+use snipe_ai_core::{
     AiError, Auth, Connection, ConnectionDraft, ConnectionId, DraftError, ErrorKind, KeyChange,
     ModelInfo, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{SecretStore, secret_for, standard_store};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{SecretStore, secret_for, standard_store};
+use snipe_ai_native::shared::SharedStore;
 
 use crate::assignments::{
     UnavailableChoice, refreshed_models, unavailable_choices, without_withdrawn,
@@ -424,7 +424,7 @@ impl ConnectionManager {
     fn ask(
         &self,
         mut connection: Connection,
-        secret: Option<craft_ai_core::SecretString>,
+        secret: Option<snipe_ai_core::SecretString>,
     ) -> Result<TestReport, AiError> {
         if connection.provider == probe::CUSTOM_PROVIDER {
             let start = Instant::now();
@@ -480,7 +480,7 @@ fn not_found(id: &ConnectionId) -> AiError {
 /// What to tell someone whose keychain refused a key. The cause is not shown (it can name system
 /// internals), but the way out is.
 fn key_not_saved(key: &SecretRef) -> AiError {
-    let var = craft_ai_native::secrets::EnvStore::var_name(key);
+    let var = snipe_ai_native::secrets::EnvStore::var_name(key);
     AiError::new(
         ErrorKind::Internal,
         format!(

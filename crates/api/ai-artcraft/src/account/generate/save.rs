@@ -13,7 +13,7 @@ use crate::account::{
     session::AccountSession,
     signed::Fixed,
 };
-use craft_ai_core::SecretString as Secret;
+use snipe_ai_core::SecretString as Secret;
 use craft_atomic::{AtomicFs, write_new_custom, written_but_not_flushed};
 use serde_json::json;
 use std::{

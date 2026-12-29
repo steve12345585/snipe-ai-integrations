@@ -5,8 +5,8 @@ mod support;
 
 use std::sync::Arc;
 
-use craft_ai_client::ProviderFactory;
-use craft_ai_core::{
+use snipe_ai_client::ProviderFactory;
+use snipe_ai_core::{
     AiError, Connection, Event, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Output, Payload,
     Provider, Request,
 };

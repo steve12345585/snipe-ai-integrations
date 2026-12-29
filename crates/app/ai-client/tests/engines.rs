@@ -5,17 +5,17 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, EngineRegistry, ProviderFactory, RoleStatus, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, EngineRegistry, ProviderFactory, RoleStatus, ToolDesk};
+use snipe_ai_core::{
     AppId, ConsentLedger, ErrorKind, Event, InputRole, JobState, Payload, Request, StoreFile,
 };
-use craft_ai_engine::testing::FakeRunner;
-use craft_ai_features::{Feature, GpuVendor};
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_engine::testing::FakeRunner;
+use snipe_ai_features::{Feature, GpuVendor};
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn select_subject() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()

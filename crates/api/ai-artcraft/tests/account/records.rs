@@ -1,6 +1,6 @@
 //! What stays on the disk, for one account and one person.
 use super::*;
-use craft_ai_artcraft::account::ErrorKind;
+use snipe_ai_artcraft::account::ErrorKind;
 use std::time::{Duration, SystemTime};
 
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);

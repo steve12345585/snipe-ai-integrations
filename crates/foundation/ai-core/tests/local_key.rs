@@ -1,7 +1,7 @@
 //! A key sent over plain http to an address on this computer reaches whichever program holds
 //! that port, which on a shared computer can be another account's. Such a request is disclosed
 //! as leaving this computer, so consent is asked. Pure checks; nothing is sent.
-use craft_ai_core::*;
+use snipe_ai_core::*;
 
 fn connection(endpoint: &str, keyed: bool, locality: &str) -> Connection {
     let auth = if keyed {
@@ -67,7 +67,7 @@ fn a_remote_connection_stays_remote_and_one_agreement_covers_the_local_key() {
 
 /// The destination the disclosure names: scheme, host and port, as consent records it.
 fn fingerprint(endpoint: &str) -> String {
-    craft_ai_core::endpoint::Endpoint::parse(endpoint)
+    snipe_ai_core::endpoint::Endpoint::parse(endpoint)
         .unwrap()
         .fingerprint()
 }

@@ -3,10 +3,10 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{ConnectionManager, SaveError};
-use craft_ai_core::{AiError, ConnectionDraft, ErrorKind, PRESETS, SecretRef, SecretString};
-use craft_ai_native::secrets::SecretStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_client::{ConnectionManager, SaveError};
+use snipe_ai_core::{AiError, ConnectionDraft, ErrorKind, PRESETS, SecretRef, SecretString};
+use snipe_ai_native::secrets::SecretStore;
+use snipe_ai_native::shared::SharedStore;
 
 const KEY: &str = "sk-live-key-12345";
 const ASK: &str = "choose a passphrase to keep keys in an encrypted file";

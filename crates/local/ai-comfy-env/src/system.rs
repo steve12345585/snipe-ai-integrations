@@ -8,7 +8,7 @@
 use std::path::Path;
 use std::process::Command;
 
-use craft_ai_features::{Gpu, GpuVendor, Os, SystemProfile};
+use snipe_ai_features::{Gpu, GpuVendor, Os, SystemProfile};
 
 /// What detection can ask the computer.
 pub trait Probe {

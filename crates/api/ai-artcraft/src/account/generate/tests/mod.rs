@@ -3,8 +3,8 @@ use super::disk::{FileSystem, Kept, LOCK_WAITS, Listed, LockTime, NoLock, read_a
 use super::record::{Record, Stage};
 use super::*;
 use crate::account::{Account, AccountConfig, ArtCraftAccount, Clock, SessionHeader};
-use craft_ai_core::{AppId, ConsentTerm, SecretString};
-use craft_ai_native::ConsentFile;
+use snipe_ai_core::{AppId, ConsentTerm, SecretString};
+use snipe_ai_native::ConsentFile;
 use craft_atomic::{AtomicFs, NewFilePermissions, RealFs};
 use server::{Recorded, Reply, Server};
 use std::fs::{self, File};

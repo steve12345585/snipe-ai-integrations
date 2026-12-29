@@ -4,7 +4,7 @@
 //! `Florence2ModelLoader` node and loads only one of those; this loader never downloads. So the
 //! detector must already sit in `models/LLM/Florence-2-large`, and the check below refuses a run
 //! before any picture is uploaded when ComfyUI cannot see it.
-use craft_ai_core::AiError;
+use snipe_ai_core::AiError;
 use serde_json::Value;
 
 /// The folder name the graph asks for. The shared catalogue installs the files into this folder.

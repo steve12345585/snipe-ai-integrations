@@ -4,11 +4,11 @@
 
 use std::sync::Arc;
 
-use craft_ai_client::{
+use snipe_ai_client::{
     Ability, AiClient, ChoiceScope, ConnectionManager, UnavailableChoice, Withdraw,
 };
-use craft_ai_core::{AppId, RoleId};
-use craft_ai_native::secrets::MemoryStore;
+use snipe_ai_core::{AppId, RoleId};
+use snipe_ai_native::secrets::MemoryStore;
 
 #[path = "support/assignment_world.rs"]
 mod assignment_world;
@@ -346,7 +346,7 @@ fn a_saved_connection_change_reports_a_choice_whose_model_went_away() {
         .unwrap();
     let manager = ConnectionManager::new(w.shared.clone(), Arc::new(MemoryStore::new()));
     let connection = saved(&w).connections[0].clone();
-    let mut draft = craft_ai_core::ConnectionDraft::from_connection(&connection);
+    let mut draft = snipe_ai_core::ConnectionDraft::from_connection(&connection);
     draft.models.retain(|m| m.id.as_str() != "reported");
     let done = manager.save(&draft).unwrap();
     assert_eq!(

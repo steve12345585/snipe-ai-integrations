@@ -1,8 +1,8 @@
 //! Getting the picture into the network's input and the matte back out: reflect padding and
 //! antialiased Lanczos-3, as Gyre's resize (ResizeRight) does.
 
-use craft_ai_core::AiError;
-use craft_ai_engine::RunContext;
+use snipe_ai_core::AiError;
+use snipe_ai_engine::RunContext;
 
 use super::{Picture, Plan};
 

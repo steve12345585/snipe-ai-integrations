@@ -7,7 +7,7 @@
 //! is a binary 8-bit grayscale PNG, white where to paint, so a stray grey or an alpha channel
 //! cannot be read differently by the service.
 
-use craft_ai_core::{AiError, ErrorKind, InputRole, Payload, Request};
+use snipe_ai_core::{AiError, ErrorKind, InputRole, Payload, Request};
 use png::{BitDepth, ColorType, Transformations};
 use std::io::Cursor;
 

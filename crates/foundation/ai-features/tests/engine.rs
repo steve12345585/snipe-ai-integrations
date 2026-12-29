@@ -1,6 +1,6 @@
 //! Engine advice: what is suggested for which machine, the rules that must never bend, and that
 //! every sentence a person could read is plain language.
-use craft_ai_features::{
+use snipe_ai_features::{
     EngineAdvice, EngineOffer, Gpu, GpuVendor, Os, Pace, SystemProfile, advise, gpu_route,
 };
 

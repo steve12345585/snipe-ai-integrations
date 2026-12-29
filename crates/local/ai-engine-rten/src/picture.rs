@@ -8,8 +8,8 @@
 
 use std::io::Cursor;
 
-use craft_ai_core::jpeg::too_many_xmp_fragments;
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::jpeg::too_many_xmp_fragments;
+use snipe_ai_core::{AiError, ErrorKind};
 use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, Limits, metadata::Orientation};
 use png::{BitDepth, ColorType, Transformations};
 

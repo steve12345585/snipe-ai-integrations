@@ -16,8 +16,8 @@
 mod guided;
 mod resize;
 
-use craft_ai_core::AiError;
-use craft_ai_engine::RunContext;
+use snipe_ai_core::AiError;
+use snipe_ai_engine::RunContext;
 
 pub use resize::Input;
 
@@ -157,7 +157,7 @@ pub fn matte(
     let mut pred = predict(&input)?;
     if pred.len() != p.in_w * p.in_h {
         return Err(AiError::new(
-            craft_ai_core::ErrorKind::Internal,
+            snipe_ai_core::ErrorKind::Internal,
             "The background remover returned a matte of the wrong size.",
         ));
     }

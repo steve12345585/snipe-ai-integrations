@@ -8,14 +8,14 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use craft_ai_client::{AiClient, AppTools, ProviderFactory, RoleStatus};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, AppTools, ProviderFactory, RoleStatus};
+use snipe_ai_core::{
     AiError, AppId, Binding, CapabilityId, CapabilitySpec, Connection, ConnectionId, ConsentLedger,
     Event, InputRole, JobId, JobSnapshot, JobState, ModelId, ModelInfo, Payload, Provider, Request,
     Role, RoleId, SecretRef, SecretString, StoreFile,
 };
-use craft_ai_native::secrets::{MemoryStore, SecretStore};
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_native::secrets::{MemoryStore, SecretStore};
+use snipe_ai_native::shared::SharedStore;
 use serde_json::json;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
@@ -176,7 +176,7 @@ fn world(mode: Mode, remote: bool) -> Result<World, Box<dyn std::error::Error>> 
 }
 
 /// Plans `rewrite` with a prompt and agrees to what it sends.
-fn planned(tools: &AppTools) -> Result<(craft_ai_client::Plan, ConsentLedger), String> {
+fn planned(tools: &AppTools) -> Result<(snipe_ai_client::Plan, ConsentLedger), String> {
     let request = tools
         .request("rewrite")
         .ok_or("no rewrite tool")?

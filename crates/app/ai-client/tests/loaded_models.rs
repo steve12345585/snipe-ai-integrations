@@ -4,18 +4,18 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use craft_ai_client::{AiClient, EngineRegistry, FreeMemory, ProviderFactory, ToolDesk};
-use craft_ai_core::{
+use snipe_ai_client::{AiClient, EngineRegistry, FreeMemory, ProviderFactory, ToolDesk};
+use snipe_ai_core::{
     AppId, Connection, ConnectionId, ConsentLedger, InputRole, JobState, ModelId, Payload, Request,
     StoreFile,
 };
-use craft_ai_engine::testing::FakeRunner;
-use craft_ai_features::Feature;
-use craft_ai_native::secrets::MemoryStore;
-use craft_ai_native::shared::SharedStore;
+use snipe_ai_engine::testing::FakeRunner;
+use snipe_ai_features::Feature;
+use snipe_ai_native::secrets::MemoryStore;
+use snipe_ai_native::shared::SharedStore;
 
 fn select_subject() -> Feature {
-    craft_ai_features::builtin()
+    snipe_ai_features::builtin()
         .into_iter()
         .find(|f| f.id == "select-subject")
         .unwrap()
@@ -71,7 +71,7 @@ impl World {
     }
 }
 
-fn start(app: &AiClient) -> craft_ai_client::Job {
+fn start(app: &AiClient) -> snipe_ai_client::Job {
     let role = select_subject().role().unwrap();
     let request = Request::new(select_subject().capability.clone())
         .with_input(InputRole::Source, Payload::text("the picture"));

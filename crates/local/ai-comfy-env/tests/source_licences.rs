@@ -5,12 +5,12 @@
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_comfy_env::ComfyInstall;
-use craft_ai_comfy_env::source::{
+use snipe_ai_comfy_env::ComfyInstall;
+use snipe_ai_comfy_env::source::{
     Candidate, Checksum, Consents, Entry, Format, InstallError, Installer, LicenceAcceptance,
     Refusal, Registry, SourceKind, SourceSettings,
 };
-use craft_ai_features::Licence;
+use snipe_ai_features::Licence;
 
 struct Rig {
     dir: tempfile::TempDir,

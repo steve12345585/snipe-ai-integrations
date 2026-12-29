@@ -8,8 +8,8 @@
 //! is read.
 mod nodepack_rig;
 
-use craft_ai_comfy_env::source::{PackCandidate, Resolver, parse_pack};
-use craft_ai_core::AiError;
+use snipe_ai_comfy_env::source::{PackCandidate, Resolver, parse_pack};
+use snipe_ai_core::AiError;
 use nodepack_rig::support::{Reply, Server};
 use nodepack_rig::*;
 use serde_json::{Value, json};

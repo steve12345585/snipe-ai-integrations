@@ -72,7 +72,7 @@ fn only_the_person_can_use_the_folders_of_the_records() {
         .collect();
     assert!(folders.contains(&top.as_path()), "{folders:?}");
     for dir in folders {
-        craft_ai_native::owner_only::check_private_dir(dir).unwrap();
+        snipe_ai_native::owner_only::check_private_dir(dir).unwrap();
     }
 }
 

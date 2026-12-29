@@ -1,6 +1,6 @@
 //! Reusable setup state for any host UI. Approval and worker answers belong to one exact plan.
 use crate::{CheckedNative, NativeSetupPlan};
-use craft_ai_core::{AiError, ErrorKind};
+use snipe_ai_core::{AiError, ErrorKind};
 use std::path::PathBuf;
 use std::sync::{
     Arc,
@@ -69,9 +69,9 @@ impl SetupRequest {
     /// Carry this out on a worker. Tokens are borrowed for this call and never stored in a request.
     pub fn run(
         &self,
-        downloader: &craft_ai_comfy_env::Downloader,
-        token: Option<&craft_ai_core::SecretString>,
-        progress: &mut dyn FnMut(usize, craft_ai_comfy_env::Progress),
+        downloader: &snipe_ai_comfy_env::Downloader,
+        token: Option<&snipe_ai_core::SecretString>,
+        progress: &mut dyn FnMut(usize, snipe_ai_comfy_env::Progress),
     ) -> Result<CheckedNative, AiError> {
         let cancel = self.cancelled.as_ref();
         match self.task {

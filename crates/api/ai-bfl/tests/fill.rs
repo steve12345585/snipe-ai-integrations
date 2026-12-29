@@ -3,12 +3,12 @@
 #[path = "../../ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_bfl::{BflConfig, BflProvider};
-use craft_ai_core::conformance::{
+use snipe_ai_bfl::{BflConfig, BflProvider};
+use snipe_ai_core::conformance::{
     run_cancel_paced, run_lifecycle_paced, run_rejects, run_unknown_job,
 };
-use craft_ai_core::payload::base64_decode;
-use craft_ai_core::{
+use snipe_ai_core::payload::base64_decode;
+use snipe_ai_core::{
     CapabilityId, ErrorKind, Event, InputRole, JobState, ModelId, Payload, Provider, Request,
     SecretString,
 };

@@ -4,11 +4,11 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
-use craft_ai_comfy_env::{
+use snipe_ai_comfy_env::{
     Basis, Downloader, KnownFile, Progress, ScanError, scan_model_folder, verify_file,
 };
-use craft_ai_core::{AiError, SecretString};
-use craft_ai_features::{Feature, InstalledFile, Inventory, NativeRoute};
+use snipe_ai_core::{AiError, SecretString};
+use snipe_ai_features::{Feature, InstalledFile, Inventory, NativeRoute};
 
 use super::FolderDesk;
 use super::ready::only_writer;

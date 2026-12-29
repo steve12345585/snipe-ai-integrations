@@ -1,6 +1,6 @@
 //! What is kept on disk about one picture, and what an app gets to see of it.
 use super::model::{ModelId, Settings, Shape, Size};
-use craft_ai_core::SecretString as Secret;
+use snipe_ai_core::SecretString as Secret;
 use serde_json::{Value, json};
 use std::{
     fmt,

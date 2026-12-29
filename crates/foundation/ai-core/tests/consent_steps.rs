@@ -1,7 +1,7 @@
 //! Agreement to a workflow's unknown steps names those steps: it covers the same steps or
 //! fewer, never a step it did not name. A record from before steps were named covers none.
-use craft_ai_core::consent::DisclosureItem;
-use craft_ai_core::*;
+use snipe_ai_core::consent::DisclosureItem;
+use snipe_ai_core::*;
 
 fn disclosure(steps: &[&str]) -> Disclosure {
     Disclosure {

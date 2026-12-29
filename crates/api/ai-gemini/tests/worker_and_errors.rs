@@ -3,12 +3,12 @@
 #[path = "../../ai-openai/tests/support/mod.rs"]
 mod support;
 
-use craft_ai_core::conformance::{run_lifecycle_paced, run_rejects};
-use craft_ai_core::payload::base64_encode;
-use craft_ai_core::{
+use snipe_ai_core::conformance::{run_lifecycle_paced, run_rejects};
+use snipe_ai_core::payload::base64_encode;
+use snipe_ai_core::{
     CapabilityId, ErrorKind, InputRole, JobState, ModelId, Payload, Provider, Request, SecretString,
 };
-use craft_ai_gemini::{DEFAULT_MODEL, GeminiConfig, GeminiProvider};
+use snipe_ai_gemini::{DEFAULT_MODEL, GeminiConfig, GeminiProvider};
 use serde_json::json;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};

@@ -2,7 +2,7 @@
 //! may list engines in different recipes (one recipe for an engine that reads one format, another
 //! for an engine that reads a second), so these tests build that shape from the real SAM 3 recipe
 //! rather than depend on how the catalogue is ordered today.
-use craft_ai_features::{
+use snipe_ai_features::{
     Feature, Gpu, Inventory, Os, Route, SetupRoute, State, StepKind, SystemProfile, builtin,
     plan_native, setup_offer, setup_offer_native, setup_options,
 };
@@ -49,7 +49,7 @@ fn pc() -> SystemProfile {
 }
 
 /// The step kinds of an offer, in order.
-fn kinds(offer: &craft_ai_features::SetupOffer) -> Vec<StepKind> {
+fn kinds(offer: &snipe_ai_features::SetupOffer) -> Vec<StepKind> {
     offer.steps.iter().map(|s| s.kind).collect()
 }
 

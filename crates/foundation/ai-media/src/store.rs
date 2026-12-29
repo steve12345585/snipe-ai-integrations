@@ -31,7 +31,7 @@ use crate::expiry;
 use crate::partial::{self, Partial};
 use crate::sniff::{self, HEAD_LEN};
 use crate::url_rules;
-use craft_ai_core::{AiError, Backoff, ErrorKind, MediaType, Payload, PayloadHandle};
+use snipe_ai_core::{AiError, Backoff, ErrorKind, MediaType, Payload, PayloadHandle};
 use errors::{Stop, disk, out_of_time, retry_after, too_large, transfer_failed};
 use std::io::{Read, Write};
 use std::path::PathBuf;
@@ -105,8 +105,8 @@ impl MediaStore {
         }
         let agent = ureq::Agent::with_parts(
             ureq::Agent::config_builder()
-                .tls_config(craft_ai_http::tls_config())
-                .proxy(craft_ai_http::loopback_proxy())
+                .tls_config(snipe_ai_http::tls_config())
+                .proxy(snipe_ai_http::loopback_proxy())
                 .http_status_as_error(false)
                 .max_redirects(0)
                 .max_redirects_will_error(false)
@@ -205,7 +205,7 @@ impl MediaStore {
             let mut request = if url_rules::is_loopback(&url) {
                 request.build()
             } else {
-                request.proxy(craft_ai_http::hosted_proxy()).build()
+                request.proxy(snipe_ai_http::hosted_proxy()).build()
             };
             if let Some(part) = kept.as_ref()
                 && let Some(version) = part.validator.as_deref()

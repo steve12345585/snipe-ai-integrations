@@ -130,7 +130,7 @@ fn damaged_and_cut_off_files_are_plain_errors_not_panics() {
 /// which re-scans every fragment after each one, sees it. A plausible count is fine.
 #[test]
 fn a_jpeg_made_of_tiny_xmp_fragments_is_refused_before_decoding() {
-    use craft_ai_core::jpeg::{EXTENDED_XMP_PREFIX, MAX_XMP_FRAGMENTS};
+    use snipe_ai_core::jpeg::{EXTENDED_XMP_PREFIX, MAX_XMP_FRAGMENTS};
     let with_fragments = |n: u32| {
         let mut out = Vec::new();
         let mut encoder = Encoder::new(&mut out, 100);

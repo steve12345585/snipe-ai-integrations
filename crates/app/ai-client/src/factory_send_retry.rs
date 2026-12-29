@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use craft_ai_core::Backoff;
+use snipe_ai_core::Backoff;
 
 use super::{ProviderFactory, build_gemini, build_openai};
 

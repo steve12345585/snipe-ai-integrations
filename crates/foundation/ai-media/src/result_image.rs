@@ -15,7 +15,7 @@
 //! with more Extended XMP fragments than the shared cap is refused before the decoder (whose header
 //! parse costs quadratic time in their number) or the budget is reached.
 
-use craft_ai_core::jpeg::too_many_xmp_fragments;
+use snipe_ai_core::jpeg::too_many_xmp_fragments;
 use image::{ImageFormat, ImageReader, Limits};
 use std::io::Cursor;
 use std::sync::{Condvar, Mutex, PoisonError};

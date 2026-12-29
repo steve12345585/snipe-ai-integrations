@@ -1,7 +1,7 @@
 //! Box prompts and refinement passes for point/box candidates. A box is sent as the
 //! normalised centre and size the installed nodes expect; refinement is a bounded count.
 mod sam3_support;
-use craft_ai_comfyui::{Sam3Session, sam3};
+use snipe_ai_comfyui::{Sam3Session, sam3};
 use sam3_support::{Server, server_nodes, sized_mask};
 use serde_json::{Value, json};
 

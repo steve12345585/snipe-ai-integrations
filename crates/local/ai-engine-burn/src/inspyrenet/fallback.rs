@@ -6,8 +6,8 @@
 //! that rebuild has worked the model stays on the processor. The move is tried once: if the rebuild
 //! fails, its error is the answer and later pictures go to the card again.
 
-use craft_ai_core::{AiError, ErrorKind};
-use craft_ai_engine::RunContext;
+use snipe_ai_core::{AiError, ErrorKind};
+use snipe_ai_engine::RunContext;
 
 use super::Predict;
 use super::pipeline::Input;
