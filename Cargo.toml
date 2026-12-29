@@ -33,18 +33,18 @@ todo = "warn"
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
-ecolor = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-emath = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint_default_fonts = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-winit = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-wgpu = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_glow = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_extras = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_kittest = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_system_font_provider = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-eframe = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_demo_lib = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_inspection = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
+ecolor = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-ecolor"  }
+emath = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-emath"  }
+epaint = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-epaint"  }
+epaint_default_fonts = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-epaint-default-fonts"  }
+egui = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui"  }
+egui-winit = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-winit"  }
+egui-wgpu = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-wgpu"  }
+egui_glow = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-glow"  }
+egui_extras = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-extras"  }
+egui_kittest = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-kittest"  }
+egui_system_font_provider = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-system-font-provider"  }
+eframe = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-eframe"  }
+egui_demo_lib = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-demo-lib"  }
+egui_inspection = { git = "https://github.com/steve12345585/snipe-egui.git", rev = "20a035b69aad72a17f28a457c86b6e25730f8802", package = "snipe-egui-inspection"  }
 winit = { git = "https://github.com/steve12345585/snipe-winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
